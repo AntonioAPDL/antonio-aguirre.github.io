@@ -1,5 +1,7 @@
 'use strict';
 
+const SCENARIOS = ['extreme', 'observed-peak', 'constant', 'missing', 'quiet', 'elevated', 'steady-positive'];
+
 function makeDemoData(scenario = 'extreme') {
   const init = new Date();
   init.setUTCHours(0, 0, 0, 0);
@@ -7,7 +9,7 @@ function makeDemoData(scenario = 'extreme') {
   const stamp = (offset) => new Date(init.getTime() + offset * day).toISOString();
   const series = (values, start = 1) => values.map((v, i) => ({ t: stamp(start + i), v }));
   const flat = scenario === 'constant';
-  const quiet = scenario === 'quiet';
+  const quiet = scenario === 'quiet' || scenario === 'elevated';
   const missing = scenario === 'missing';
   const flowValues = flat ? [0, 0, 0] : quiet ? [12, 18, 24] : [0, 20, 100000];
   const observedValues = scenario === 'observed-peak' ? [10, 100000, 12] : [10, 12, 14];
@@ -74,7 +76,29 @@ function makeDemoData(scenario = 'extreme') {
     gefs.precip.surface.p50.splice(1, 0, { t: stamp(1.5), v: null });
     delete gefs.soil_moisture['1-2 m'];
   }
+  // Positive-only data must not pull the automatic lower bound above zero.
+  if (scenario === 'elevated' || scenario === 'steady-positive') {
+    const steady = scenario === 'steady-positive';
+    const adjust = (points, transform) => points.forEach((point) => { point.v = transform(point.v); });
+    usgs.value.timeSeries[0].values[0].value.forEach((point) => {
+      point.value = String(steady ? 150 : Number(point.value) + 800);
+    });
+    Object.values(flow.ranges).forEach((block) => Object.values(block).forEach((points) => {
+      adjust(points, (value) => steady ? 150 : value + 800);
+    }));
+    ['p10', 'p50', 'p90', 'mean'].forEach((key) => {
+      adjust(gefs.precip.surface[key], (value) => steady ? 3 : value + 10);
+    });
+    adjust(gefs.observed_retrospective.daily_avg_ppt, (value) => steady ? 3 : value + 10);
+    const soilValue = (value) => steady ? 0.25 : 0.65 + 0.1 * value;
+    ['daily_avg_soil_ERA5', 'daily_avg_soil_NWM_SOIL_W'].forEach((key) => {
+      adjust(gefs.observed_retrospective[key], soilValue);
+    });
+    Object.values(gefs.soil_moisture).forEach((block) => {
+      ['p10', 'p50', 'p90'].forEach((key) => adjust(block[key], soilValue));
+    });
+  }
   return { init, usgs, flow, gefs };
 }
 
-module.exports = { makeDemoData };
+module.exports = { makeDemoData, SCENARIOS };

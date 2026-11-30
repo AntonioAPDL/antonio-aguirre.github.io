@@ -1433,11 +1433,10 @@
       const yRange = extent ? [extent.min, extent.max] : null;
       // Fit all visible traces, including interval boundaries, with Plotly's padding.
       // Optional configured bounds extend the view; they must never clip the data.
+      // Physical zero is also zero after log1p; keep it visible in both flow scales.
       const yOptions = {
         autorange: true,
-        rangemode: this.config.mode === 'discharge'
-          ? (scale === DISCHARGE_SCALE_LINEAR ? 'tozero' : 'nonnegative')
-          : 'normal'
+        rangemode: this.config.mode === 'discharge' ? 'tozero' : 'normal'
       };
       const yAnchors = [
         resolveYAxisAnchor(this.config, scale, 'min', null),

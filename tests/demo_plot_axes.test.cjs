@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
-const { makeDemoData } = require('./fixtures/demo_plot_data.cjs');
+const { makeDemoData, SCENARIOS } = require('./fixtures/demo_plot_data.cjs');
 const root = path.resolve(__dirname, '..');
 const colors = { text: '#222', grid: '#ddd', line: '#168', surface: '#fff' };
 
@@ -45,6 +45,8 @@ function renderFlow(scale, scenario, overrides = {}) {
 function assertAutomatic(axis) {
   assert.equal(axis.autorange, true);
   assert.equal(axis.range, undefined);
+  assert.equal(axis.autorangeoptions?.clipmin, undefined);
+  assert.equal(axis.autorangeoptions?.minallowed, undefined);
   assert.equal(axis.autorangeoptions?.clipmax, undefined);
   assert.equal(axis.autorangeoptions?.maxallowed, undefined);
 }
@@ -60,12 +62,12 @@ function assertLayoutLabels(layout) {
 }
 
 for (const scale of ['log1p', 'linear']) {
-  for (const scenario of ['extreme', 'observed-peak', 'constant', 'missing']) {
+  for (const scenario of SCENARIOS) {
     test(`flow ${scale}: ${scenario} retains automatic range and all interval bounds`, () => {
       const [, traces, layout] = renderFlow(scale, scenario);
       assertAutomatic(layout.yaxis);
       assertLayoutLabels(layout);
-      assert.equal(layout.yaxis.rangemode, scale === 'linear' ? 'tozero' : 'nonnegative');
+      assert.equal(layout.yaxis.rangemode, 'tozero');
       assert.ok(traces.some((trace) => trace.fill === 'tonexty'));
       for (const trace of traces) {
         assert.equal(trace.y.length, trace.customdata.length);
@@ -97,7 +99,7 @@ test('shared raw-unit bounds are transformed only for the log view', () => {
   }
 });
 
-for (const scenario of ['extreme', 'constant', 'missing', 'quiet']) {
+for (const scenario of SCENARIOS) {
   test(`climate ${scenario}: observed and forecast bands share an uncapped automatic axis`, () => {
     const { api, calls } = loadScript('gefs_forecast_panel.js', ['renderPrecipChart', 'renderSoilChart']);
     const { init, gefs } = makeDemoData(scenario);
@@ -112,7 +114,7 @@ for (const scenario of ['extreme', 'constant', 'missing', 'quiet']) {
       assert.ok(traces.flatMap((trace) => trace.y).every(Number.isFinite));
     }
     assert.equal(calls[0][2].yaxis.rangemode, 'tozero');
-    assert.equal(calls[1][2].yaxis.rangemode, 'normal');
+    assert.equal(calls[1][2].yaxis.rangemode, 'tozero');
     if (scenario === 'extreme') {
       assert.equal(Math.max(...calls[0][1].flatMap((trace) => trace.y)), 500);
       assert.ok(Math.max(...calls[1][1].flatMap((trace) => trace.y)) > 0.9);

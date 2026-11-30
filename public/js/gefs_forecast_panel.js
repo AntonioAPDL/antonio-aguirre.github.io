@@ -968,6 +968,7 @@
         xRange,
         initTime: initDate,
         yTickFormat: '.4~g',
+        yRangeMode: 'tozero',
         showZeroLine: false
       }),
       { responsive: true, displayModeBar: false }

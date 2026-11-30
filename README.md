@@ -254,10 +254,22 @@ Supported attributes:
 
 All three demo charts use Plotly's padded autorange over visible traces,
 including observations, forecast lines, and the full displayed uncertainty
-bands. No percentile trimming or hard upper limits are applied. Flow is still
-shown as `log(x + 1)` by default; switching to Original recomputes the range
-from the untransformed data, with zero included. Precipitation also includes
-zero; soil moisture uses a tighter range to preserve differences between depths.
+bands. No percentile trimming or hard upper limits are applied. All three
+charts include physical zero, even when every value is positive or constant.
+Flow is still shown as `log(x + 1)` by default; zero discharge maps to zero in
+that scale too. Switching to Original recomputes the upper range from the raw
+data, with the same zero baseline. Soil moisture starts at zero rather than
+just below its driest observation; its upper bound still follows the data,
+not a fixed maximum of one. Precipitation retains its zero baseline.
+
+Use `rangemode: 'tozero'` for discharge (both scales), precipitation, and soil
+moisture. Plotly's `nonnegative` mode only prevents a negative lower bound;
+it does not include zero when all values are well above it. Keeping the zero
+baseline avoids a tightly cropped view that exaggerates modest changes. The
+upper bound remains padded and automatic as new observations and forecast
+bands arrive, and as legend groups are hidden or restored. Stage mode retains
+its existing unrestricted range because its reference datum can differ.
+
 Climate tick labels use four significant digits rather than fixed decimal
 places, so small variations remain distinguishable. Legends sit above the
 plotting area, including when they wrap on mobile; forecast-start labels sit
@@ -267,9 +279,9 @@ and label backgrounds follow the light/dark theme.
 The former discharge ceilings of 30 cfs and 6 transformed units are removed.
 A fixed transformed range of 2 to 10 corresponds to approximately 6.39 to
 22,025.47 cfs, which can hide low flows and compress modest changes. Dynamic
-scaling is therefore the default. To request that reference window without
-cutting off values outside it, add `data-y-min-log1p="2"` and
-`data-y-max-log1p="10"`; these are soft inclusions, not limits.
+scaling is therefore the default. To ensure a transformed upper range of at
+least 10, add `data-y-max-log1p="10"`; this is a soft inclusion, not a ceiling.
+Optional minimum reference values cannot remove zero from the default view.
 
 Refreshing data, switching scale or theme, and toggling legend groups all use
 automatic ranges. A deliberate manual zoom can still narrow the view;
@@ -285,8 +297,9 @@ node --test tests/demo_plot_axes.test.cjs
 ```
 
 Browser checks exercise the pinned Plotly build, both flow scales, observation
-and forecast extrema, uncertainty bands, dry/constant/missing series, legend
-toggles, and desktop/mobile light/dark layouts:
+and forecast extrema, uncertainty bands, dry/constant/missing series,
+wholly-positive and elevated data, legend toggles, and desktop/mobile
+light/dark layouts:
 
 ```bash
 DEMO_BASE_URL=http://127.0.0.1:4012 \
