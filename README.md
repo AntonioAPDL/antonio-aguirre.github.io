@@ -466,6 +466,17 @@ Logs are written under `logs/climate_updates/` and `latest.log` points to the ne
 
 The local climate and site-update runners select a compatible Python `>= 3.9` before calling the climate scripts. This matters on servers where cron's default `/usr/bin/python3` may be older than the interactive shell Python.
 
+The local site-update runner bounds GEFS extraction with GNU `timeout`:
+`GEFS_TIMEOUT_SEC` defaults to `7200` (two hours, matching the hosted workflow)
+and must be a positive integer. A stalled updater receives TERM, then KILL
+after a 30-second grace period if it does not stop. This prevents a hung
+download or worker from retaining the site-update lock indefinitely. Later
+steps can still run, but a failed or timed-out refresh is never committed.
+The public `live-data` workflows remain independent of this local backup.
+Do not delete `logs/site_updates/run.lock` to recover a stalled run: identify
+and stop the owning website process group, then confirm the existing lock
+can be acquired with `flock -n logs/site_updates/run.lock true`.
+
 NWM retrospective controls:
 
 - `NWM_RETRO_PROVIDER_RECHECK_DAYS` controls how often the wrapper reruns the heavy extraction when the prior metadata shows the upstream retrospective source is provider-limited before the target date. Default: `30`.
@@ -474,6 +485,19 @@ NWM retrospective controls:
 ### GitHub Actions Automation
 
 The repo supports fully hosted forecast and climate refresh on GitHub Actions without spending Netlify production-deploy credits. Scheduled data jobs publish artifacts to the `live-data` branch; `main` remains the website branch that Netlify deploys.
+
+GitHub schedules are [best effort](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), not guaranteed execution times.
+If the public GEFS status reports a delayed update, first check for an active
+run. With no update already running, a one-off refresh uses the existing workflow:
+
+```bash
+gh run list --workflow update_gefs_forecast.yml --limit 3
+gh workflow run update_gefs_forecast.yml --ref main
+```
+
+Wait for validation and the live-data publish step to succeed before treating
+the data as refreshed. Do not change timestamps or relax freshness checks to
+remove a warning. A routine forecast refresh does not require a Netlify build.
 
 - `.github/workflows/update_forecast.yml`
   - cadence: every 4 hours at minute 20 UTC (`20 */4 * * *`) plus manual `workflow_dispatch`

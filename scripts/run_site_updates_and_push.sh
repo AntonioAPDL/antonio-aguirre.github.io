@@ -12,6 +12,7 @@ RUN_GEFS="${RUN_GEFS:-1}"
 RUN_NWS="${RUN_NWS:-1}"
 RUN_QDESN="${RUN_QDESN:-0}"
 CLIMATE_TIMEOUT_SEC="${CLIMATE_TIMEOUT_SEC:-1800}"
+GEFS_TIMEOUT_SEC="${GEFS_TIMEOUT_SEC:-7200}"
 
 ALLOW_DIRTY="${ALLOW_DIRTY:-0}"
 ALLOW_STALE_ON_ERROR="${ALLOW_STALE_ON_ERROR:-0}"
@@ -63,6 +64,17 @@ export PYTHON_BIN
 mkdir -p "${LOG_DIR}"
 
 log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*"; }
+
+if [[ "${RUN_GEFS}" == "1" ]]; then
+  if [[ ! "${GEFS_TIMEOUT_SEC}" =~ ^[1-9][0-9]*$ ]]; then
+    log "[ERROR] GEFS_TIMEOUT_SEC must be a positive integer."
+    exit 1
+  fi
+  if ! command -v timeout >/dev/null; then
+    log "[ERROR] GNU timeout is required to bound the local GEFS updater."
+    exit 1
+  fi
+fi
 
 cd "${REPO_ROOT}"
 
@@ -141,9 +153,10 @@ fi
 
 if [[ "${RUN_GEFS}" == "1" ]]; then
   log "[INFO] Running GEFS forecast update..."
-  if ! GEFS_FORECAST_ALLOW_STALE_ON_ERROR="${ALLOW_STALE_ON_ERROR}" \
+  if ! timeout --kill-after=30s "${GEFS_TIMEOUT_SEC}" \
+    env GEFS_FORECAST_ALLOW_STALE_ON_ERROR="${ALLOW_STALE_ON_ERROR}" \
     "${REPO_ROOT}/scripts/update_big_trees_gefs_forecast.sh" >>"${RUN_LOG}" 2>&1; then
-    log "[WARN] GEFS update failed (see log). Continuing."
+    log "[WARN] GEFS update failed or exceeded ${GEFS_TIMEOUT_SEC}s (see log). Continuing."
     overall_rc=1
   fi
 fi
