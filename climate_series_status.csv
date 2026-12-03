@@ -1,5 +1,5 @@
 variable,csv_path,rows,min_date,max_date,target_date,target_reached,lag_days,value_column,latest_value,updated_at_utc
-ppt,prism_precipitation_santa_cruz_1987_2023.csv,14579,1987-01-01,2026-11-30,2026-12-02,NO,2,PRCP_mm,33.565998,2026-12-02T03:06:40Z
-soil,soil_moisture_data/soil_moisture_big_trees_daily_avg_1987_2023.csv,14575,1987-01-01,2026-11-26,2026-12-02,NO,6,Daily_Avg_Soil_Moisture,0.379288,2026-12-02T03:06:40Z
-soil_nwm_soil_m,soil_moisture_data/nwm_soil_moisture_big_trees_daily_1987_present.csv,13181,1987-01-01,2023-02-01,2026-12-02,NO,1400,NWM_SOIL_M,0.470000,2026-12-02T03:06:40Z
-soil_nwm_soil_w,soil_moisture_data/nwm_soil_moisture_big_trees_daily_1987_present.csv,13181,1987-01-01,2023-02-01,2026-12-02,NO,1400,NWM_SOIL_W,0.470000,2026-12-02T03:06:40Z
+ppt,prism_precipitation_santa_cruz_1987_2023.csv,14580,1987-01-01,2026-12-01,2026-12-03,NO,2,PRCP_mm,7.510000,2026-12-03T07:53:41Z
+soil,soil_moisture_data/soil_moisture_big_trees_daily_avg_1987_2023.csv,14576,1987-01-01,2026-11-27,2026-12-03,NO,6,Daily_Avg_Soil_Moisture,0.359253,2026-12-03T07:53:41Z
+soil_nwm_soil_m,soil_moisture_data/nwm_soil_moisture_big_trees_daily_1987_present.csv,13181,1987-01-01,2023-02-01,2026-12-03,NO,1401,NWM_SOIL_M,0.470000,2026-12-03T07:53:41Z
+soil_nwm_soil_w,soil_moisture_data/nwm_soil_moisture_big_trees_daily_1987_present.csv,13181,1987-01-01,2023-02-01,2026-12-03,NO,1401,NWM_SOIL_W,0.470000,2026-12-03T07:53:41Z
