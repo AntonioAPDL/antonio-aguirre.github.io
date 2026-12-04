@@ -54,12 +54,86 @@ function assertAutomatic(axis) {
 function assertLayoutLabels(layout) {
   assert.equal(layout.legend.yanchor, 'bottom');
   for (const annotation of layout.annotations || []) {
-    assert.equal(annotation.xanchor, 'right');
-    assert.equal(annotation.yanchor, 'top');
+    const floodReference = annotation.name?.startsWith('flood-');
+    assert.equal(annotation.xanchor, floodReference ? 'left' : 'right');
+    assert.equal(annotation.yanchor, floodReference && annotation.name !== 'flood-minor' ? 'bottom' : 'top');
     assert.equal(annotation.font.color, layout.font.color);
     assert.equal(annotation.bgcolor, layout.hoverlabel.bgcolor);
   }
 }
+
+const floodReferences = { floodMinorCfs: 7402.38, floodMajorCfs: 14895.73 };
+
+for (const scale of ['log1p', 'linear']) {
+  test(`flood references ${scale}: preserve the paper's discharge values and the theme`, () => {
+    const [, , layout] = renderFlow(scale, 'quiet', floodReferences);
+    const references = layout.shapes.filter((shape) => shape.name?.startsWith('flood-'));
+    assert.equal(references.length, 2);
+    references.forEach((shape, i) => {
+      const raw = i === 0 ? floodReferences.floodMinorCfs : floodReferences.floodMajorCfs;
+      assert.equal(shape.y0, scale === 'log1p' ? Math.log1p(raw) : raw);
+      assert.equal(shape.y0, shape.y1);
+      assert.equal(shape.xref, 'paper');
+      assert.equal(shape.yref, 'y');
+      assert.equal(shape.line.dash, 'dash');
+      assert.equal(shape.line.color, layout.font.color);
+    });
+    assert.match(layout.annotations[0].text, /Minor ref\.: 7,402 cfs/);
+    assert.match(layout.annotations[1].text, /Major ref\.: 14,896 cfs/);
+    assertAutomatic(layout.yaxis);
+    assert.equal(layout.yaxis.rangemode, 'tozero');
+    assertLayoutLabels(layout);
+    assert.ok(layout.shapes.every((shape) => shape.type === 'line'), 'no flood-classification bands');
+  });
+}
+
+test('explicit cfs references convert to the observed units before transforming', () => {
+  const { api } = loadScript('sanlorenzo_flow.js', ['buildThresholdShapes']);
+  for (const scale of ['log1p', 'linear']) {
+    const result = api.buildThresholdShapes({ mode: 'discharge', ...floodReferences }, colors, scale, 'cms');
+    result.shapes.forEach((shape, i) => {
+      const raw = (i === 0 ? 7402.38 : 14895.73) * 0.0283168466;
+      assert.equal(shape.y0, scale === 'log1p' ? Math.log1p(raw) : raw);
+    });
+    assert.match(result.annotations[0].text, /210 cms/);
+    assert.match(result.annotations[1].text, /422 cms/);
+  }
+  assert.equal(api.buildThresholdShapes({ mode: 'discharge', ...floodReferences }, colors, 'linear', 'unknown').shapes.length, 0);
+});
+
+test('stage references remain in feet and optional moderate references retain ordering', () => {
+  const { api } = loadScript('sanlorenzo_flow.js', ['buildThresholdShapes']);
+  const result = api.buildThresholdShapes({
+    mode: 'stage', thresholdMinor: 16.5, thresholdModerate: 19.5, thresholdMajor: 21.76, ...floodReferences
+  }, colors, 'log1p', 'ft');
+  assert.deepEqual(Array.from(result.shapes, (shape) => shape.y0), [16.5, 19.5, 21.76]);
+  assert.match(result.annotations[0].text, /Minor flood: 16\.5 ft/);
+  assert.match(result.annotations[2].text, /Major flood: 21\.76 ft/);
+});
+
+test('missing or invalid reference pairs do not draw misleading flood lines', () => {
+  const { api } = loadScript('sanlorenzo_flow.js', ['buildThresholdShapes']);
+  for (const overrides of [
+    {}, { thresholdMinor: 10 }, { thresholdMinor: -1, thresholdMajor: 20 },
+    { thresholdMinor: 20, thresholdMajor: 10 },
+    { thresholdMinor: 10, thresholdModerate: 30, thresholdMajor: 20 }
+  ]) {
+    const result = api.buildThresholdShapes({ mode: 'discharge', ...overrides }, colors, 'linear', 'cfs');
+    assert.equal(result.shapes.length, 0);
+    assert.equal(result.annotations.length, 0);
+  }
+});
+
+test('configuration distinguishes explicit cfs from native-unit references', () => {
+  const { api } = loadScript('sanlorenzo_flow.js', ['UsgsIvPlot']);
+  const config = api.UsgsIvPlot.prototype.readConfig({ dataset: {
+    mode: 'discharge', floodMinorCfs: '7402.38', floodMajorCfs: '14895.73', thresholdMinor: '210'
+  } });
+  assert.equal(config.floodMinorCfs, 7402.38);
+  assert.equal(config.floodMajorCfs, 14895.73);
+  assert.equal(config.thresholdMinor, 210);
+  assert.equal(config.thresholdMajor, null);
+});
 
 for (const scale of ['log1p', 'linear']) {
   for (const scenario of SCENARIOS) {
@@ -137,4 +211,7 @@ test('production page has no hard or reference range and keeps log1p as default'
   const html = fs.readFileSync(path.join(root, 'demos.html'), 'utf8');
   assert.doesNotMatch(html, /data-y-(?:min|max)[\w-]*=/);
   assert.match(html, /data-discharge-scale="log1p"/);
+  assert.match(html, /data-flood-minor-cfs="7402\.38"/);
+  assert.match(html, /data-flood-major-cfs="14895\.73"/);
+  assert.match(html, /USGS rating 40\.0/);
 });

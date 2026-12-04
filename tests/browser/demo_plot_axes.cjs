@@ -22,19 +22,34 @@ async function checkBounds(page, label) {
       .flatMap((trace) => Array.from(trace.y || []).filter(Number.isFinite));
     const rect = plot.getBoundingClientRect();
     const legend = plot.querySelector('.legend')?.getBoundingClientRect();
+    const references = (plot._fullLayout.shapes || [])
+      .filter((shape) => shape.name?.startsWith('flood-'));
+    const labels = Array.from(plot.querySelectorAll('.annotation-text'))
+      .map((node) => node.getBoundingClientRect());
     return {
       selector, range: axis.range, autorange: axis.autorange,
       min: Math.min(...values), max: Math.max(...values),
       ticks: Array.from(plot.querySelectorAll('.ytick text')).map((node) => node.textContent),
       legendBottom: legend?.bottom,
       plotTop: rect.top + plot._fullLayout._size.t,
+      references: references.map((shape) => ({ name: shape.name, y: shape.y0, color: shape.line.color })),
+      logScale: axis.title.text.includes('log(x + 1)'),
+      textColor: plot._fullLayout.font.color,
+      labels: labels.map((rect) => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom })),
+      labelsOverlap: labels.some((a, i) => labels.slice(i + 1).some((b) =>
+        a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)),
       labelsWithinChart: Array.from(plot.querySelectorAll('.annotation-text')).every((node) => {
         const label = node.getBoundingClientRect();
-        return label.left >= rect.left && label.right <= rect.right;
+        return label.left >= rect.left && label.right <= rect.right &&
+          label.top >= rect.top && label.bottom <= rect.bottom;
       })
     };
   }), selectors);
   for (const plot of plots) {
+    if (plot.labelsOverlap || plot.legendBottom > plot.plotTop) {
+      await page.locator(plot.selector).screenshot({ path: path.join(output, `${label}-layout-failure.png`) });
+      console.error(JSON.stringify(plot));
+    }
     assert.equal(plot.autorange, true, `${label}: ${plot.selector} must remain automatic`);
     assert.ok(Number.isFinite(plot.min) && Number.isFinite(plot.max), `${label}: missing values`);
     assert.ok(plot.range[1] > plot.range[0], `${label}: degenerate range`);
@@ -45,6 +60,17 @@ async function checkBounds(page, label) {
     assert.equal(new Set(plot.ticks).size, plot.ticks.length, `${label}: duplicate tick labels`);
     assert.ok(plot.legendBottom <= plot.plotTop, `${label}: legend overlaps the plotting area`);
     assert.ok(plot.labelsWithinChart, `${label}: annotation clipped by chart edge`);
+    assert.equal(plot.labelsOverlap, false, `${label}: chart annotations overlap`);
+    if (plot.selector === selectors[0]) {
+      assert.equal(plot.references.length, 2, `${label}: missing flood references`);
+      plot.references.forEach((reference, i) => {
+        const cfs = i === 0 ? 7402.38 : 14895.73;
+        assert.equal(reference.name, i === 0 ? 'flood-minor' : 'flood-major');
+        assert.equal(reference.y, plot.logScale ? Math.log1p(cfs) : cfs);
+        assert.ok(reference.y > plot.range[0] && reference.y < plot.range[1], `${label}: reference clipped`);
+        assert.equal(reference.color, plot.textColor, `${label}: reference did not follow theme`);
+      });
+    }
   }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false,
     `${label}: page-wide overflow`);
@@ -61,7 +87,7 @@ async function main() {
     for (const scenario of SCENARIOS) {
       for (const width of [1440, 390]) {
         for (const theme of ['light', 'dark']) {
-          const context = await browser.newContext({ viewport: { width, height: 1000 } });
+          const context = await browser.newContext({ viewport: { width, height: width === 390 ? 667 : 1000 } });
           const page = await context.newPage();
           const errors = [];
           page.on('pageerror', (error) => errors.push(error.message));
@@ -133,7 +159,8 @@ async function main() {
             await page.waitForFunction((selectors) => selectors.every((selector) => {
               const plot = document.querySelector(selector);
               const text = getComputedStyle(document.documentElement).getPropertyValue('--text-color').trim();
-              return plot._fullLayout.font.color === text && plot._fullLayout.shapes[0]?.line.color === text;
+              const marker = plot._fullLayout.shapes.find((shape) => shape.xref === 'x' && shape.yref === 'paper');
+              return plot._fullLayout.font.color === text && marker?.line.color === text;
             }), selectors);
             await checkBounds(page, `${label}-theme-switch`);
             await page.evaluate(() => document.querySelector('[data-theme-toggle]').click());

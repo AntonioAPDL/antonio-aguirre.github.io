@@ -729,17 +729,6 @@
     return error;
   }
 
-  function getDataExtent(points) {
-    const values = points
-      .map((point) => point.y)
-      .filter((value) => Number.isFinite(value));
-    if (!values.length) return null;
-    return {
-      min: Math.min(...values),
-      max: Math.max(...values)
-    };
-  }
-
   function buildUrl(config) {
     const params = new URLSearchParams({
       format: 'json',
@@ -951,132 +940,61 @@
     return pool[0];
   }
 
-  function buildThresholdShapes(config, colors, yRange, scale) {
+  function buildThresholdShapes(config, colors, scale, units) {
     const shapes = [];
     const annotations = [];
-    const minorRaw = config.thresholdMinor;
-    const moderateRaw = config.thresholdModerate;
-    const majorRaw = config.thresholdMajor;
-
-    if (!Number.isFinite(minorRaw) || !Number.isFinite(majorRaw)) {
-      return { shapes, annotations };
-    }
-
-    if (Number.isFinite(moderateRaw) && (moderateRaw <= minorRaw || majorRaw <= moderateRaw)) {
-      console.warn('[usgs-iv] Thresholds should be ordered minor < moderate < major.', config);
-    } else if (majorRaw <= minorRaw) {
-      console.warn('[usgs-iv] Major threshold must exceed minor threshold.', config);
-      return { shapes, annotations };
-    }
-
-    const minor = transformDischargeValue(minorRaw, scale);
-    const moderate = Number.isFinite(moderateRaw) ? transformDischargeValue(moderateRaw, scale) : null;
-    const major = transformDischargeValue(majorRaw, scale);
-
-    if (!Number.isFinite(minor) || !Number.isFinite(major)) {
-      return { shapes, annotations };
-    }
-
-    const yMin = Array.isArray(yRange) ? yRange[0] : null;
-    const yMax = Array.isArray(yRange) ? yRange[1] : null;
-
-    const bandMinor = 'rgba(242, 201, 76, 0.18)';
-    const bandModerate = 'rgba(251, 146, 60, 0.18)';
-    const bandMajor = 'rgba(220, 38, 38, 0.16)';
-    const lineMinor = colors && colors.line ? colors.line : '#f2c94c';
-    const lineModerate = '#fb923c';
-    const lineMajor = '#dc2626';
-
-    const bands = [];
-    if (Number.isFinite(moderate)) {
-      bands.push({ start: minor, end: moderate, color: bandMinor });
-      bands.push({ start: moderate, end: major, color: bandModerate });
-    } else {
-      bands.push({ start: minor, end: major, color: bandMinor });
-    }
-    if (Number.isFinite(major)) {
-      bands.push({ start: major, end: yMax, color: bandMajor });
-    }
-
-    bands.forEach((band) => {
-      const lower = Number.isFinite(yMin) ? Math.max(yMin, band.start) : band.start;
-      const upper = Number.isFinite(yMax) ? Math.min(yMax, band.end) : band.end;
-      if (!Number.isFinite(lower) || !Number.isFinite(upper) || upper <= lower) return;
-      shapes.push({
-        type: 'rect',
-        xref: 'paper',
-        yref: 'y',
-        x0: 0,
-        x1: 1,
-        y0: lower,
-        y1: upper,
-        fillcolor: band.color,
-        line: { width: 0 },
-        layer: 'below'
-      });
+    const levels = ['Minor', 'Moderate', 'Major'].map((level) => {
+      const cfs = config[`flood${level}Cfs`];
+      // Explicit cfs references are converted before applying the plot transform.
+      const value = config.mode === 'discharge' && Number.isFinite(cfs)
+        ? convertFlowUnits(cfs, 'cfs', units)
+        : config[`threshold${level}`];
+      return { level, value };
     });
+    const [minor, moderate, major] = levels;
 
-    shapes.push({
-      type: 'line',
-      xref: 'paper',
-      x0: 0,
-      x1: 1,
-      yref: 'y',
-      y0: minor,
-      y1: minor,
-      line: { color: lineMinor, width: 1.5, dash: 'dash' }
-    });
+    if (!Number.isFinite(minor.value) || !Number.isFinite(major.value)) {
+      return { shapes, annotations };
+    }
+    if (minor.value < 0 || major.value <= minor.value ||
+        (Number.isFinite(moderate.value) && (moderate.value <= minor.value || moderate.value >= major.value))) {
+      console.warn('[usgs-iv] Flood references must be nonnegative and ordered minor < moderate < major.');
+      return { shapes, annotations };
+    }
 
-    if (Number.isFinite(moderate)) {
+    levels.forEach(({ level, value }) => {
+      if (!Number.isFinite(value)) return;
+      const y = config.mode === 'discharge' ? transformDischargeValue(value, scale) : value;
+      const name = `flood-${level.toLowerCase()}`;
       shapes.push({
+        name,
         type: 'line',
         xref: 'paper',
         x0: 0,
         x1: 1,
         yref: 'y',
-        y0: moderate,
-        y1: moderate,
-        line: { color: lineModerate, width: 1.5, dash: 'dash' }
+        y0: y,
+        y1: y,
+        layer: 'below',
+        line: { color: colors.text, width: 1, dash: 'dash' },
+        opacity: 0.65
       });
-    }
-
-    shapes.push({
-      type: 'line',
-      xref: 'paper',
-      x0: 0,
-      x1: 1,
-      yref: 'y',
-      y0: major,
-      y1: major,
-      line: { color: lineMajor, width: 1.5, dash: 'dash' }
-    });
-
-    const addLabel = (label, yValue, color) => {
-      if (!Number.isFinite(yValue)) return;
+      const label = value.toLocaleString('en-US', { maximumFractionDigits: units === 'ft' ? 2 : 0 });
       annotations.push({
+        name,
         xref: 'paper',
         x: 0.02,
         yref: 'y',
-        y: yValue,
-        text: label,
+        y,
+        text: `${level} ${config.mode === 'discharge' ? 'ref.' : 'flood'}: ${label}${units ? ` ${units}` : ''}`,
         showarrow: false,
         xanchor: 'left',
-        yanchor: 'bottom',
-        font: {
-          size: 11,
-          color: color
-        },
-        bgcolor: 'rgba(255, 255, 255, 0.6)',
-        bordercolor: 'rgba(255, 255, 255, 0.0)',
+        yanchor: level === 'Minor' ? 'top' : 'bottom',
+        font: { size: 11, color: colors.text },
+        bgcolor: colors.surface,
         borderpad: 2
       });
-    };
-
-    addLabel('Minor flood', minor, lineMinor);
-    if (Number.isFinite(moderate)) {
-      addLabel('Moderate flood', moderate, lineModerate);
-    }
-    addLabel('Major flood', major, lineMajor);
+    });
 
     return { shapes, annotations };
   }
@@ -1148,9 +1066,6 @@
       const yMaxLog1p = parseOptionalNumber(dataset.yMaxLog1p);
       const parameterCd = dataset.parameter || (mode === 'stage' ? '00065' : '00060');
       const defaultLabel = mode === 'stage' ? 'Stage' : 'Discharge';
-      const floodMinor = parseOptionalNumber(dataset.floodMinorCfs || dataset.thresholdMinor);
-      const floodModerate = parseOptionalNumber(dataset.floodModerateCfs || dataset.thresholdModerate);
-      const floodMajor = parseOptionalNumber(dataset.floodMajorCfs || dataset.thresholdMajor);
       const defaultForecastUrl = mode === 'discharge' ? '/assets/data/forecasts/big_trees_latest.json' : '';
       const forecastUrlRaw = (dataset.forecastUrl || defaultForecastUrl || '').trim();
       const forecastFallbackUrlRaw = (dataset.forecastFallbackUrl || '').trim();
@@ -1171,9 +1086,12 @@
         yMaxLinear: yMaxLinear,
         yMinLog1p: yMinLog1p,
         yMaxLog1p: yMaxLog1p,
-        thresholdMinor: floodMinor,
-        thresholdModerate: floodModerate,
-        thresholdMajor: floodMajor,
+        thresholdMinor: parseOptionalNumber(dataset.thresholdMinor),
+        thresholdModerate: parseOptionalNumber(dataset.thresholdModerate),
+        thresholdMajor: parseOptionalNumber(dataset.thresholdMajor),
+        floodMinorCfs: parseOptionalNumber(dataset.floodMinorCfs),
+        floodModerateCfs: parseOptionalNumber(dataset.floodModerateCfs),
+        floodMajorCfs: parseOptionalNumber(dataset.floodMajorCfs),
         forecastUrl: forecastUrlRaw,
         forecastFallbackUrl: forecastFallbackUrlRaw,
         qdesnUrl: qdesnUrlRaw,
@@ -1425,12 +1343,6 @@
         )
         : { traces: [], extentPoints: [], note: null };
 
-      const extentCandidates = usablePoints
-        .concat(dailyOverlay.extentPoints || [])
-        .concat(qdesnOverlay.extentPoints || [])
-        .concat(forecastOverlay.extentPoints || []);
-      const extent = getDataExtent(extentCandidates);
-      const yRange = extent ? [extent.min, extent.max] : null;
       // Fit all visible traces, including interval boundaries, with Plotly's padding.
       // Optional configured bounds extend the view; they must never clip the data.
       // Physical zero is also zero after log1p; keep it visible in both flow scales.
@@ -1450,7 +1362,7 @@
           ? `${this.config.yLabel} (${scaleValueLabel(displayUnits, scale)})`
           : (displayUnits ? `${this.config.yLabel} (${displayUnits})` : this.config.yLabel))
         : (displayUnits ? `${this.config.yLabel} (${displayUnits})` : this.config.yLabel);
-      const threshold = buildThresholdShapes(this.config, colors, yRange, scale);
+      const threshold = buildThresholdShapes(this.config, colors, scale, displayUnits);
       const forecastStartMarker = buildForecastStartMarker(forecastOverlay.forecastStart, colors);
       const baseTrace = buildTrace(usablePoints, displayUnits, colors, scale);
       const traces = [baseTrace]

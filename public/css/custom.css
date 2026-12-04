@@ -1028,7 +1028,7 @@ body.dark-theme .plot-status__title {
   .usgs-iv-plot .plot-iframe,
   .gefs-forecast-panel .plot-iframe {
     height: 46vh;
-    min-height: 230px;
+    min-height: 360px;
   }
   .plot-controls {
     align-items: flex-start;

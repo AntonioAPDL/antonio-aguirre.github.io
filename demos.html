@@ -37,9 +37,8 @@ description: "Live research displays for observations, forecast guidance, and en
          data-ylabel="Discharge"
          data-forecast-url="https://raw.githubusercontent.com/AntonioAPDL/antonio-aguirre.github.io/live-data/assets/data/forecasts/big_trees_latest.json"
          data-forecast-fallback-url="/assets/data/forecasts/big_trees_latest.json"
-         data-flood-minor-cfs=""
-         data-flood-moderate-cfs=""
-         data-flood-major-cfs="">
+         data-flood-minor-cfs="7402.38"
+         data-flood-major-cfs="14895.73">
       <div class="plot-status" role="status" aria-live="polite">Loading river flow data...</div>
       <div class="plot-controls" aria-label="Discharge display controls">
         <span class="plot-controls__label">Scale</span>
@@ -67,6 +66,12 @@ description: "Live research displays for observations, forecast guidance, and en
         and
         <a href="https://api.water.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA NWS/NWM APIs</a>
       </div>
+      <p class="plot-caption">
+        Dashed flood references use the paper's USGS rating 40.0 equivalents of the minor (16.5 ft) and major (21.76 ft) stages:
+        approximately 7,402 and 14,896 cfs. These are research references, not live flood classifications.
+        See <a href="https://www.cnrfc.noaa.gov/graphicalRVF.php?id=BTEC1" target="_blank" rel="noopener noreferrer">NOAA Big Trees guidance</a>
+        for current conditions and flood information.
+      </p>
     </div>
   </div>
 

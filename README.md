@@ -244,11 +244,11 @@ Supported attributes:
 - `data-y-min`, `data-y-max` (optional raw-unit reference bounds; extend the automatic range without clipping data)
 - `data-y-min-linear`, `data-y-max-linear` (optional original-scale reference bounds, overriding shared bounds)
 - `data-y-min-log1p`, `data-y-max-log1p` (optional already-transformed reference bounds, overriding shared bounds)
-- `data-threshold-minor`, `data-threshold-moderate`, `data-threshold-major` (horizontal threshold lines + shaded regions)
+- `data-threshold-minor`, `data-threshold-moderate`, `data-threshold-major` (dashed reference lines in the observed parameter's native units)
 - `data-forecast-url` (optional forecast overlay JSON; the site uses the `live-data` branch raw URL in production)
 - `data-forecast-fallback-url` (optional bundled JSON fallback if the live-data request fails)
 - `data-qdesn-url` (optional QDESN overlay JSON; currently disabled on the site; omit to keep it off)
-- `data-flood-minor-cfs`, `data-flood-moderate-cfs`, `data-flood-major-cfs` (discharge-only thresholds; optional)
+- `data-flood-minor-cfs`, `data-flood-moderate-cfs`, `data-flood-major-cfs` (optional discharge references in cfs; take precedence over the corresponding native-unit references and convert to the observed units before transformation)
 
 ### Automatic vertical scaling
 
@@ -261,6 +261,12 @@ that scale too. Switching to Original recomputes the upper range from the raw
 data, with the same zero baseline. Soil moisture starts at zero rather than
 just below its driest observation; its upper bound still follows the data,
 not a fixed maximum of one. Precipitation retains its zero baseline.
+
+The river chart also includes the minor and major discharge references below.
+Plotly includes these reference lines in autorange, so neither line is clipped;
+they are not upper limits on observations or forecast bands. On Original, low
+flows can look small relative to these flood-scale values. The default log1p
+view retains both low-flow detail and the reference levels.
 
 Use `rangemode: 'tozero'` for discharge (both scales), precipitation, and soil
 moisture. Plotly's `nonnegative` mode only prevents a negative lower bound;
@@ -571,15 +577,59 @@ NWS/NWM overlay JSON fields (abridged, existing USGS panel):
 
 ### Deriving discharge thresholds from stage
 
-Discharge thresholds are not canonical constants; derive them from the USGS rating curve and record the run date.
+The demo uses the same **fixed research references** as the river paper, not
+live flood classifications. Source: the manuscript repository's
+`docs/figure_table_provenance.md`, section "Current-rating flood-reference lines",
+and `scripts/render_authoritative_selected_model_support_figures.R`.
 
-Script:
+| Reference | NWS stage (ft) | USGS rating 40.0 discharge (cfs) |
+| --- | ---: | ---: |
+| Minor | 16.50 | 7402.38 |
+| Major | 21.76 | 14895.73 |
+
+The project's expanded shift-adjusted USGS rating 40.0 is provisional, effective
+November 13, 2025 at 13:15 PST, with source retrieval July 6, 2026 at 16:50:01.
+It comes from the [USGS rating endpoint](https://waterdata.usgs.gov/nwisweb/get_ratings?file_type=exsa&site_no=11160500).
+These are stage-to-discharge equivalents, not feet cubed or a direct conversion
+of stage units. The paper plots m^3/s; the website plots cfs. Both transform
+only **after** selecting the discharge units, so their log1p coordinates differ.
+
+The [NOAA Big Trees page](https://www.cnrfc.noaa.gov/graphicalRVF.php?id=BTEC1)
+confirms the stage categories. Its [NWPS gauge metadata](https://api.water.noaa.gov/nwps/v1/gauges/btec1)
+currently reports different flow-category values (7830 and 15000 cfs, checked
+December 3, 2026). Do not silently substitute these for the paper's rating-derived
+references or present the research lines as live warning thresholds. The chart
+caption explains this distinction and links to NOAA's current guidance.
+
+The HTML stores full-precision cfs values in `data-flood-minor-cfs` and
+`data-flood-major-cfs`. Labels round to whole cfs; positions use the unrounded
+values, or their natural `log1p`, consistently with observations and forecasts.
+Lines and label backgrounds follow the light/dark theme. Both references must
+be finite, nonnegative, and ordered; an optional moderate reference must fall
+between them. Invalid pairs are suppressed rather than plotted. Explicit cfs
+attributes are ignored in stage mode; generic `data-threshold-*` values use the
+observed parameter's native units.
+
+On narrow screens the charts retain at least 360 px of height so wrapped legends
+and reference labels have room above the data. Browser regression checks cover
+390 x 667 phones and desktop views in both themes, including label overlap,
+reference positions, forecast-band extremes, scale changes, and autorange reset.
+
+Discharge references depend on the rating. To intentionally refresh them, verify
+the official stage categories and rating version, effective date, retrieval
+date, and provisional status. Record the new values here, update the HTML,
+caption, and regression-test expectations together, and check both scales and
+themes. Do not infer discharge from stage without a rating curve.
+
+The existing helper can assist with a newly retrieved rating:
 
 ```bash
 Rscript scripts/compute_discharge_thresholds_from_stage.R 11160500 16.5 19.5 21.76
 ```
 
-Update the `data-threshold-*` values in the HTML with the computed cfs numbers and note the rating retrieval date.
+Review its interpolation and rating metadata before using its output; do not
+extrapolate outside the rating's supported stage range. A provider failure must
+not replace the documented fixed references with guessed values.
 
 ### Cache behavior (localStorage)
 
