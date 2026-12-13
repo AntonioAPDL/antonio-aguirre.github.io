@@ -1,0 +1,87 @@
+/* Only the AL/exAL article loads this stylesheet. */
+.al-exal-note .al-exal-figure--light {
+  display: block;
+}
+
+.al-exal-note .al-exal-figure--dark {
+  display: none;
+}
+
+html.dark-theme .al-exal-note .al-exal-figure--light,
+body.dark-theme .al-exal-note .al-exal-figure--light {
+  display: none;
+}
+
+html.dark-theme .al-exal-note .al-exal-figure--dark,
+body.dark-theme .al-exal-note .al-exal-figure--dark {
+  display: block;
+}
+
+.al-exal-note .al-exal-figure a {
+  border: 1px solid var(--border-color);
+  background: var(--surface-1);
+}
+
+.al-exal-note .al-exal-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.al-exal-note .al-exal-table table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.al-exal-note .al-exal-table caption {
+  color: var(--text-color);
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.65rem;
+}
+
+.al-exal-note .al-exal-table th,
+.al-exal-note .al-exal-table td {
+  padding: 0.65rem 0.4rem;
+  vertical-align: top;
+}
+
+.al-exal-note .al-exal-table th[scope="row"] {
+  background: transparent;
+  font-weight: 400;
+}
+
+.al-exal-note .al-exal-table th:first-child {
+  text-align: left;
+}
+
+.al-exal-note .al-exal-table td,
+.al-exal-note .al-exal-table thead th:not(:first-child) {
+  text-align: right;
+}
+
+.al-exal-note .al-exal-table td {
+  white-space: nowrap;
+}
+
+.al-exal-note .al-exal-loss-table .method-column {
+  width: 42%;
+}
+
+.al-exal-note .al-exal-interval-table .method-column,
+.al-exal-note .al-exal-calibration-table .method-column {
+  width: 37%;
+}
+
+@media (max-width: 600px) {
+  .al-exal-note .al-exal-figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+}
