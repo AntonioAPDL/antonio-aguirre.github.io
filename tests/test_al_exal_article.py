@@ -109,6 +109,7 @@ class ALExALArticleTests(unittest.TestCase):
                         self.assertTrue(svg.get("viewBox"))
                         self.assertNotIn("local_audit_reports", asset.read_text())
                         self.assertNotIn("package-src", asset.read_text())
+                        self.assertTrue(all(line == line.rstrip() for line in asset.read_text().splitlines()))
 
     def test_private_material_and_unverified_claims_stay_out(self):
         for phrase in (
@@ -194,6 +195,44 @@ class ALExALArticleTests(unittest.TestCase):
         ids = set(self.parsed.by_caption)
         regions = {r.get("aria-labelledby") for r in self.parsed.regions if r.get("tabindex") == "0"}
         self.assertTrue(ids.issubset(regions))
+
+    def test_all_matched_control_cells_remain_verified(self):
+        expected = {
+            "ml-controls-caption": [
+                ["AL, constant", "None", "0.10397", "0.830", "1.09"],
+                ["AL, constant", "Global", "0.10397", "0.830", "1.09"],
+                ["AL, affine", "None", "0.10390", "0.762", "1.04"],
+                ["AL, affine", "Global", "0.10390", "0.762", "1.04"],
+                ["AL, affine", "Standardized", "0.10390", "0.762", "1.04"],
+                ["AL, affine", "Risk-weighted", "0.10390", "0.769", "1.05"],
+                ["exAL, constant", "None", "0.11317", "10.031", "3.97"],
+                ["exAL, constant", "Global", "0.11182", "8.683", "3.24"],
+                ["exAL, affine", "None", "0.10571", "2.575", "2.40"],
+                ["exAL, affine", "Global", "0.10406", "0.920", "1.15"],
+                ["exAL, affine", "Standardized", "0.10377", "0.629", "0.94"],
+                ["exAL, affine", "Risk-weighted", "0.10380", "0.668", "0.98"],
+            ],
+            "vb-controls-caption": [
+                ["AL, constant", "None", "0.10394", "0.800", "1.06"],
+                ["AL, constant", "Global", "0.10394", "0.809", "1.06"],
+                ["AL, affine", "None", "0.10386", "0.726", "1.01"],
+                ["AL, affine", "Global", "0.10387", "0.739", "1.02"],
+                ["AL, affine", "Standardized", "0.10388", "0.740", "1.02"],
+                ["AL, affine", "Risk-weighted", "0.10389", "0.752", "1.04"],
+                ["exAL, constant", "None", "0.10883", "5.699", "3.08"],
+                ["exAL, constant", "Global", "0.10668", "3.540", "2.21"],
+                ["exAL, affine", "None", "0.10737", "4.237", "3.23"],
+                ["exAL, affine", "Global", "0.10431", "1.178", "1.30"],
+                ["exAL, affine", "Standardized", "0.10377", "0.638", "0.95"],
+                ["exAL, affine", "Risk-weighted", "0.10381", "0.675", "0.98"],
+            ],
+        }
+        for caption, rows in expected.items():
+            with self.subTest(caption=caption):
+                actual = self.parsed.by_caption[caption][1:]
+                self.assertEqual(len(actual), 12)
+                self.assertEqual({tuple(row[:2]): row[2:] for row in actual},
+                                 {tuple(row[:2]): row[2:] for row in rows})
 
     def test_fresh_ml_risks_and_the_stronger_gaussian_control(self):
         self.assertEqual(self.parsed.by_caption["primary-risk-caption"][1:], [
