@@ -1,4 +1,4 @@
-"""Keep the published simulation note, references, and display assets consistent."""
+"""Guard the reviewed estimated-scale note without depending on private analyses."""
 
 from datetime import date
 from html.parser import HTMLParser
@@ -19,18 +19,24 @@ class Tables(HTMLParser):
         super().__init__()
         self.tables, self.table, self.row, self.cell = [], None, None, None
         self.by_caption, self.caption_id = {}, None
+        self.regions, self.headings = [], []
 
     def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("role") == "region":
+            self.regions.append(attrs)
         if tag == "table":
             self.table = []
         elif tag == "caption":
-            self.caption_id = dict(attrs).get("id")
+            self.caption_id = attrs.get("id")
         elif tag == "br" and self.cell is not None:
             self.cell.append(" ")
         elif tag == "tr" and self.table is not None:
             self.row = []
         elif tag in {"th", "td"} and self.row is not None:
             self.cell = []
+            if tag == "th":
+                self.headings.append(attrs)
 
     def handle_data(self, value):
         if self.cell is not None:
@@ -59,15 +65,19 @@ class ALExALArticleTests(unittest.TestCase):
         cls.parsed = Tables()
         cls.parsed.feed(cls.body)
 
-    def test_publication_metadata(self):
+    def test_identity_and_revision_metadata(self):
         self.assertIs(self.metadata["published"], True)
+        self.assertEqual(self.metadata["title"], "When a fifth percentile needs a different slope")
         self.assertEqual(self.metadata["date"], date(2026, 12, 13))
+        self.assertEqual(self.metadata["updated"], date(2026, 12, 14))
+        self.assertEqual(self.metadata["last_modified_at"], self.metadata["updated"])
         self.assertEqual(self.metadata["permalink"], "/2026/12/13/al-exal-quantile-calibration/")
         self.assertFalse(self.metadata.get("noindex", False))
         self.assertIsNot(self.metadata.get("sitemap"), False)
+        self.assertEqual(len(list((ROOT / "_posts").glob("*al-exal-quantile-calibration*"))), 1)
         self.assertFalse((ROOT / "_drafts/al-exal-quantile-calibration.md").exists())
 
-    def test_all_seven_expected_references_are_used_in_the_body(self):
+    def test_each_retained_reference_supports_a_body_citation(self):
         body, references = self.body.split("## References", 1)
         entries = [line for line in references.splitlines() if line.startswith("- ")]
         expected = {
@@ -76,107 +86,166 @@ class ALExALArticleTests(unittest.TestCase):
             "https://doi.org/10.1214/25-BA1507",
             "https://doi.org/10.1111/insr.12114",
             "https://doi.org/10.1214/aos/1176345338",
-            "https://doi.org/10.21136/AM.2020.0295-19",
-            "https://doi.org/10.1093/biomet/asz006",
         }
-        self.assertEqual(len(entries), len(expected))
         actual = set()
         for entry in entries:
             url = re.search(r"\((https://doi\.org/.+)\)\.$", entry).group(1)
             actual.add(url)
             with self.subTest(url=url):
                 self.assertIn(url, body)
+        self.assertEqual(len(entries), len(expected))
         self.assertEqual(actual, expected)
 
-    def test_all_figure_variants_are_valid_local_assets(self):
-        figures = re.findall(r'include al_exal_figure.html name="([^"]+)"', self.body)
-        self.assertEqual(len(figures), 5)
-        self.assertEqual(set(figures), {"same-average", "latent-sign", "check-loss", "calibration-repair", "intervals"})
-        self.assertEqual(figures[0], "same-average")
-        for name in figures:
-            for theme in ["light", "dark"]:
-                for viewport in ["", "-mobile"]:
+    def test_four_new_displays_have_all_valid_theme_and_viewport_variants(self):
+        names = re.findall(r'include al_exal_figure.html name="([^"]+)"', self.body)
+        self.assertEqual(names, ["warning-curves", "line-geometry", "paired-gains", "repair-limits"])
+        for name in names:
+            for theme in ("light", "dark"):
+                for viewport in ("", "-mobile"):
                     asset = ROOT / f"public/images/blog/al-exal-quantile-calibration/{name}-{theme}{viewport}.svg"
                     with self.subTest(asset=asset.name):
-                        self.assertEqual(ET.parse(asset).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+                        svg = ET.parse(asset).getroot()
+                        self.assertEqual(svg.tag, "{http://www.w3.org/2000/svg}svg")
+                        self.assertTrue(svg.get("viewBox"))
+                        self.assertNotIn("local_audit_reports", asset.read_text())
+                        self.assertNotIn("package-src", asset.read_text())
 
-    def test_calibration_table_retains_the_verified_results(self):
-        self.assertEqual(self.parsed.by_caption["scale-calibration-caption"][1:], [
-            ["True quantile (oracle)", "5.00%", "0.000", "0.00"],
-            ["Raw exAL", "6.84%", "10.205", "4.01"],
-            ["Global correction", "5.09%", "8.779", "3.27"],
-            ["Proportional", "5.10%", "6.607", "2.93"],
-            ["Weighted proportional", "4.13%", "5.879", "2.55"],
-            ["Two-parameter / direct QR", "5.22%", "0.841", "1.07"],
-        ])
-
-    def test_private_research_and_unsupported_bound_are_not_published(self):
-        for phrase in ["unpublished", "working paper", "research status", "revision 2",
-                       "posterior-concentration", "Q-DESN", "1.817", "1.816", "above 6.43%"]:
+    def test_private_material_and_unverified_claims_stay_out(self):
+        for phrase in (
+            "local_audit_reports", "WEBSITE_CODEX", "Hetero_exAL.zip",
+            "feature/exdqlm-scale-calibration-vnext", "analysis/source", "reg.csv",
+            "c493ad0", "419cb7f", "unpublished", "working paper", "1.817",
+            "1.816", "posterior-concentration", "above 6.43%", "VERIFIED_",
+        ):
             with self.subTest(phrase=phrase):
-                self.assertNotIn(phrase.lower(), self.body.lower())
+                self.assertNotIn(phrase.lower(), self.text.lower())
+        for phrase in ("this matters", "cutting-edge", "actionable insights", "unique blend"):
+            self.assertNotIn(phrase, self.body.lower())
 
-    def test_scientific_limits_and_private_asset_boundary_remain_clear(self):
-        for phrase in ["scale was known", "unique solution", "training observations",
-                       "not a property of the correction", "not a claim that heteroskedasticity always",
-                       "one-step approximation", "not a full exAL refit",
-                       "no automatic coverage guarantee", "sandwich-adjusted Bayesian AL",
-                       "unpenalized check-loss objective", "not a corrected exAL posterior",
-                       "posterior predictive", "time structure"]:
+    def test_repository_checks_do_not_become_public_assets(self):
+        config = yaml.safe_load((ROOT / "_config.yml").read_text())
+        self.assertIn("tests/", config["exclude"])
+        self.assertIn("local_audit_reports/", config["exclude"])
+
+    def test_target_and_calibration_assumptions_are_explicit(self):
+        for phrase in (
+            "model quantile restriction", "zero shape", "log-scale term",
+            "restricted, misspecified regression class", "Posterior means",
+            "first sorted residual", "Ties remain ties",
+            "proportional to the scale", "not a consequence of knowing the scale",
+            "nonconstant affine", "minimizer set", "held-out corrections",
+            "not a guarantee", "not proof of a global maximum",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.body)
+        self.assertIn(r"\rho_\tau", self.body)
+        self.assertIn(r"F(a-\mid x)\leq\tau\leq F(a\mid x)", self.body)
+        self.assertIn("-1.64485+0.14206x", self.body)
+        self.assertIn("not an estimated exAL result", self.body)
+
+    def test_fresh_and_legacy_experiments_cannot_be_conflated(self):
+        for phrase in ("400 independent samples", "500 observations",
+                       "estimated affine", "same correction choices",
+                       "fresh observations", "whole dataset IDs"):
             self.assertIn(phrase, self.body)
-        for phrase in ["local_audit_reports", "WEBSITE_CODEX", "analysis/source", "reg.csv"]:
-            self.assertNotIn(phrase, self.body)
+        for retired in ("77/400", "374/400", "377/400", "10.4 times",
+                        "scale was known", "4.13%", "8.779", "6.607"):
+            self.assertNotIn(retired, self.body)
 
-    def test_matched_point_estimators_retain_the_verified_results(self):
-        self.assertEqual(self.parsed.by_caption["matched-caption"][1:], [
-            ["Laplace", "1.762", "1.615", "1.095"],
-            ["Normal", "0.890", "0.838", "0.581"],
-            ["Student (5 df)", "1.121", "1.012", "0.628"],
-            ["True exAL", "0.729", "0.674", "0.586"],
-            ["Perturbed exAL", "0.835", "0.778", "0.664"],
-            ["Normal, varying scale", "0.841", "0.773", "8.779"],
-        ])
+    def test_total_loss_and_uncertainty_objects_are_distinct(self):
+        for phrase in (
+            "**Total loss**", "**Excess loss**", "absolute conditional error",
+            "not an interval for the next response", "calibrated posterior",
+            "full case bootstrap", "scale and shape", "resampling weights",
+            "do not estimate pointwise quantile coverage", "independent pairs",
+            "not a rolling forecasting system",
+        ):
+            self.assertIn(phrase, self.body)
 
-    def test_two_stage_uncertainty_diagnostic_retains_counts_and_widths(self):
-        self.assertEqual(self.parsed.by_caption["propagation-caption"][1:], [
-            ["Vary slope; equal residual weights", "19.25% 77/400", "0.112"],
-            ["Fixed slope; bootstrap residual weights", "93.50% 374/400", "0.742"],
-            ["Propagate both stages", "94.25% 377/400", "0.754"],
-        ])
-        self.assertIn("399 slope draws per sample identical", self.body)
-        self.assertIn("Every residual still got equal weight", self.body)
-        self.assertIn("fixed-slope control", self.body)
-
-    def test_pointwise_intervals_remain_separate_from_future_hits(self):
-        self.assertEqual(self.parsed.by_caption["laplace-pointwise-caption"][1:], [
-            ["Bayesian AL posterior", "60.00%", "58.00%", "59.75%"],
-            ["Direct QR bootstrap", "96.25%", "96.50%", "93.75%"],
-            ["Recentered exAL bootstrap", "95.00%", "94.25%", "94.75%"],
-        ])
-        self.assertEqual(self.parsed.by_caption["scale-pointwise-caption"][1:], [
-            ["Bayesian AL posterior", "83.25%", "63.00%", "61.25%"],
-            ["Direct QR bootstrap", "95.25%", "95.50%", "94.50%"],
-            ["Recentered exAL bootstrap", "0.00%", "96.25%", "19.25%"],
-        ])
-        self.assertIn("not prediction intervals for future responses", self.body)
-
-    def test_optional_material_is_native_scoped_and_printable(self):
-        disclosures = re.findall(r'<details id="([^"]+)" markdown="1">', self.body)
-        self.assertEqual(len(disclosures), 6)
-        self.assertEqual(len(set(disclosures)), 6)
-        self.assertEqual(self.body.count("<summary>"), len(disclosures))
-        self.assertEqual(self.body.count("</details>"), len(disclosures))
+    def test_native_disclosures_and_theme_safe_printing_are_preserved(self):
+        ids = re.findall(r'<details id="([^"]+)" markdown="1">', self.body)
+        self.assertEqual(set(ids), {
+            "likelihood-details", "calibration-details", "comparison-details",
+            "uncertainty-details", "inference-details",
+        })
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(self.body.count("<summary>"), len(ids))
+        self.assertEqual(self.body.count("</details>"), len(ids))
         self.assertIn("/public/js/al-exal-quantile-calibration.js", self.body)
         script = (ROOT / "public/js/al-exal-quantile-calibration.js").read_text()
         self.assertIn('"beforeprint"', script)
         self.assertIn('"afterprint"', script)
         self.assertIn('".al-exal-note details"', script)
-        include = (ROOT / "_includes/al_exal_figure.html").read_text()
-        self.assertIn('loading="eager"', include)
+        self.assertIn('loading="eager"', (ROOT / "_includes/al_exal_figure.html").read_text())
 
-    def test_absolute_value_notation_cannot_become_a_markdown_table(self):
-        self.assertIn(r"\lvert h\rvert", self.body)
-        self.assertNotIn("$$|h|", self.body)
+    def test_print_palette_also_resets_header_and_page_surfaces(self):
+        css = (ROOT / "public/css/al-exal-quantile-calibration.css").read_text()
+        printing = css.split("@media print", 1)[1]
+        self.assertIn("html.dark-theme", printing)
+        self.assertIn("body.dark-theme", printing)
+        self.assertIn("--surface-2: #f1f6f3", printing)
+        self.assertIn("background: #ffffff !important", printing)
+
+    def test_tables_are_keyboard_accessible_and_semantic(self):
+        self.assertTrue(self.parsed.tables)
+        self.assertNotIn(None, self.parsed.by_caption)
+        self.assertTrue(all(h.get("scope") in {"col", "row", "colgroup", "rowgroup"}
+                            for h in self.parsed.headings))
+        ids = set(self.parsed.by_caption)
+        regions = {r.get("aria-labelledby") for r in self.parsed.regions if r.get("tabindex") == "0"}
+        self.assertTrue(ids.issubset(regions))
+
+    def test_fresh_ml_risks_and_the_stronger_gaussian_control(self):
+        self.assertEqual(self.parsed.by_caption["primary-risk-caption"][1:], [
+            ["QR / constant AL", "0.10397", "0.830", "1.09"],
+            ["Varying AL", "0.10390", "0.762", "1.04"],
+            ["Raw varying exAL", "0.10571", "2.575", "2.40"],
+            ["exAL + global shift", "0.10406", "0.920", "1.15"],
+            ["exAL + scaled shift", "0.10377", "0.629", "0.94"],
+            ["Gaussian + scale", "0.10354", "0.406", "0.76"],
+        ])
+        self.assertIn("0.128% of AL's total loss", self.body)
+        self.assertIn("17.4% of its excess loss", self.body)
+        self.assertIn("0.000091 to 0.000177", self.body)
+        self.assertIn("0.000085 to 0.000185", self.body)
+        self.assertIn("not the oracle", self.body)
+
+    def test_variational_primary_pair_remains_a_point_estimator_comparison(self):
+        self.assertIn("posterior-mean signals", self.body)
+        self.assertIn("0.000102", self.body)
+        self.assertIn("0.000063 to 0.000142", self.body)
+        self.assertIn("0.000058 to 0.000148", self.body)
+        self.assertIn("0.098% of total loss", self.body)
+        self.assertIn("13.8% of excess loss", self.body)
+        self.assertIn("not a claim about exact posterior inference", self.body)
+        self.assertIn("3,200 primary variational fits", self.body)
+        self.assertIn("did not establish adequate mixing for exAL", self.body)
+        self.assertIn("Only 22 fits met all targets", self.body)
+        self.assertIn("none of the exAL fits did", self.body)
+
+    def test_repair_failure_and_finite_sample_cost_are_not_hidden(self):
+        for phrase in ("200 additional samples", "0.000087", "0.000034 to 0.000140",
+                       "variance stayed the same", "jump", "4.51 percentage points",
+                       "fitted affine scale could not represent"):
+            self.assertIn(phrase, self.body)
+
+    def test_interior_hit_claims_use_new_estimated_scale_runs(self):
+        self.assertIn("1.11% and 8.74%", self.body)
+        self.assertIn("5.07% and 5.05%", self.body)
+        self.assertIn("not a promise about every fitted sample", self.body)
+
+    def test_unsettled_bootstrap_endpoints_cannot_become_coverage_claims(self):
+        for phrase in ("399 case resamples", "999 draws", "without failed fits",
+                       "two of the five", "0.05 local response", "0.070",
+                       "withholding a comparative coverage claim", "not proof"):
+            self.assertIn(phrase, self.body)
+        self.assertNotIn("pointwise-coverage-caption", self.parsed.by_caption)
+        for unsupported in ("98/100", "97/100", "96/100", "35/100", "20/100", "31/100"):
+            self.assertNotIn(unsupported, self.body)
+
+    def test_absolute_value_math_cannot_turn_into_a_markdown_table(self):
+        self.assertNotRegex(self.body, r"\$\$\s*\|")
+        self.assertEqual(self.body.count("$$") % 2, 0)
 
 
 if __name__ == "__main__":

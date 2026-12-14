@@ -1,0 +1,1386 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:ns4="http://www.w3.org/1999/xlink" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="900" height="900" viewBox="0 0 648 648" version="1.1" role="img" aria-labelledby="figure-title figure-description">
+ <desc id="figure-description">Prespecified fresh secondary designs: additive Laplace, correctly specified varying exAL, quadratic scale fitted with an affine scale, and changing standardized shape. The affine fit in the quadratic-scale case is an explicit deviation from the larger brief's proposed log-link diagnostic. Curves average conditional hits across training fits; no uncertainty band is shown. Curves are not joined across the changing-shape discontinuity at zero. Reflection changes shape without changing variance. The straight-line/affine-correction class cannot represent that design's true quantile jump; this is not a universal inconsistency claim. Each annotation reports paired raw-minus-standardized excess risk x1,000 and a 95% whole-ID bootstrap interval. These intervals describe mean risk gains, not pointwise quantile coverage. Designs were not selected by their rankings. Valid curve counts: Additive Laplace, 200; Correctly specified exAL, 200; Misspecified scale, 200; Changing shape, same variance, 200.</desc><title id="figure-title">Four conditional-hit panels compare raw, global and standardized exAL under additive, correctly specified, scale-misspecified and changing-shape designs; each includes its paired correction gain.</title><title>Four conditional-hit panels compare raw, global and standardized exAL under additive, correctly specified, scale-misspecified and changing-shape designs; each includes its paired correction gain.</title>
+ <metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>Four conditional-hit panels compare raw, global and standardized exAL under additive, correctly specified, scale-misspecified and changing-shape designs; each includes its paired correction gain.</dc:title>
+    <dc:description>Prespecified fresh secondary designs: additive Laplace, correctly specified varying exAL, quadratic scale fitted with an affine scale, and changing standardized shape. The affine fit in the quadratic-scale case is an explicit deviation from the larger brief's proposed log-link diagnostic. Curves average conditional hits across training fits; no uncertainty band is shown. Curves are not joined across the changing-shape discontinuity at zero. Reflection changes shape without changing variance. The straight-line/affine-correction class cannot represent that design's true quantile jump; this is not a universal inconsistency claim. Each annotation reports paired raw-minus-standardized excess risk x1,000 and a 95% whole-ID bootstrap interval. These intervals describe mean risk gains, not pointwise quantile coverage. Designs were not selected by their rankings. Valid curve counts: Additive Laplace, 200; Correctly specified exAL, 200; Misspecified scale, 200; Changing shape, same variance, 200.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+   </ns2:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648  L 648 648  L 648 0  L 0 0  z " style="fill: #101a18" />
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 68.04 273.6  L 307.8 273.6  L 307.8 144  L 68.04 144  z " style="fill: #101a18" />
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1" />
+     <g id="text_1">
+      
+      <g style="fill: #c7d6ce" transform="translate(113.657445 288.500391) scale(0.125 -0.125)">
+       <defs>
+        <path id="SourceSansPro-Regular-2d" d="M 262 1402  L 262 1805  L 1734 1805  L 1734 1402  L 262 1402  z " transform="scale(0.015625)" />
+        <path id="SourceSansPro-Regular-31" d="M 506 0  L 506 435  L 1440 435  L 1440 3443  L 698 3443  L 698 3782  Q 979 3834 1187 3907  Q 1395 3981 1562 4083  L 1965 4083  L 1965 435  L 2810 435  L 2810 0  L 506 0  z " transform="scale(0.015625)" />
+       </defs>
+       <use ns4:href="#SourceSansPro-Regular-2d" />
+       <use ns4:href="#SourceSansPro-Regular-31" x="31.099991" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2" />
+     <g id="text_2">
+      
+      <g style="fill: #c7d6ce" transform="translate(184.813555 288.500391) scale(0.125 -0.125)">
+       <defs>
+        <path id="SourceSansPro-Regular-30" d="M 1594 -77  Q 979 -77 630 476  Q 282 1030 282 2054  Q 282 3085 630 3622  Q 979 4160 1594 4160  Q 2202 4160 2550 3622  Q 2899 3085 2899 2054  Q 2899 1030 2550 476  Q 2202 -77 1594 -77  z M 1594 346  Q 1952 346 2169 752  Q 2387 1158 2387 2054  Q 2387 2950 2169 3344  Q 1952 3738 1594 3738  Q 1235 3738 1014 3344  Q 794 2950 794 2054  Q 794 1158 1014 752  Q 1235 346 1594 346  z " transform="scale(0.015625)" />
+       </defs>
+       <use ns4:href="#SourceSansPro-Regular-30" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3" />
+     <g id="text_3">
+      
+      <g style="fill: #c7d6ce" transform="translate(254.026305 288.500391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-31" />
+      </g>
+     </g>
+    </g>
+    <g id="text_4">
+     
+     <g style="fill: #f2f7f4" transform="translate(159.552813 303.963281) scale(0.125 -0.125)">
+      <defs>
+       <path id="SourceSansPro-Regular-50" d="M 576 0  L 576 4198  L 1773 4198  Q 2246 4198 2598 4083  Q 2950 3968 3148 3696  Q 3347 3424 3347 2963  Q 3347 2304 2918 1984  Q 2490 1664 1798 1664  L 1107 1664  L 1107 0  L 576 0  z M 1107 2099  L 1734 2099  Q 2285 2099 2550 2307  Q 2816 2515 2816 2963  Q 2816 3418 2537 3594  Q 2259 3770 1709 3770  L 1107 3770  L 1107 2099  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-72" d="M 525 0  L 525 3110  L 960 3110  L 1005 2547  L 1024 2547  Q 1184 2842 1414 3014  Q 1645 3187 1907 3187  Q 2093 3187 2240 3123  L 2138 2662  Q 2061 2688 1997 2701  Q 1933 2714 1837 2714  Q 1638 2714 1424 2554  Q 1210 2394 1050 1997  L 1050 0  L 525 0  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-65" d="M 1786 -77  Q 1370 -77 1030 118  Q 691 314 492 678  Q 294 1043 294 1549  Q 294 2061 496 2425  Q 698 2790 1018 2988  Q 1338 3187 1690 3187  Q 2285 3187 2608 2790  Q 2931 2394 2931 1728  Q 2931 1645 2928 1565  Q 2925 1485 2912 1427  L 813 1427  Q 845 934 1123 640  Q 1402 346 1850 346  Q 2074 346 2262 413  Q 2451 480 2624 589  L 2810 243  Q 2611 115 2358 19  Q 2106 -77 1786 -77  z M 806 1805  L 2470 1805  Q 2470 2278 2268 2524  Q 2067 2771 1702 2771  Q 1376 2771 1117 2518  Q 858 2266 806 1805  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-64" d="M 1587 -77  Q 1005 -77 653 348  Q 301 774 301 1549  Q 301 2054 489 2422  Q 678 2790 988 2988  Q 1299 3187 1651 3187  Q 1920 3187 2118 3091  Q 2317 2995 2522 2829  L 2496 3360  L 2496 4557  L 3027 4557  L 3027 0  L 2592 0  L 2547 365  L 2528 365  Q 2349 186 2105 54  Q 1862 -77 1587 -77  z M 1702 365  Q 2112 365 2496 794  L 2496 2419  Q 2298 2598 2115 2672  Q 1933 2746 1741 2746  Q 1491 2746 1289 2595  Q 1088 2445 966 2179  Q 845 1914 845 1555  Q 845 998 1069 681  Q 1293 365 1702 365  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-69" d="M 525 0  L 525 3110  L 1050 3110  L 1050 0  L 525 0  z M 792 3750  Q 638 3750 539 3843  Q 440 3936 440 4096  Q 440 4250 539 4346  Q 638 4442 792 4442  Q 946 4442 1045 4346  Q 1144 4250 1144 4096  Q 1144 3936 1045 3843  Q 946 3750 792 3750  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-63" d="M 1754 -77  Q 1344 -77 1011 115  Q 678 307 486 672  Q 294 1037 294 1549  Q 294 2074 502 2438  Q 710 2803 1052 2995  Q 1395 3187 1792 3187  Q 2099 3187 2320 3078  Q 2541 2970 2701 2822  L 2432 2477  Q 2298 2598 2147 2675  Q 1997 2752 1811 2752  Q 1530 2752 1309 2601  Q 1088 2451 963 2179  Q 838 1907 838 1549  Q 838 1018 1104 688  Q 1370 358 1798 358  Q 2016 358 2201 451  Q 2387 544 2528 672  L 2758 320  Q 2547 134 2291 28  Q 2035 -77 1754 -77  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-74" d="M 1504 -77  Q 1005 -77 809 211  Q 614 499 614 960  L 614 2682  L 154 2682  L 154 3078  L 640 3110  L 704 3981  L 1146 3981  L 1146 3110  L 1984 3110  L 1984 2682  L 1146 2682  L 1146 954  Q 1146 666 1251 509  Q 1357 352 1626 352  Q 1709 352 1805 381  Q 1901 410 1978 435  L 2080 38  Q 1952 -6 1801 -41  Q 1651 -77 1504 -77  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-6f" d="M 1734 -77  Q 1357 -77 1027 115  Q 698 307 496 672  Q 294 1037 294 1549  Q 294 2074 496 2438  Q 698 2803 1027 2995  Q 1357 3187 1734 3187  Q 2118 3187 2444 2995  Q 2771 2803 2972 2438  Q 3174 2074 3174 1549  Q 3174 1037 2972 672  Q 2771 307 2444 115  Q 2118 -77 1734 -77  z M 1734 358  Q 2138 358 2384 688  Q 2630 1018 2630 1549  Q 2630 2086 2384 2419  Q 2138 2752 1734 2752  Q 1338 2752 1088 2419  Q 838 2086 838 1549  Q 838 1018 1088 688  Q 1338 358 1734 358  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-20" transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-78" d="M 90 0  L 1107 1626  L 166 3110  L 736 3110  L 1152 2426  Q 1222 2304 1299 2169  Q 1376 2035 1459 1907  L 1485 1907  Q 1555 2035 1625 2169  Q 1696 2304 1766 2426  L 2144 3110  L 2694 3110  L 1754 1568  L 2765 0  L 2195 0  L 1741 723  Q 1658 864 1574 1005  Q 1491 1146 1402 1280  L 1376 1280  Q 1293 1146 1216 1008  Q 1139 870 1062 723  L 640 0  L 90 0  z " transform="scale(0.015625)" />
+      </defs>
+      <use ns4:href="#SourceSansPro-Regular-50" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="56.599991" />
+      <use ns4:href="#SourceSansPro-Regular-65" x="91.299988" />
+      <use ns4:href="#SourceSansPro-Regular-64" x="140.899979" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="196.399963" />
+      <use ns4:href="#SourceSansPro-Regular-63" x="220.999954" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="266.599945" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="300.399933" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="354.59993" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="389.299927" />
+      <use ns4:href="#SourceSansPro-Regular-78" x="409.299911" />
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 68.04 273.6  L 307.8 273.6  " clip-path="url(#p61c60e9f8b)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_5" />
+     <g id="text_5">
+      
+      <g style="fill: #c7d6ce" transform="translate(45.526328 278.050195) scale(0.125 -0.125)">
+       <defs>
+        <path id="SourceSansPro-Regular-25" d="M 1178 1651  Q 749 1651 486 1996  Q 224 2342 224 2982  Q 224 3610 486 3955  Q 749 4301 1178 4301  Q 1606 4301 1868 3955  Q 2131 3610 2131 2982  Q 2131 2342 1868 1996  Q 1606 1651 1178 1651  z M 1178 1978  Q 1421 1978 1574 2230  Q 1728 2483 1728 2982  Q 1728 3482 1574 3728  Q 1421 3974 1178 3974  Q 928 3974 774 3728  Q 621 3482 621 2982  Q 621 2483 774 2230  Q 928 1978 1178 1978  z M 1299 -77  L 3616 4275  L 3974 4275  L 1658 -77  L 1299 -77  z M 4106 -77  Q 3677 -77 3414 268  Q 3152 614 3152 1254  Q 3152 1882 3414 2227  Q 3677 2573 4106 2573  Q 4534 2573 4796 2227  Q 5059 1882 5059 1254  Q 5059 614 4796 268  Q 4534 -77 4106 -77  z M 4106 250  Q 4349 250 4502 502  Q 4656 755 4656 1254  Q 4656 1754 4502 2000  Q 4349 2246 4106 2246  Q 3856 2246 3702 2000  Q 3549 1754 3549 1254  Q 3549 755 3702 502  Q 3856 250 4106 250  z " transform="scale(0.015625)" />
+       </defs>
+       <use ns4:href="#SourceSansPro-Regular-30" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 68.04 201.547976  L 307.8 201.547976  " clip-path="url(#p61c60e9f8b)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_7" />
+     <g id="text_6">
+      
+      <g style="fill: #c7d6ce" transform="translate(45.526328 205.998171) scale(0.125 -0.125)">
+       <defs>
+        <path id="SourceSansPro-Regular-35" d="M 1498 -77  Q 1011 -77 691 96  Q 371 269 160 480  L 416 826  Q 602 646 845 502  Q 1088 358 1446 358  Q 1824 358 2083 611  Q 2342 864 2342 1293  Q 2342 1715 2105 1952  Q 1869 2189 1472 2189  Q 1261 2189 1110 2125  Q 960 2061 774 1939  L 493 2118  L 627 4083  L 2669 4083  L 2669 3629  L 1088 3629  L 979 2419  Q 1126 2496 1273 2541  Q 1421 2586 1606 2586  Q 1958 2586 2243 2448  Q 2528 2310 2701 2028  Q 2874 1747 2874 1306  Q 2874 864 2678 553  Q 2483 243 2169 83  Q 1856 -77 1498 -77  z " transform="scale(0.015625)" />
+       </defs>
+       <use ns4:href="#SourceSansPro-Regular-35" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="text_7">
+     
+     <g style="fill: #f2f7f4" transform="translate(38.963828 259.462109) rotate(-90) scale(0.125 -0.125)">
+      <defs>
+       <path id="SourceSansPro-Regular-43" d="M 2163 -77  Q 1638 -77 1225 182  Q 813 442 573 928  Q 333 1414 333 2099  Q 333 2778 576 3264  Q 819 3750 1241 4012  Q 1664 4275 2195 4275  Q 2579 4275 2873 4118  Q 3168 3962 3347 3757  L 3059 3411  Q 2893 3590 2681 3699  Q 2470 3808 2202 3808  Q 1805 3808 1507 3600  Q 1210 3392 1046 3014  Q 883 2637 883 2112  Q 883 1587 1043 1200  Q 1203 813 1494 601  Q 1786 390 2182 390  Q 2483 390 2720 518  Q 2957 646 3155 864  L 3450 531  Q 3200 243 2886 83  Q 2573 -77 2163 -77  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-6e" d="M 525 0  L 525 3110  L 960 3110  L 1005 2662  L 1024 2662  Q 1248 2886 1497 3036  Q 1747 3187 2067 3187  Q 2560 3187 2787 2876  Q 3014 2566 3014 1971  L 3014 0  L 2490 0  L 2490 1901  Q 2490 2336 2349 2534  Q 2208 2733 1901 2733  Q 1664 2733 1475 2611  Q 1286 2490 1050 2253  L 1050 0  L 525 0  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-61" d="M 1242 -77  Q 851 -77 592 156  Q 333 390 333 806  Q 333 1318 790 1590  Q 1248 1862 2240 1971  Q 2240 2170 2185 2349  Q 2131 2528 1993 2640  Q 1856 2752 1600 2752  Q 1331 2752 1094 2649  Q 858 2547 672 2419  L 467 2784  Q 685 2925 1001 3056  Q 1318 3187 1690 3187  Q 2259 3187 2515 2838  Q 2771 2490 2771 1907  L 2771 0  L 2336 0  L 2291 371  L 2272 371  Q 2054 192 1795 57  Q 1536 -77 1242 -77  z M 1395 346  Q 1619 346 1817 454  Q 2016 563 2240 762  L 2240 1626  Q 1466 1530 1155 1338  Q 845 1146 845 845  Q 845 582 1005 464  Q 1165 346 1395 346  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-6c" d="M 1082 -77  Q 787 -77 656 105  Q 525 288 525 627  L 525 4557  L 1050 4557  L 1050 589  Q 1050 467 1094 412  Q 1139 358 1197 358  Q 1222 358 1244 361  Q 1267 365 1312 371  L 1382 -26  Q 1331 -51 1260 -64  Q 1190 -77 1082 -77  z " transform="scale(0.015625)" />
+       <path id="SourceSansPro-Regular-68" d="M 525 0  L 525 4557  L 1050 4557  L 1050 3315  L 1030 2675  Q 1254 2886 1500 3036  Q 1747 3187 2067 3187  Q 2560 3187 2787 2876  Q 3014 2566 3014 1971  L 3014 0  L 2490 0  L 2490 1901  Q 2490 2336 2349 2534  Q 2208 2733 1901 2733  Q 1664 2733 1475 2611  Q 1286 2490 1050 2253  L 1050 0  L 525 0  z " transform="scale(0.015625)" />
+      </defs>
+      <use ns4:href="#SourceSansPro-Regular-43" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+      <use ns4:href="#SourceSansPro-Regular-6e" x="111.299988" />
+      <use ns4:href="#SourceSansPro-Regular-64" x="165.999985" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="221.499969" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="246.09996" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="279.899948" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="304.499939" />
+      <use ns4:href="#SourceSansPro-Regular-6e" x="358.699936" />
+      <use ns4:href="#SourceSansPro-Regular-61" x="413.399933" />
+      <use ns4:href="#SourceSansPro-Regular-6c" x="463.799927" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="489.299911" />
+      <use ns4:href="#SourceSansPro-Regular-68" x="509.299896" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="563.69989" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="588.299881" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="622.099869" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="642.099854" />
+      <use ns4:href="#SourceSansPro-Regular-61" x="676.79985" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="727.199844" />
+      <use ns4:href="#SourceSansPro-Regular-65" x="760.999832" />
+     </g>
+    </g>
+   </g>
+   <g id="line2d_8">
+    <path d="M 68.04 201.547976  L 307.8 201.547976  " clip-path="url(#p61c60e9f8b)" style="fill: none; stroke-dasharray: 1.725,2.875; stroke-dashoffset: 0; stroke: #c7d6ce; stroke-width: 1.15" />
+   </g>
+   <g id="line2d_9">
+    <path d="M 68.04 162.163094  L 92.016 162.816569  L 115.992 163.248003  L 139.968 163.461161  L 163.944 163.458595  L 187.92 163.241679  L 211.896 162.810634  L 235.872 162.164542  L 259.848 161.301348  L 283.824 160.21786  L 307.8 158.909735  L 307.8 158.909735  " clip-path="url(#p61c60e9f8b)" style="fill: none; stroke-dasharray: 9,3.6,1.8,3.6; stroke-dashoffset: 0; stroke: #8fd0e6; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_10">
+    <path d="M 68.04 201.034929  L 98.01 201.538536  L 127.98 201.817131  L 157.95 201.874922  L 187.92 201.714191  L 217.89 201.335352  L 247.86 200.736977  L 277.83 199.915809  L 307.8 198.866744  L 307.8 198.866744  " clip-path="url(#p61c60e9f8b)" style="fill: none; stroke-dasharray: 9,5.4; stroke-dashoffset: 0; stroke: #f0c95b; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_11">
+    <path d="M 68.04 200.682776  L 93.2148 201.33062  L 118.70725 201.762958  L 144.7632 201.978286  L 171.1368 201.967192  L 197.5104 201.727869  L 223.884 201.260509  L 250.2576 200.563314  L 275.4324 199.679965  L 300.6072 198.578815  L 307.8 198.22331  L 307.8 198.22331  " clip-path="url(#p61c60e9f8b)" style="fill: none; stroke: #80c596; stroke-width: 2.3; stroke-linecap: square" />
+   </g>
+   <g id="text_8">
+    
+    <g style="fill: #c7d6ce" transform="translate(68.04 133.632) scale(0.105 -0.105)">
+     <defs>
+      <path id="SourceSansPro-Regular-73" d="M 1338 -77  Q 1005 -77 704 48  Q 403 173 179 352  L 442 704  Q 646 544 864 438  Q 1082 333 1357 333  Q 1664 333 1817 477  Q 1971 621 1971 819  Q 1971 979 1865 1088  Q 1760 1197 1597 1270  Q 1434 1344 1261 1408  Q 1043 1491 832 1596  Q 621 1702 486 1872  Q 352 2042 352 2304  Q 352 2682 637 2934  Q 922 3187 1427 3187  Q 1715 3187 1964 3084  Q 2214 2982 2394 2835  L 2138 2502  Q 1978 2624 1805 2701  Q 1632 2778 1427 2778  Q 1133 2778 995 2643  Q 858 2509 858 2330  Q 858 2182 954 2089  Q 1050 1997 1203 1929  Q 1357 1862 1530 1792  Q 1754 1709 1971 1603  Q 2189 1498 2333 1322  Q 2477 1146 2477 851  Q 2477 602 2345 390  Q 2214 179 1961 51  Q 1709 -77 1338 -77  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-70" d="M 525 -1312  L 525 3110  L 960 3110  L 1005 2752  L 1024 2752  Q 1235 2931 1488 3059  Q 1741 3187 2016 3187  Q 2618 3187 2931 2755  Q 3245 2323 3245 1600  Q 3245 1075 3056 697  Q 2867 320 2563 121  Q 2259 -77 1901 -77  Q 1683 -77 1468 19  Q 1254 115 1037 282  L 1050 -262  L 1050 -1312  L 525 -1312  z M 1811 365  Q 2195 365 2448 694  Q 2701 1024 2701 1600  Q 2701 2112 2512 2429  Q 2323 2746 1882 2746  Q 1683 2746 1481 2637  Q 1280 2528 1050 2323  L 1050 691  Q 1261 512 1459 438  Q 1658 365 1811 365  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-43" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="111.299988" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="165.999985" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="207.899979" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="241.699966" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="292.09996" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="346.799957" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="380.599945" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="400.59993" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="442.499924" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="497.999908" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="532.699905" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="582.299896" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="632.69989" />
+    </g>
+   </g>
+   <g id="text_9">
+    
+    <g style="fill: #c7d6ce" transform="translate(68.04 323.47575) scale(0.105 -0.105)">
+     <defs>
+      <path id="SourceSansPro-Regular-67" d="M 1574 -1434  Q 1005 -1434 646 -1216  Q 288 -998 288 -595  Q 288 -397 409 -214  Q 531 -32 742 109  L 742 134  Q 627 205 547 333  Q 467 461 467 640  Q 467 838 576 985  Q 685 1133 806 1216  L 806 1242  Q 653 1370 528 1587  Q 403 1805 403 2080  Q 403 2419 563 2668  Q 723 2918 992 3052  Q 1261 3187 1574 3187  Q 1702 3187 1817 3164  Q 1933 3142 2016 3110  L 3098 3110  L 3098 2707  L 2458 2707  Q 2566 2605 2640 2435  Q 2714 2266 2714 2067  Q 2714 1734 2560 1491  Q 2406 1248 2150 1117  Q 1894 986 1574 986  Q 1325 986 1107 1094  Q 1024 1024 966 937  Q 909 851 909 723  Q 909 576 1027 480  Q 1146 384 1459 384  L 2061 384  Q 2605 384 2877 208  Q 3149 32 3149 -358  Q 3149 -646 2957 -889  Q 2765 -1133 2413 -1283  Q 2061 -1434 1574 -1434  z M 1574 1338  Q 1843 1338 2038 1539  Q 2234 1741 2234 2080  Q 2234 2419 2042 2611  Q 1850 2803 1574 2803  Q 1299 2803 1107 2611  Q 915 2419 915 2080  Q 915 1741 1110 1539  Q 1306 1338 1574 1338  z M 1651 -1069  Q 2099 -1069 2368 -873  Q 2637 -678 2637 -435  Q 2637 -218 2473 -134  Q 2310 -51 2010 -51  L 1472 -51  Q 1382 -51 1276 -38  Q 1171 -26 1069 0  Q 902 -122 825 -256  Q 749 -390 749 -525  Q 749 -774 989 -921  Q 1229 -1069 1651 -1069  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-3a" d="M 800 2227  Q 640 2227 528 2339  Q 416 2451 416 2624  Q 416 2810 528 2922  Q 640 3034 800 3034  Q 954 3034 1066 2922  Q 1178 2810 1178 2624  Q 1178 2451 1066 2339  Q 954 2227 800 2227  z M 800 -77  Q 640 -77 528 35  Q 416 147 416 320  Q 416 506 528 618  Q 640 730 800 730  Q 954 730 1066 618  Q 1178 506 1178 320  Q 1178 147 1066 35  Q 954 -77 800 -77  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-2b" d="M 1382 666  L 1382 1914  L 218 1914  L 218 2310  L 1382 2310  L 1382 3558  L 1798 3558  L 1798 2310  L 2963 2310  L 2963 1914  L 1798 1914  L 1798 666  L 1382 666  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-34" d="M 666 1549  L 1946 1549  L 1946 2733  Q 1946 2899 1958 3129  Q 1971 3360 1978 3520  L 1952 3520  Q 1875 3373 1792 3232  Q 1709 3091 1619 2944  L 666 1549  z M 1946 0  L 1946 1126  L 109 1126  L 109 1472  L 1856 4083  L 2445 4083  L 2445 1549  L 3002 1549  L 3002 1126  L 2445 1126  L 2445 0  L 1946 0  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-2e" d="M 800 -77  Q 640 -77 528 35  Q 416 147 416 320  Q 416 506 528 618  Q 640 730 800 730  Q 954 730 1066 618  Q 1178 506 1178 320  Q 1178 147 1066 35  Q 954 -77 800 -77  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-37" d="M 1133 0  Q 1171 768 1296 1379  Q 1421 1990 1667 2531  Q 1914 3072 2317 3629  L 282 3629  L 282 4083  L 2912 4083  L 2912 3757  Q 2547 3296 2316 2870  Q 2086 2445 1958 2013  Q 1830 1581 1766 1088  Q 1702 595 1677 0  L 1133 0  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-36" d="M 1670 2099  Q 1472 2099 1241 1971  Q 1011 1843 819 1562  Q 870 966 1097 652  Q 1325 339 1715 339  Q 2016 339 2221 585  Q 2426 832 2426 1235  Q 2426 1632 2237 1865  Q 2048 2099 1670 2099  z M 1715 -77  Q 1318 -77 998 140  Q 678 358 492 796  Q 307 1235 307 1888  Q 307 2707 528 3206  Q 749 3706 1104 3933  Q 1459 4160 1862 4160  Q 2195 4160 2435 4035  Q 2675 3910 2848 3725  L 2554 3398  Q 2432 3546 2253 3632  Q 2074 3718 1882 3718  Q 1594 3718 1357 3555  Q 1120 3392 969 3011  Q 819 2630 806 1984  Q 998 2221 1254 2358  Q 1510 2496 1760 2496  Q 2291 2496 2608 2179  Q 2925 1862 2925 1235  Q 2925 845 2758 550  Q 2592 256 2320 89  Q 2048 -77 1715 -77  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-43" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="111.299988" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="145.999985" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="180.699982" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="230.299973" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="275.899963" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="309.699951" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="334.299942" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="388.499939" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="443.199936" />
+     <use ns4:href="#SourceSansPro-Regular-67" x="463.199921" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="513.599915" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="563.999908" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="588.599899" />
+     <use ns4:href="#SourceSansPro-Regular-3a" x="643.299896" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="668.19989" />
+     <use ns4:href="#SourceSansPro-Regular-2b" x="688.199875" />
+     <use ns4:href="#SourceSansPro-Regular-34" x="737.899872" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="787.599869" />
+     <use ns4:href="#SourceSansPro-Regular-37" x="812.499863" />
+     <use ns4:href="#SourceSansPro-Regular-31" x="862.19986" />
+     <use ns4:href="#SourceSansPro-Regular-36" x="911.899857" />
+    </g>
+    
+    <g style="fill: #c7d6ce" transform="translate(68.04 334.8) scale(0.105 -0.105)">
+     <defs>
+      <path id="SourceSansPro-Regular-39" d="M 749 2848  Q 749 2451 937 2217  Q 1126 1984 1504 1984  Q 1709 1984 1936 2112  Q 2163 2240 2362 2528  Q 2310 3123 2080 3433  Q 1850 3744 1459 3744  Q 1165 3744 957 3497  Q 749 3251 749 2848  z M 1312 -77  Q 986 -77 739 48  Q 493 173 326 352  L 621 685  Q 749 538 925 448  Q 1101 358 1293 358  Q 1581 358 1824 524  Q 2067 691 2217 1075  Q 2368 1459 2374 2112  Q 2182 1869 1926 1728  Q 1670 1587 1414 1587  Q 890 1587 573 1904  Q 256 2221 256 2848  Q 256 3238 422 3532  Q 589 3827 861 3993  Q 1133 4160 1459 4160  Q 1862 4160 2182 3942  Q 2502 3725 2684 3289  Q 2867 2854 2867 2195  Q 2867 1376 2646 877  Q 2426 378 2074 150  Q 1722 -77 1312 -77  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-49" d="M 576 0  L 576 4198  L 1107 4198  L 1107 0  L 576 0  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-5b" d="M 602 -973  L 602 4531  L 1747 4531  L 1747 4230  L 998 4230  L 998 -672  L 1747 -672  L 1747 -973  L 602 -973  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-38" d="M 1600 -77  Q 1216 -77 915 67  Q 614 211 438 467  Q 262 723 262 1043  Q 262 1312 374 1520  Q 486 1728 662 1885  Q 838 2042 1030 2144  L 1030 2170  Q 806 2330 633 2560  Q 461 2790 461 3110  Q 461 3424 614 3661  Q 768 3898 1030 4029  Q 1293 4160 1619 4160  Q 2150 4160 2460 3853  Q 2771 3546 2771 3072  Q 2771 2861 2681 2672  Q 2592 2483 2464 2332  Q 2336 2182 2208 2086  L 2208 2061  Q 2394 1958 2554 1817  Q 2714 1677 2816 1481  Q 2918 1286 2918 1011  Q 2918 710 2755 460  Q 2592 211 2294 67  Q 1997 -77 1600 -77  z M 1888 2227  Q 2093 2413 2205 2617  Q 2317 2822 2317 3046  Q 2317 3347 2131 3558  Q 1946 3770 1606 3770  Q 1325 3770 1136 3590  Q 947 3411 947 3110  Q 947 2867 1078 2707  Q 1210 2547 1427 2435  Q 1645 2323 1888 2227  z M 1613 314  Q 1971 314 2192 515  Q 2413 717 2413 1030  Q 2413 1293 2259 1459  Q 2106 1626 1853 1747  Q 1600 1869 1306 1984  Q 1062 1824 899 1600  Q 736 1376 736 1094  Q 736 755 989 534  Q 1242 314 1613 314  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-2c" d="M 429 -1088  L 301 -781  Q 576 -659 729 -457  Q 883 -256 877 0  Q 864 -6 845 -6  Q 826 -6 813 -6  Q 659 -6 547 86  Q 435 179 435 358  Q 435 531 550 630  Q 666 730 826 730  Q 1030 730 1148 563  Q 1267 397 1267 109  Q 1267 -301 1043 -611  Q 819 -922 429 -1088  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-32" d="M 256 0  L 256 314  Q 870 928 1299 1392  Q 1728 1856 1952 2230  Q 2176 2605 2176 2931  Q 2176 3283 1984 3507  Q 1792 3731 1402 3731  Q 1146 3731 928 3587  Q 710 3443 531 3238  L 230 3539  Q 486 3821 777 3990  Q 1069 4160 1466 4160  Q 2035 4160 2361 3830  Q 2688 3501 2688 2957  Q 2688 2573 2473 2179  Q 2259 1786 1884 1354  Q 1510 922 1024 416  Q 1190 429 1369 441  Q 1549 454 1709 454  L 2893 454  L 2893 0  L 256 0  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-5d" d="M 198 -973  L 198 -672  L 941 -672  L 941 4230  L 198 4230  L 198 4531  L 1338 4531  L 1338 -973  L 198 -973  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-3b" d="M 800 2227  Q 640 2227 528 2339  Q 416 2451 416 2624  Q 416 2810 528 2922  Q 640 3034 800 3034  Q 954 3034 1066 2922  Q 1178 2810 1178 2624  Q 1178 2451 1066 2339  Q 954 2227 800 2227  z M 429 -1088  L 301 -781  Q 576 -659 729 -457  Q 883 -256 877 0  Q 864 -6 845 -6  Q 826 -6 813 -6  Q 659 -6 547 86  Q 435 179 435 358  Q 435 531 550 630  Q 666 730 826 730  Q 1030 730 1148 563  Q 1267 397 1267 109  Q 1267 -301 1043 -611  Q 819 -922 429 -1088  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-3d" d="M 218 2618  L 218 3014  L 2963 3014  L 2963 2618  L 218 2618  z M 218 1210  L 218 1606  L 2963 1606  L 2963 1210  L 218 1210  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-39" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="49.699997" />
+     <use ns4:href="#SourceSansPro-Regular-25" x="99.399994" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="181.799988" />
+     <use ns4:href="#SourceSansPro-Regular-43" x="201.799973" />
+     <use ns4:href="#SourceSansPro-Regular-49" x="258.899963" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="285.199951" />
+     <use ns4:href="#SourceSansPro-Regular-5b" x="305.199936" />
+     <use ns4:href="#SourceSansPro-Regular-2b" x="335.499924" />
+     <use ns4:href="#SourceSansPro-Regular-34" x="385.199921" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="434.899918" />
+     <use ns4:href="#SourceSansPro-Regular-31" x="459.799911" />
+     <use ns4:href="#SourceSansPro-Regular-38" x="509.499908" />
+     <use ns4:href="#SourceSansPro-Regular-39" x="559.199905" />
+     <use ns4:href="#SourceSansPro-Regular-2c" x="608.899902" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="633.799896" />
+     <use ns4:href="#SourceSansPro-Regular-2b" x="653.799881" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="703.499878" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="753.199875" />
+     <use ns4:href="#SourceSansPro-Regular-32" x="778.099869" />
+     <use ns4:href="#SourceSansPro-Regular-31" x="827.799866" />
+     <use ns4:href="#SourceSansPro-Regular-36" x="877.499863" />
+     <use ns4:href="#SourceSansPro-Regular-5d" x="927.19986" />
+     <use ns4:href="#SourceSansPro-Regular-3b" x="957.499847" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="982.399841" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="1002.399826" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1057.899811" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="1108.299805" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="1132.899796" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="1167.599792" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="1217.199783" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1272.699768" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1292.699753" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1347.39975" />
+     <use ns4:href="#SourceSansPro-Regular-3d" x="1367.399734" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1417.099731" />
+     <use ns4:href="#SourceSansPro-Regular-32" x="1437.099716" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1486.799713" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1536.49971" />
+    </g>
+   </g>
+   <g id="text_10">
+    
+    <g style="fill: #f2f7f4" transform="translate(68.04 109) scale(0.125 -0.125)">
+     <defs>
+      <path id="SourceSansPro-Regular-41" d="M 1299 2349  L 1101 1709  L 2362 1709  L 2163 2349  Q 2048 2701 1945 3049  Q 1843 3398 1741 3763  L 1715 3763  Q 1619 3398 1516 3049  Q 1414 2701 1299 2349  z M 19 0  L 1440 4198  L 2042 4198  L 3462 0  L 2893 0  L 2496 1280  L 966 1280  L 563 0  L 19 0  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-76" d="M 1197 0  L 77 3110  L 621 3110  L 1210 1344  Q 1280 1114 1353 883  Q 1427 653 1498 429  L 1523 429  Q 1594 653 1667 883  Q 1741 1114 1805 1344  L 2394 3110  L 2912 3110  L 1811 0  L 1197 0  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-4c" d="M 576 0  L 576 4198  L 1107 4198  L 1107 454  L 2944 454  L 2944 0  L 576 0  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-41" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="54.399994" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="109.899979" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="165.399963" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="189.999954" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="223.799942" />
+     <use ns4:href="#SourceSansPro-Regular-76" x="248.399933" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="295.09993" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="344.699921" />
+     <use ns4:href="#SourceSansPro-Regular-4c" x="364.699905" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="413.299896" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="463.69989" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="519.199875" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="544.69986" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="595.099854" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="640.699844" />
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_3">
+    <path d="M 382.32 273.6  L 622.08 273.6  L 622.08 144  L 382.32 144  z " style="fill: #101a18" />
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_12" />
+     <g id="text_11">
+      
+      <g style="fill: #c7d6ce" transform="translate(427.937445 288.500391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-2d" />
+       <use ns4:href="#SourceSansPro-Regular-31" x="31.099991" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_13" />
+     <g id="text_12">
+      
+      <g style="fill: #c7d6ce" transform="translate(499.093555 288.500391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-30" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_14" />
+     <g id="text_13">
+      
+      <g style="fill: #c7d6ce" transform="translate(568.306305 288.500391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-31" />
+      </g>
+     </g>
+    </g>
+    <g id="text_14">
+     
+     <g style="fill: #f2f7f4" transform="translate(473.832812 303.963281) scale(0.125 -0.125)">
+      <use ns4:href="#SourceSansPro-Regular-50" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="56.599991" />
+      <use ns4:href="#SourceSansPro-Regular-65" x="91.299988" />
+      <use ns4:href="#SourceSansPro-Regular-64" x="140.899979" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="196.399963" />
+      <use ns4:href="#SourceSansPro-Regular-63" x="220.999954" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="266.599945" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="300.399933" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="354.59993" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="389.299927" />
+      <use ns4:href="#SourceSansPro-Regular-78" x="409.299911" />
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <path d="M 382.32 273.6  L 622.08 273.6  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_16" />
+     <g id="text_15">
+      
+      <g style="fill: #c7d6ce" transform="translate(359.806328 278.050195) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-30" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_17">
+      <path d="M 382.32 233.636756  L 622.08 233.636756  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_18" />
+     <g id="text_16">
+      
+      <g style="fill: #c7d6ce" transform="translate(359.806328 238.086952) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-32" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19">
+      <path d="M 382.32 193.673513  L 622.08 193.673513  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_20" />
+     <g id="text_17">
+      
+      <g style="fill: #c7d6ce" transform="translate(359.806328 198.123708) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-34" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_21">
+      <path d="M 382.32 153.710269  L 622.08 153.710269  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_22" />
+     <g id="text_18">
+      
+      <g style="fill: #c7d6ce" transform="translate(359.806328 158.160465) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-36" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <path d="M 382.32 173.691891  L 622.08 173.691891  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke-dasharray: 1.725,2.875; stroke-dashoffset: 0; stroke: #c7d6ce; stroke-width: 1.15" />
+   </g>
+   <g id="line2d_24">
+    <path d="M 382.32 158.909735  L 384.7176 160.327084  L 387.1152 161.55118  L 390.7116 163.087376  L 394.308 164.33135  L 397.9044 165.342556  L 402.6996 166.406354  L 407.4948 167.218185  L 413.4888 167.96756  L 419.4828 168.498079  L 426.6756 168.926588  L 436.266 169.254101  L 448.254 169.413456  L 463.8384 169.384715  L 489.0132 169.084317  L 622.08 167.154783  L 622.08 167.154783  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke-dasharray: 9,3.6,1.8,3.6; stroke-dashoffset: 0; stroke: #8fd0e6; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_25">
+    <path d="M 382.32 171.329243  L 385.9164 172.599942  L 389.5128 173.567865  L 393.1092 174.300923  L 397.9044 174.999521  L 402.6996 175.459076  L 408.6936 175.791683  L 415.8864 175.945155  L 425.4768 175.884941  L 437.4648 175.569105  L 457.8444 174.774088  L 512.9892 172.544037  L 546.5556 171.445242  L 583.7184 170.455337  L 622.08 169.630852  L 622.08 169.630852  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke-dasharray: 9,5.4; stroke-dashoffset: 0; stroke: #f0c95b; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_26">
+    <path d="M 382.32 164.247484  L 384.7176 165.650513  L 387.1152 166.860187  L 390.7116 168.374863  L 394.308 169.597735  L 397.9044 170.58844  L 402.6996 171.625999  L 407.4948 172.412936  L 413.4888 173.133168  L 420.6816 173.716904  L 429.0732 174.130372  L 438.6636 174.369776  L 451.8504 174.451179  L 469.8324 174.315921  L 502.2 173.810126  L 584.9172 172.484617  L 622.08 172.017002  L 622.08 172.017002  " clip-path="url(#pc4bf72154c)" style="fill: none; stroke: #80c596; stroke-width: 2.3; stroke-linecap: square" />
+   </g>
+   <g id="text_19">
+    
+    <g style="fill: #c7d6ce" transform="translate(382.32 133.632) scale(0.105 -0.105)">
+     <defs>
+      <path id="SourceSansPro-Regular-56" d="M 1344 0  L 0 4198  L 570 4198  L 1242 1933  Q 1357 1562 1443 1238  Q 1530 915 1651 544  L 1677 544  Q 1792 915 1881 1238  Q 1971 1562 2080 1933  L 2752 4198  L 3296 4198  L 1965 0  L 1344 0  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-79" d="M 576 -1338  Q 474 -1338 381 -1318  Q 288 -1299 211 -1274  L 314 -858  Q 365 -870 429 -886  Q 493 -902 550 -902  Q 813 -902 985 -713  Q 1158 -525 1254 -237  L 1325 -6  L 77 3110  L 621 3110  L 1254 1389  Q 1325 1190 1405 960  Q 1485 730 1555 512  L 1581 512  Q 1651 723 1715 953  Q 1779 1184 1843 1389  L 2400 3110  L 2912 3110  L 1741 -256  Q 1632 -563 1481 -806  Q 1331 -1050 1110 -1194  Q 890 -1338 576 -1338  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-66" d="M 614 0  L 614 2682  L 192 2682  L 192 3078  L 614 3110  L 614 3603  Q 614 4077 835 4355  Q 1056 4634 1523 4634  Q 1670 4634 1804 4605  Q 1939 4576 2042 4531  L 1926 4128  Q 1754 4205 1574 4205  Q 1139 4205 1139 3603  L 1139 3110  L 1798 3110  L 1798 2682  L 1139 2682  L 1139 0  L 614 0  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-56" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="51.499985" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="101.899979" />
+     <use ns4:href="#SourceSansPro-Regular-79" x="136.599976" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="183.299973" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="207.899963" />
+     <use ns4:href="#SourceSansPro-Regular-67" x="262.59996" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="312.999954" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="332.999939" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="383.399933" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="412.59993" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="441.799927" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="466.399918" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="521.099915" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="570.699905" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="590.69989" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="632.599884" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="688.099869" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="722.799866" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="772.399857" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="822.79985" />
+    </g>
+   </g>
+   <g id="text_20">
+    
+    <g style="fill: #c7d6ce" transform="translate(382.32 323.47575) scale(0.105 -0.105)">
+     <use ns4:href="#SourceSansPro-Regular-43" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="111.299988" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="145.999985" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="180.699982" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="230.299973" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="275.899963" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="309.699951" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="334.299942" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="388.499939" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="443.199936" />
+     <use ns4:href="#SourceSansPro-Regular-67" x="463.199921" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="513.599915" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="563.999908" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="588.599899" />
+     <use ns4:href="#SourceSansPro-Regular-3a" x="643.299896" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="668.19989" />
+     <use ns4:href="#SourceSansPro-Regular-2d" x="688.199875" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="719.299866" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="768.999863" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="793.899857" />
+     <use ns4:href="#SourceSansPro-Regular-38" x="843.599854" />
+     <use ns4:href="#SourceSansPro-Regular-37" x="893.29985" />
+    </g>
+    
+    <g style="fill: #c7d6ce" transform="translate(382.32 334.8) scale(0.105 -0.105)">
+     <defs>
+      <path id="SourceSansPro-Regular-33" d="M 1510 -77  Q 1024 -77 697 99  Q 371 275 166 499  L 435 845  Q 621 653 870 505  Q 1120 358 1478 358  Q 1850 358 2086 563  Q 2323 768 2323 1107  Q 2323 1350 2198 1532  Q 2074 1715 1789 1817  Q 1504 1920 1018 1920  L 1018 2323  Q 1453 2323 1705 2425  Q 1958 2528 2067 2701  Q 2176 2874 2176 3085  Q 2176 3386 1987 3558  Q 1798 3731 1472 3731  Q 1216 3731 1001 3616  Q 787 3501 602 3315  L 320 3648  Q 557 3872 845 4016  Q 1133 4160 1491 4160  Q 2022 4160 2368 3888  Q 2714 3616 2714 3123  Q 2714 2752 2509 2515  Q 2304 2278 1971 2150  L 1971 2125  Q 2342 2042 2598 1776  Q 2854 1510 2854 1088  Q 2854 730 2675 467  Q 2496 205 2192 64  Q 1888 -77 1510 -77  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-39" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="49.699997" />
+     <use ns4:href="#SourceSansPro-Regular-25" x="99.399994" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="181.799988" />
+     <use ns4:href="#SourceSansPro-Regular-43" x="201.799973" />
+     <use ns4:href="#SourceSansPro-Regular-49" x="258.899963" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="285.199951" />
+     <use ns4:href="#SourceSansPro-Regular-5b" x="305.199936" />
+     <use ns4:href="#SourceSansPro-Regular-2d" x="335.499924" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="366.599915" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="416.299911" />
+     <use ns4:href="#SourceSansPro-Regular-31" x="441.199905" />
+     <use ns4:href="#SourceSansPro-Regular-34" x="490.899902" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="540.599899" />
+     <use ns4:href="#SourceSansPro-Regular-2c" x="590.299896" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="615.19989" />
+     <use ns4:href="#SourceSansPro-Regular-2d" x="635.199875" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="666.299866" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="715.999863" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="740.899857" />
+     <use ns4:href="#SourceSansPro-Regular-33" x="790.599854" />
+     <use ns4:href="#SourceSansPro-Regular-34" x="840.29985" />
+     <use ns4:href="#SourceSansPro-Regular-5d" x="889.999847" />
+     <use ns4:href="#SourceSansPro-Regular-3b" x="920.299835" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="945.199829" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="965.199814" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1020.699799" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="1071.099792" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="1095.699783" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="1130.39978" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="1179.999771" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1235.499756" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1255.499741" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1310.199738" />
+     <use ns4:href="#SourceSansPro-Regular-3d" x="1330.199722" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1379.899719" />
+     <use ns4:href="#SourceSansPro-Regular-32" x="1399.899704" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1449.599701" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1499.299698" />
+    </g>
+   </g>
+   <g id="text_21">
+    
+    <g style="fill: #f2f7f4" transform="translate(382.32 109) scale(0.125 -0.125)">
+     <use ns4:href="#SourceSansPro-Regular-43" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="111.299988" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="145.999985" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="180.699982" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="230.299973" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="275.899963" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="309.699951" />
+     <use ns4:href="#SourceSansPro-Regular-79" x="335.199936" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="381.899933" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="401.899918" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="443.799911" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="499.299896" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="548.899887" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="594.499878" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="619.099869" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="648.299866" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="672.899857" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="722.499847" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="777.999832" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="797.999817" />
+     <use ns4:href="#SourceSansPro-Regular-78" x="847.599808" />
+     <use ns4:href="#SourceSansPro-Regular-41" x="892.199799" />
+     <use ns4:href="#SourceSansPro-Regular-4c" x="946.599792" />
+    </g>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_4">
+    <path d="M 68.04 532.8  L 307.8 532.8  L 307.8 403.2  L 68.04 403.2  z " style="fill: #101a18" />
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_7">
+     <g id="line2d_27" />
+     <g id="text_22">
+      
+      <g style="fill: #c7d6ce" transform="translate(113.657445 547.700391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-2d" />
+       <use ns4:href="#SourceSansPro-Regular-31" x="31.099991" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_28" />
+     <g id="text_23">
+      
+      <g style="fill: #c7d6ce" transform="translate(184.813555 547.700391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-30" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_29" />
+     <g id="text_24">
+      
+      <g style="fill: #c7d6ce" transform="translate(254.026305 547.700391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-31" />
+      </g>
+     </g>
+    </g>
+    <g id="text_25">
+     
+     <g style="fill: #f2f7f4" transform="translate(159.552813 563.163281) scale(0.125 -0.125)">
+      <use ns4:href="#SourceSansPro-Regular-50" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="56.599991" />
+      <use ns4:href="#SourceSansPro-Regular-65" x="91.299988" />
+      <use ns4:href="#SourceSansPro-Regular-64" x="140.899979" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="196.399963" />
+      <use ns4:href="#SourceSansPro-Regular-63" x="220.999954" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="266.599945" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="300.399933" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="354.59993" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="389.299927" />
+      <use ns4:href="#SourceSansPro-Regular-78" x="409.299911" />
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_7">
+     <g id="line2d_30">
+      <path d="M 68.04 532.8  L 307.8 532.8  " clip-path="url(#pcbf3fc12c1)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_31" />
+     <g id="text_26">
+      
+      <g style="fill: #c7d6ce" transform="translate(45.526328 537.250195) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-30" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_32">
+      <path d="M 68.04 488.73028  L 307.8 488.73028  " clip-path="url(#pcbf3fc12c1)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_33" />
+     <g id="text_27">
+      
+      <g style="fill: #c7d6ce" transform="translate(39.313437 493.180475) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-31" />
+       <use ns4:href="#SourceSansPro-Regular-30" x="49.699997" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="99.399994" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_34">
+      <path d="M 68.04 444.66056  L 307.8 444.66056  " clip-path="url(#pcbf3fc12c1)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_35" />
+     <g id="text_28">
+      
+      <g style="fill: #c7d6ce" transform="translate(39.313437 449.110755) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-32" />
+       <use ns4:href="#SourceSansPro-Regular-30" x="49.699997" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="99.399994" />
+      </g>
+     </g>
+    </g>
+    <g id="text_29">
+     
+     <g style="fill: #f2f7f4" transform="translate(32.750937 518.662109) rotate(-90) scale(0.125 -0.125)">
+      <use ns4:href="#SourceSansPro-Regular-43" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+      <use ns4:href="#SourceSansPro-Regular-6e" x="111.299988" />
+      <use ns4:href="#SourceSansPro-Regular-64" x="165.999985" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="221.499969" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="246.09996" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="279.899948" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="304.499939" />
+      <use ns4:href="#SourceSansPro-Regular-6e" x="358.699936" />
+      <use ns4:href="#SourceSansPro-Regular-61" x="413.399933" />
+      <use ns4:href="#SourceSansPro-Regular-6c" x="463.799927" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="489.299911" />
+      <use ns4:href="#SourceSansPro-Regular-68" x="509.299896" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="563.69989" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="588.299881" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="622.099869" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="642.099854" />
+      <use ns4:href="#SourceSansPro-Regular-61" x="676.79985" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="727.199844" />
+      <use ns4:href="#SourceSansPro-Regular-65" x="760.999832" />
+     </g>
+    </g>
+   </g>
+   <g id="line2d_36">
+    <path d="M 68.04 510.76514  L 307.8 510.76514  " clip-path="url(#pcbf3fc12c1)" style="fill: none; stroke-dasharray: 1.725,2.875; stroke-dashoffset: 0; stroke: #c7d6ce; stroke-width: 1.15" />
+   </g>
+   <g id="line2d_37">
+    <path d="M 68.04 418.109735  L 72.8352 424.612812  L 77.6304 431.555252  L 82.4256 438.937054  L 87.2208 446.743635  L 92.016 454.940284  L 98.01 465.638021  L 115.992 498.327673  L 119.5884 504.327005  L 123.1848 509.897747  L 126.7812 514.931979  L 129.1788 517.94376  L 131.5764 520.655066  L 133.974 523.052297  L 136.3716 525.130163  L 138.7692 526.892427  L 141.1668 528.352004  L 143.5644 529.530292  L 145.962 530.455743  L 148.3596 531.161775  L 150.7572 531.684278  L 154.3536 532.201619  L 157.95 532.49497  L 163.944 532.708227  L 174.7332 532.788497  L 209.4984 532.743895  L 216.6912 532.559703  L 221.4864 532.204961  L 225.0828 531.691176  L 227.4804 531.172357  L 229.878 530.471324  L 232.2756 529.552376  L 234.6732 528.38223  L 237.0708 526.93249  L 239.4684 525.181733  L 241.866 523.11694  L 244.2636 520.734169  L 246.6612 518.038478  L 249.0588 515.043196  L 251.4564 511.768722  L 255.0528 506.391503  L 258.6492 500.548404  L 263.4444 492.226118  L 270.6372 479.123674  L 280.2276 461.607889  L 286.2216 451.115143  L 291.0168 443.118809  L 295.812 435.529673  L 300.6072 428.37207  L 305.4024 421.653093  L 307.8 418.45684  L 307.8 418.45684  " clip-path="url(#pcbf3fc12c1)" style="fill: none; stroke-dasharray: 9,3.6,1.8,3.6; stroke-dashoffset: 0; stroke: #8fd0e6; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_38">
+    <path d="M 68.04 442.452805  L 72.8352 449.649401  L 78.8292 459.086119  L 86.022 470.915227  L 101.6064 496.84673  L 106.4016 504.268867  L 109.998 509.445754  L 113.5944 514.190517  L 115.992 517.073753  L 118.70725 520.039245  L 120.7872 522.08244  L 123.1848 524.182876  L 125.5824 526.007483  L 127.98 527.559936  L 130.3776 528.851012  L 132.7752 529.898196  L 135.1728 530.724715  L 137.5704 531.358082  L 141.1668 532.011699  L 144.7632 532.399318  L 149.5584 532.655283  L 156.7512 532.775045  L 180.7272 532.799919  L 223.884 532.712583  L 229.878 532.473796  L 233.4744 532.147687  L 237.0708 531.586623  L 239.4684 531.034138  L 241.866 530.303937  L 244.2636 529.367483  L 246.6612 528.1996  L 249.0588 526.780104  L 251.4564 525.095001  L 253.854 523.137155  L 256.2516 520.906425  L 258.6492 518.409318  L 261.0468 515.65828  L 264.6432 511.09478  L 268.2396 506.073916  L 271.836 500.680779  L 276.6312 493.064126  L 283.824 481.130955  L 294.6132 463.174205  L 300.6072 453.590404  L 306.6012 444.4617  L 307.8 442.697688  L 307.8 442.697688  " clip-path="url(#pcbf3fc12c1)" style="fill: none; stroke-dasharray: 9,5.4; stroke-dashoffset: 0; stroke: #f0c95b; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_39">
+    <path d="M 68.04 442.405171  L 72.8352 449.59859  L 78.8292 459.031457  L 86.022 470.856554  L 101.6064 496.785668  L 106.4016 504.21012  L 109.998 509.389993  L 113.5944 514.138848  L 115.992 517.025403  L 118.70725 519.995162  L 120.7872 522.041931  L 123.1848 524.146729  L 125.5824 525.975853  L 127.98 527.532849  L 130.3776 528.828362  L 132.7752 529.879746  L 135.1728 530.710113  L 137.5704 531.346884  L 141.1668 532.004652  L 144.7632 532.395251  L 149.5584 532.653603  L 156.7512 532.774736  L 179.5284 532.799905  L 223.884 532.711892  L 229.878 532.471093  L 233.4744 532.142507  L 237.0708 531.57771  L 239.4684 531.022003  L 241.866 530.288034  L 244.2636 529.347356  L 246.6612 528.17492  L 249.0588 526.750696  L 251.4564 525.060855  L 253.854 523.098423  L 256.2516 520.863404  L 258.6492 518.362428  L 261.0468 515.608035  L 264.6432 511.040588  L 268.2396 506.017147  L 271.836 500.622762  L 276.6312 493.006291  L 283.824 481.076453  L 294.6132 463.128609  L 300.6072 453.550485  L 306.6012 444.427403  L 307.8 442.664485  L 307.8 442.664485  " clip-path="url(#pcbf3fc12c1)" style="fill: none; stroke: #80c596; stroke-width: 2.3; stroke-linecap: square" />
+   </g>
+   <g id="text_30">
+    
+    <g style="fill: #c7d6ce" transform="translate(68.04 392.832) scale(0.105 -0.105)">
+     <defs>
+      <path id="SourceSansPro-Regular-51" d="M 2125 365  Q 2502 365 2780 579  Q 3059 794 3212 1187  Q 3366 1581 3366 2118  Q 3366 2899 3027 3353  Q 2688 3808 2125 3808  Q 1562 3808 1222 3353  Q 883 2899 883 2118  Q 883 1581 1036 1187  Q 1190 794 1472 579  Q 1754 365 2125 365  z M 3411 -1056  Q 2829 -1056 2438 -771  Q 2048 -486 1862 -58  Q 1408 6 1062 288  Q 717 570 525 1037  Q 333 1504 333 2118  Q 333 2790 560 3273  Q 787 3757 1193 4016  Q 1600 4275 2125 4275  Q 2656 4275 3059 4016  Q 3462 3757 3692 3273  Q 3923 2790 3923 2118  Q 3923 1517 3737 1056  Q 3552 595 3219 310  Q 2886 26 2438 -51  Q 2586 -326 2858 -467  Q 3130 -608 3469 -608  Q 3610 -608 3718 -592  Q 3827 -576 3910 -550  L 4013 -960  Q 3917 -998 3757 -1027  Q 3597 -1056 3411 -1056  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-75" d="M 1434 -77  Q 941 -77 710 233  Q 480 544 480 1139  L 480 3110  L 1011 3110  L 1011 1210  Q 1011 774 1148 576  Q 1286 378 1594 378  Q 1837 378 2025 502  Q 2214 627 2432 902  L 2432 3110  L 2957 3110  L 2957 0  L 2522 0  L 2477 486  L 2458 486  Q 2240 230 1997 76  Q 1754 -77 1434 -77  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-51" />
+     <use ns4:href="#SourceSansPro-Regular-75" x="66.399994" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="120.799988" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="171.199982" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="226.699966" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="261.399963" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="311.799957" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="345.599945" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="370.199936" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="415.799927" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="435.799911" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="469.599899" />
+     <use ns4:href="#SourceSansPro-Regular-75" x="504.299896" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="558.69989" />
+     <use ns4:href="#SourceSansPro-Regular-68" x="592.499878" />
+     <use ns4:href="#SourceSansPro-Regular-3b" x="646.899872" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="671.799866" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="691.79985" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="720.999847" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="745.599838" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="779.399826" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="813.199814" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="862.799805" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="918.299789" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="938.299774" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="988.699768" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="1017.899765" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="1047.099762" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1071.699753" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="1126.39975" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1175.999741" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="1195.999725" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="1237.899719" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1283.49971" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="1333.899704" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="1359.399689" />
+    </g>
+   </g>
+   <g id="text_31">
+    
+    <g style="fill: #c7d6ce" transform="translate(68.04 582.67575) scale(0.105 -0.105)">
+     <use ns4:href="#SourceSansPro-Regular-43" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="111.299988" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="145.999985" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="180.699982" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="230.299973" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="275.899963" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="309.699951" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="334.299942" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="388.499939" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="443.199936" />
+     <use ns4:href="#SourceSansPro-Regular-67" x="463.199921" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="513.599915" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="563.999908" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="588.599899" />
+     <use ns4:href="#SourceSansPro-Regular-3a" x="643.299896" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="668.19989" />
+     <use ns4:href="#SourceSansPro-Regular-2b" x="688.199875" />
+     <use ns4:href="#SourceSansPro-Regular-38" x="737.899872" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="787.599869" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="812.499863" />
+     <use ns4:href="#SourceSansPro-Regular-32" x="862.19986" />
+     <use ns4:href="#SourceSansPro-Regular-33" x="911.899857" />
+    </g>
+    
+    <g style="fill: #c7d6ce" transform="translate(68.04 594) scale(0.105 -0.105)">
+     <use ns4:href="#SourceSansPro-Regular-39" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="49.699997" />
+     <use ns4:href="#SourceSansPro-Regular-25" x="99.399994" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="181.799988" />
+     <use ns4:href="#SourceSansPro-Regular-43" x="201.799973" />
+     <use ns4:href="#SourceSansPro-Regular-49" x="258.899963" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="285.199951" />
+     <use ns4:href="#SourceSansPro-Regular-5b" x="305.199936" />
+     <use ns4:href="#SourceSansPro-Regular-2b" x="335.499924" />
+     <use ns4:href="#SourceSansPro-Regular-37" x="385.199921" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="434.899918" />
+     <use ns4:href="#SourceSansPro-Regular-37" x="459.799911" />
+     <use ns4:href="#SourceSansPro-Regular-32" x="509.499908" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="559.199905" />
+     <use ns4:href="#SourceSansPro-Regular-2c" x="608.899902" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="633.799896" />
+     <use ns4:href="#SourceSansPro-Regular-2b" x="653.799881" />
+     <use ns4:href="#SourceSansPro-Regular-39" x="703.499878" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="753.199875" />
+     <use ns4:href="#SourceSansPro-Regular-33" x="778.099869" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="827.799866" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="877.499863" />
+     <use ns4:href="#SourceSansPro-Regular-5d" x="927.19986" />
+     <use ns4:href="#SourceSansPro-Regular-3b" x="957.499847" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="982.399841" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="1002.399826" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1057.899811" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="1108.299805" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="1132.899796" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="1167.599792" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="1217.199783" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1272.699768" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1292.699753" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1347.39975" />
+     <use ns4:href="#SourceSansPro-Regular-3d" x="1367.399734" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1417.099731" />
+     <use ns4:href="#SourceSansPro-Regular-32" x="1437.099716" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1486.799713" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1536.49971" />
+    </g>
+   </g>
+   <g id="text_32">
+    
+    <g style="fill: #f2f7f4" transform="translate(68.04 368.2) scale(0.125 -0.125)">
+     <defs>
+      <path id="SourceSansPro-Regular-4d" d="M 576 0  L 576 4198  L 1216 4198  L 2022 1958  Q 2099 1741 2172 1520  Q 2246 1299 2323 1082  L 2349 1082  Q 2426 1299 2493 1520  Q 2560 1741 2637 1958  L 3430 4198  L 4077 4198  L 4077 0  L 3578 0  L 3578 2310  Q 3578 2592 3603 2934  Q 3629 3277 3648 3552  L 3622 3552  L 3290 2598  L 2496 422  L 2144 422  L 1350 2598  L 1018 3552  L 992 3552  Q 1011 3277 1033 2934  Q 1056 2592 1056 2310  L 1056 0  L 576 0  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-4d" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="72.699982" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="97.299973" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="139.199966" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="181.09996" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="236.599945" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="286.199936" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="331.799927" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="356.399918" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="385.599915" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="410.199905" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="459.799896" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="515.299881" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="535.299866" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="577.19986" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="622.79985" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="673.199844" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="698.699829" />
+    </g>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_5">
+    <path d="M 382.32 532.8  L 622.08 532.8  L 622.08 403.2  L 382.32 403.2  z " style="fill: #101a18" />
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_10">
+     <g id="line2d_40" />
+     <g id="text_33">
+      
+      <g style="fill: #c7d6ce" transform="translate(427.937445 547.700391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-2d" />
+       <use ns4:href="#SourceSansPro-Regular-31" x="31.099991" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_41" />
+     <g id="text_34">
+      
+      <g style="fill: #c7d6ce" transform="translate(499.093555 547.700391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-30" />
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_42" />
+     <g id="text_35">
+      
+      <g style="fill: #c7d6ce" transform="translate(568.306305 547.700391) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-31" />
+      </g>
+     </g>
+    </g>
+    <g id="text_36">
+     
+     <g style="fill: #f2f7f4" transform="translate(473.832812 563.163281) scale(0.125 -0.125)">
+      <use ns4:href="#SourceSansPro-Regular-50" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="56.599991" />
+      <use ns4:href="#SourceSansPro-Regular-65" x="91.299988" />
+      <use ns4:href="#SourceSansPro-Regular-64" x="140.899979" />
+      <use ns4:href="#SourceSansPro-Regular-69" x="196.399963" />
+      <use ns4:href="#SourceSansPro-Regular-63" x="220.999954" />
+      <use ns4:href="#SourceSansPro-Regular-74" x="266.599945" />
+      <use ns4:href="#SourceSansPro-Regular-6f" x="300.399933" />
+      <use ns4:href="#SourceSansPro-Regular-72" x="354.59993" />
+      <use ns4:href="#SourceSansPro-Regular-20" x="389.299927" />
+      <use ns4:href="#SourceSansPro-Regular-78" x="409.299911" />
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_10">
+     <g id="line2d_43">
+      <path d="M 382.32 532.8  L 622.08 532.8  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_44" />
+     <g id="text_37">
+      
+      <g style="fill: #c7d6ce" transform="translate(359.806328 537.250195) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-30" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_45">
+      <path d="M 382.32 477.20863  L 622.08 477.20863  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_46" />
+     <g id="text_38">
+      
+      <g style="fill: #c7d6ce" transform="translate(359.806328 481.658825) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-35" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="49.699997" />
+      </g>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_47">
+      <path d="M 382.32 421.61726  L 622.08 421.61726  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke: #2b4037; stroke-width: 0.8; stroke-linecap: square" />
+     </g>
+     <g id="line2d_48" />
+     <g id="text_39">
+      
+      <g style="fill: #c7d6ce" transform="translate(353.593437 426.067455) scale(0.125 -0.125)">
+       <use ns4:href="#SourceSansPro-Regular-31" />
+       <use ns4:href="#SourceSansPro-Regular-30" x="49.699997" />
+       <use ns4:href="#SourceSansPro-Regular-25" x="99.399994" />
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_49">
+    <path d="M 382.32 477.20863  L 622.08 477.20863  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke-dasharray: 1.725,2.875; stroke-dashoffset: 0; stroke: #c7d6ce; stroke-width: 1.15" />
+   </g>
+   <g id="line2d_50">
+    <path d="M 382.32 509.197615  L 383.5188 510.814606  L 384.7176 512.377268  L 385.9164 513.883985  L 387.1152 515.333178  L 388.314 516.723309  L 389.5128 518.052886  L 390.7116 519.320519  L 391.9104 520.525009  L 393.1092 521.665382  L 394.308 522.740923  L 395.5068 523.751184  L 396.7056 524.69597  L 397.9044 525.575371  L 399.1032 526.389922  L 400.302 527.140659  L 401.5008 527.829078  L 402.6996 528.457026  L 403.8984 529.026593  L 405.0972 529.540082  L 406.296 530.000071  L 407.4948 530.409367  L 408.6936 530.771304  L 409.8924 531.089948  L 411.0912 531.369285  L 412.29 531.612199  L 413.4888 531.821353  L 414.6876 531.999705  L 415.8864 532.150385  L 417.0852 532.276542  L 418.284 532.381289  L 419.4828 532.467631  L 420.6816 532.538351  L 421.8804 532.596093  L 423.0792 532.643191  L 424.278 532.681499  L 425.4768 532.71233  L 426.6756 532.736566  L 427.8744 532.755001  L 429.0732 532.768496  L 430.272 532.777935  L 431.4708 532.78422  L 432.6696 532.788293  L 432.98725 532.789116  L 433.8684 532.791023  L 435.0672 532.793  L 436.266 532.794481  L 437.4648 532.795618  L 438.6636 532.796508  L 439.8624 532.79721  L 441.0612 532.797758  L 442.26 532.798179  L 443.4588 532.798493  L 444.6576 532.798718  L 445.8564 532.798868  L 447.0552 532.798956  L 448.254 532.798993  L 449.4528 532.79899  L 450.6516 532.798957  L 451.8504 532.798901  L 453.0492 532.798829  L 454.248 532.798744  L 455.4468 532.79865  L 456.6456 532.798548  L 457.8444 532.79844  L 459.0432 532.798325  L 460.242 532.798205  L 461.4408 532.798079  L 462.6396 532.797947  L 463.8384 532.797807  L 465.0372 532.797661  L 466.236 532.797507  L 467.4348 532.797346  L 468.6336 532.797176  L 469.8324 532.796998  L 471.0312 532.796811  L 472.23 532.796614  L 473.4288 532.796408  L 474.6276 532.796191  L 475.8264 532.795963  L 477.0252 532.795725  L 478.224 532.795475  L 479.4228 532.795213  L 480.6216 532.794938  L 481.8204 532.794651  L 483.0192 532.79435  L 484.218 532.794036  L 485.4168 532.793708  L 486.6156 532.793365  L 487.8144 532.793007  L 489.0132 532.792634  L 490.212 532.792246  L 491.4108 532.791841  L 492.6096 532.79142  L 493.8084 532.790983  L 495.0072 532.790528  L 496.206 532.790056  L 497.4048 532.789566  L 498.6036 532.789059  L 499.8024 532.788533  L 501.0012 532.787988  L 502.2 532.787424  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke-dasharray: 9,3.6,1.8,3.6; stroke-dashoffset: 0; stroke: #8fd0e6; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_51">
+    <path d="M 503.3988 421.498671  L 504.5976 421.706994  L 505.7964 421.914658  L 506.9952 422.121664  L 508.194 422.328016  L 509.3928 422.533717  L 510.5916 422.738769  L 511.7904 422.943175  L 512.9892 423.146939  L 514.188 423.350063  L 515.3868 423.552549  L 516.5856 423.754401  L 517.7844 423.955622  L 518.9832 424.156214  L 520.182 424.356179  L 521.3808 424.555521  L 522.5796 424.754243  L 523.7784 424.952347  L 524.9772 425.149835  L 526.176 425.346711  L 527.3748 425.542977  L 528.5736 425.738635  L 529.7724 425.933689  L 530.9712 426.12814  L 532.17 426.321992  L 533.3688 426.515247  L 534.5676 426.707908  L 535.7664 426.899977  L 536.9652 427.091457  L 538.164 427.28235  L 539.3628 427.472658  L 540.5616 427.662385  L 541.7604 427.851532  L 542.9592 428.040103  L 544.158 428.228099  L 545.3568 428.415523  L 546.5556 428.602378  L 547.7544 428.788665  L 548.9532 428.974388  L 550.152 429.159548  L 551.3508 429.344148  L 552.5496 429.528191  L 553.7484 429.711678  L 554.9472 429.894612  L 556.146 430.076996  L 557.3448 430.258831  L 558.5436 430.44012  L 559.7424 430.620865  L 560.9412 430.801069  L 562.14 430.980733  L 563.3388 431.159861  L 564.5376 431.338453  L 565.7364 431.516513  L 566.9352 431.694042  L 568.134 431.871043  L 569.3328 432.047518  L 570.5316 432.22347  L 571.41275 432.352466  L 571.7304 432.398899  L 572.9292 432.573809  L 574.128 432.748201  L 575.3268 432.922078  L 576.5256 433.095442  L 577.7244 433.268294  L 578.9232 433.440638  L 580.122 433.612475  L 581.3208 433.783806  L 582.5196 433.954635  L 583.7184 434.124963  L 584.9172 434.294792  L 586.116 434.464124  L 587.3148 434.632962  L 588.5136 434.801307  L 589.7124 434.969161  L 590.9112 435.136526  L 592.11 435.303404  L 593.3088 435.469798  L 594.5076 435.635708  L 595.7064 435.801138  L 596.9052 435.966088  L 598.104 436.130561  L 599.3028 436.294559  L 600.5016 436.458084  L 601.7004 436.621137  L 602.8992 436.78372  L 604.098 436.945836  L 605.2968 437.107486  L 606.4956 437.268672  L 607.6944 437.429395  L 608.8932 437.589658  L 610.092 437.749463  L 611.2908 437.908811  L 612.4896 438.067704  L 613.6884 438.226143  L 614.8872 438.384132  L 616.086 438.54167  L 617.2848 438.698761  L 618.4836 438.855406  L 619.6824 439.011606  L 620.8812 439.167364  L 622.08 439.32268  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke-dasharray: 9,3.6,1.8,3.6; stroke-dashoffset: 0; stroke: #8fd0e6; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_52">
+    <path d="M 382.32 488.556159  L 383.5188 490.367144  L 384.7176 492.140498  L 385.9164 493.87557  L 387.1152 495.571761  L 388.314 497.228526  L 389.5128 498.845196  L 390.7116 500.421063  L 391.9104 501.955581  L 393.1092 503.448407  L 394.308 504.899382  L 395.5068 506.308568  L 396.7056 507.676108  L 397.9044 509.001581  L 399.1032 510.283971  L 400.302 511.522244  L 401.5008 512.715501  L 402.6996 513.863021  L 403.8984 514.964297  L 405.0972 516.019048  L 406.296 517.027244  L 407.4948 517.989159  L 408.6936 518.905318  L 409.8924 519.776163  L 411.0912 520.601919  L 412.29 521.383012  L 413.4888 522.12028  L 414.6876 522.814991  L 415.8864 523.468791  L 417.0852 524.083658  L 418.284 524.661658  L 419.4828 525.204505  L 420.6816 525.713532  L 421.8804 526.190072  L 423.0792 526.635552  L 424.278 527.051366  L 425.4768 527.438805  L 426.6756 527.799083  L 427.8744 528.133358  L 429.0732 528.44275  L 430.272 528.728148  L 431.4708 528.990241  L 432.6696 529.229789  L 432.98725 529.289601  L 433.8684 529.447744  L 435.0672 529.645226  L 436.266 529.82342  L 437.4648 529.983565  L 438.6636 530.127108  L 439.8624 530.255713  L 441.0612 530.371186  L 442.26 530.475326  L 443.4588 530.569691  L 444.6576 530.655459  L 445.8564 530.733614  L 447.0552 530.805078  L 448.254 530.870624  L 449.4528 530.930849  L 450.6516 530.986246  L 451.8504 531.037218  L 453.0492 531.08413  L 454.248 531.127319  L 455.4468 531.167111  L 456.6456 531.203815  L 457.8444 531.237714  L 459.0432 531.269045  L 460.242 531.298027  L 461.4408 531.32486  L 462.6396 531.349725  L 463.8384 531.372766  L 465.0372 531.394097  L 466.236 531.413818  L 467.4348 531.432022  L 468.6336 531.448797  L 469.8324 531.464222  L 471.0312 531.478369  L 472.23 531.491311  L 473.4288 531.503115  L 474.6276 531.513842  L 475.8264 531.523546  L 477.0252 531.532276  L 478.224 531.540079  L 479.4228 531.547007  L 480.6216 531.553112  L 481.8204 531.558448  L 483.0192 531.56307  L 484.218 531.567031  L 485.4168 531.570384  L 486.6156 531.573182  L 487.8144 531.575468  L 489.0132 531.577281  L 490.212 531.578653  L 491.4108 531.579607  L 492.6096 531.580168  L 493.8084 531.580358  L 495.0072 531.580194  L 496.206 531.579693  L 497.4048 531.57887  L 498.6036 531.577737  L 499.8024 531.576308  L 501.0012 531.574595  L 502.2 531.572611  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke-dasharray: 9,5.4; stroke-dashoffset: 0; stroke: #f0c95b; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_53">
+    <path d="M 503.3988 419.340919  L 504.5976 419.551388  L 505.7964 419.761195  L 506.9952 419.970341  L 508.194 420.17883  L 509.3928 420.386664  L 510.5916 420.593847  L 511.7904 420.80038  L 512.9892 421.006268  L 514.188 421.211513  L 515.3868 421.416118  L 516.5856 421.620084  L 517.7844 421.823417  L 518.9832 422.026117  L 520.182 422.228188  L 521.3808 422.429632  L 522.5796 422.630452  L 523.7784 422.830651  L 524.9772 423.030232  L 526.176 423.229197  L 527.3748 423.427549  L 528.5736 423.62529  L 529.7724 423.822423  L 530.9712 424.018951  L 532.17 424.214876  L 533.3688 424.410201  L 534.5676 424.604929  L 535.7664 424.799061  L 536.9652 424.9926  L 538.164 425.18555  L 539.3628 425.377912  L 540.5616 425.569689  L 541.7604 425.760883  L 542.9592 425.951498  L 544.158 426.141534  L 545.3568 426.330996  L 546.5556 426.519884  L 547.7544 426.708202  L 548.9532 426.895952  L 550.152 427.083136  L 551.3508 427.269757  L 552.5496 427.455817  L 553.7484 427.641318  L 554.9472 427.826264  L 556.146 428.010655  L 557.3448 428.194494  L 558.5436 428.377784  L 559.7424 428.560527  L 560.9412 428.742725  L 562.14 428.92438  L 563.3388 429.105495  L 564.5376 429.286072  L 565.7364 429.466113  L 566.9352 429.64562  L 568.134 429.824595  L 569.3328 430.003041  L 570.5316 430.18096  L 571.41275 430.3114  L 571.7304 430.358354  L 572.9292 430.535225  L 574.128 430.711575  L 575.3268 430.887407  L 576.5256 431.062722  L 577.7244 431.237522  L 578.9232 431.41181  L 580.122 431.585588  L 581.3208 431.758857  L 582.5196 431.931621  L 583.7184 432.10388  L 584.9172 432.275637  L 586.116 432.446894  L 587.3148 432.617653  L 588.5136 432.787915  L 589.7124 432.957684  L 590.9112 433.12696  L 592.11 433.295747  L 593.3088 433.464045  L 594.5076 433.631857  L 595.7064 433.799184  L 596.9052 433.966029  L 598.104 434.132394  L 599.3028 434.29828  L 600.5016 434.46369  L 601.7004 434.628624  L 602.8992 434.793086  L 604.098 434.957076  L 605.2968 435.120598  L 606.4956 435.283652  L 607.6944 435.44624  L 608.8932 435.608365  L 610.092 435.770028  L 611.2908 435.931231  L 612.4896 436.091976  L 613.6884 436.252264  L 614.8872 436.412097  L 616.086 436.571478  L 617.2848 436.730407  L 618.4836 436.888887  L 619.6824 437.04692  L 620.8812 437.204506  L 622.08 437.361648  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke-dasharray: 9,5.4; stroke-dashoffset: 0; stroke: #f0c95b; stroke-width: 1.8" />
+   </g>
+   <g id="line2d_54">
+    <path d="M 382.32 497.509025  L 383.5188 499.140614  L 384.7176 500.727624  L 385.9164 502.269844  L 387.1152 503.767177  L 388.314 505.219418  L 389.5128 506.626139  L 390.7116 507.98667  L 391.9104 509.300273  L 393.1092 510.566227  L 394.308 511.783925  L 395.5068 512.953038  L 396.7056 514.073524  L 397.9044 515.14553  L 399.1032 516.169547  L 400.302 517.146711  L 401.5008 518.078629  L 402.6996 518.966415  L 403.8984 519.810572  L 405.0972 520.611651  L 406.296 521.370283  L 407.4948 522.087215  L 408.6936 522.763179  L 409.8924 523.398863  L 411.0912 523.995097  L 412.29 524.553016  L 413.4888 525.074178  L 414.6876 525.560547  L 415.8864 526.014422  L 417.0852 526.438181  L 418.284 526.834034  L 419.4828 527.20392  L 420.6816 527.549503  L 421.8804 527.872259  L 423.0792 528.173446  L 424.278 528.454119  L 425.4768 528.71523  L 426.6756 528.957673  L 427.8744 529.182426  L 429.0732 529.390474  L 430.272 529.58262  L 431.4708 529.759435  L 432.6696 529.921363  L 432.98725 529.961834  L 433.8684 530.068888  L 435.0672 530.202583  L 436.266 530.323106  L 437.4648 530.43119  L 438.6636 530.527649  L 439.8624 530.613365  L 441.0612 530.689265  L 442.26 530.756286  L 443.4588 530.815358  L 444.6576 530.867429  L 445.8564 530.913453  L 447.0552 530.9543  L 448.254 530.990682  L 449.4528 531.023222  L 450.6516 531.052447  L 451.8504 531.078752  L 453.0492 531.102428  L 454.248 531.123701  L 455.4468 531.142781  L 456.6456 531.159866  L 457.8444 531.175136  L 459.0432 531.188742  L 460.242 531.20081  L 461.4408 531.211443  L 462.6396 531.220725  L 463.8384 531.228724  L 465.0372 531.235508  L 466.236 531.241143  L 467.4348 531.245687  L 468.6336 531.249199  L 469.8324 531.251732  L 471.0312 531.253336  L 472.23 531.254056  L 473.4288 531.253933  L 474.6276 531.253006  L 475.8264 531.25131  L 477.0252 531.248878  L 478.224 531.245736  L 479.4228 531.241909  L 480.6216 531.237421  L 481.8204 531.232294  L 483.0192 531.22655  L 484.218 531.220209  L 485.4168 531.21329  L 486.6156 531.20581  L 487.8144 531.197783  L 489.0132 531.189227  L 490.212 531.180158  L 491.4108 531.170592  L 492.6096 531.160547  L 493.8084 531.150037  L 495.0072 531.139079  L 496.206 531.127688  L 497.4048 531.115876  L 498.6036 531.103657  L 499.8024 531.091042  L 501.0012 531.07804  L 502.2 531.064662  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke: #80c596; stroke-width: 2.3; stroke-linecap: square" />
+   </g>
+   <g id="line2d_55">
+    <path d="M 503.3988 418.109735  L 504.5976 418.306226  L 505.7964 418.502093  L 506.9952 418.697338  L 508.194 418.891963  L 509.3928 419.085971  L 510.5916 419.279366  L 511.7904 419.472149  L 512.9892 419.664323  L 514.188 419.855892  L 515.3868 420.046857  L 516.5856 420.237222  L 517.7844 420.42699  L 518.9832 420.616162  L 520.182 420.804741  L 521.3808 420.992731  L 522.5796 421.180133  L 523.7784 421.36695  L 524.9772 421.553185  L 526.176 421.73884  L 527.3748 421.923919  L 528.5736 422.108422  L 529.7724 422.292353  L 530.9712 422.475715  L 532.17 422.658509  L 533.3688 422.840739  L 534.5676 423.022406  L 535.7664 423.203514  L 536.9652 423.384064  L 538.164 423.564059  L 539.3628 423.743501  L 540.5616 423.922393  L 541.7604 424.100737  L 542.9592 424.278535  L 544.158 424.45579  L 545.3568 424.632504  L 546.5556 424.808679  L 547.7544 424.984318  L 548.9532 425.159422  L 550.152 425.333995  L 551.3508 425.508039  L 552.5496 425.681554  L 553.7484 425.854545  L 554.9472 426.027013  L 556.146 426.19896  L 557.3448 426.370389  L 558.5436 426.541301  L 559.7424 426.711699  L 560.9412 426.881585  L 562.14 427.050961  L 563.3388 427.219829  L 564.5376 427.388191  L 565.7364 427.55605  L 566.9352 427.723407  L 568.134 427.890265  L 569.3328 428.056626  L 570.5316 428.222491  L 571.41275 428.344092  L 571.7304 428.387863  L 572.9292 428.552744  L 574.128 428.717136  L 575.3268 428.88104  L 576.5256 429.04446  L 577.7244 429.207396  L 578.9232 429.36985  L 580.122 429.531826  L 581.3208 429.693324  L 582.5196 429.854347  L 583.7184 430.014897  L 584.9172 430.174975  L 586.116 430.334583  L 587.3148 430.493724  L 588.5136 430.652399  L 589.7124 430.81061  L 590.9112 430.968359  L 592.11 431.125648  L 593.3088 431.282478  L 594.5076 431.438852  L 595.7064 431.594772  L 596.9052 431.750238  L 598.104 431.905254  L 599.3028 432.05982  L 600.5016 432.213939  L 601.7004 432.367612  L 602.8992 432.520841  L 604.098 432.673628  L 605.2968 432.825975  L 606.4956 432.977883  L 607.6944 433.129355  L 608.8932 433.280391  L 610.092 433.430994  L 611.2908 433.581165  L 612.4896 433.730906  L 613.6884 433.880218  L 614.8872 434.029104  L 616.086 434.177565  L 617.2848 434.325603  L 618.4836 434.473219  L 619.6824 434.620415  L 620.8812 434.767193  L 622.08 434.913554  " clip-path="url(#p6666daf3d1)" style="fill: none; stroke: #80c596; stroke-width: 2.3; stroke-linecap: square" />
+   </g>
+   <g id="text_40">
+    
+    <g style="fill: #c7d6ce" transform="translate(382.32 392.832) scale(0.105 -0.105)">
+     <defs>
+      <path id="SourceSansPro-Regular-52" d="M 576 0  L 576 4198  L 1888 4198  Q 2317 4198 2649 4086  Q 2982 3974 3171 3715  Q 3360 3456 3360 3021  Q 3360 2534 3104 2236  Q 2848 1939 2413 1830  L 3482 0  L 2880 0  L 1869 1773  L 1107 1773  L 1107 0  L 576 0  z M 1107 2208  L 1811 2208  Q 2304 2208 2566 2409  Q 2829 2611 2829 3021  Q 2829 3437 2566 3603  Q 2304 3770 1811 3770  L 1107 3770  L 1107 2208  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-6a" d="M 205 -1389  Q 64 -1389 -54 -1363  Q -173 -1338 -256 -1306  L -147 -909  Q -90 -928 -13 -944  Q 64 -960 147 -960  Q 378 -960 454 -797  Q 531 -634 531 -352  L 531 3110  L 1056 3110  L 1056 -352  Q 1056 -826 864 -1107  Q 672 -1389 205 -1389  z M 784 3750  Q 630 3750 531 3843  Q 432 3936 432 4096  Q 432 4250 531 4346  Q 630 4442 784 4442  Q 938 4442 1037 4346  Q 1136 4250 1136 4096  Q 1136 3936 1037 3843  Q 938 3750 784 3750  z " transform="scale(0.015625)" />
+      <path id="SourceSansPro-Regular-6d" d="M 525 0  L 525 3110  L 960 3110  L 1005 2662  L 1024 2662  Q 1229 2886 1472 3036  Q 1715 3187 1990 3187  Q 2349 3187 2550 3030  Q 2752 2874 2848 2592  Q 3091 2854 3340 3020  Q 3590 3187 3872 3187  Q 4352 3187 4585 2876  Q 4819 2566 4819 1971  L 4819 0  L 4294 0  L 4294 1901  Q 4294 2336 4153 2534  Q 4013 2733 3718 2733  Q 3373 2733 2938 2253  L 2938 0  L 2413 0  L 2413 1901  Q 2413 2336 2272 2534  Q 2131 2733 1830 2733  Q 1485 2733 1050 2253  L 1050 0  L 525 0  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-52" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="56.899994" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="106.499985" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="135.699982" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="161.199966" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="210.799957" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="256.399948" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="290.199936" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="314.799927" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="368.999924" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="423.699921" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="443.699905" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="494.099899" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="527.899887" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="547.899872" />
+     <use ns4:href="#SourceSansPro-Regular-3b" x="597.599869" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="622.499863" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="642.499847" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="667.999832" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="692.599823" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="747.29982" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="796.899811" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="847.299805" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="881.999802" />
+     <use ns4:href="#SourceSansPro-Regular-66" x="901.999786" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="931.199783" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="955.799774" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="989.599762" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1031.499756" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="1051.499741" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1097.099731" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1147.499725" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1202.199722" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="1256.899719" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="1311.099716" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1344.899704" />
+     <use ns4:href="#SourceSansPro-Regular-6a" x="1364.899689" />
+     <use ns4:href="#SourceSansPro-Regular-75" x="1389.599686" />
+     <use ns4:href="#SourceSansPro-Regular-6d" x="1443.99968" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="1526.899673" />
+    </g>
+   </g>
+   <g id="text_41">
+    
+    <g style="fill: #c7d6ce" transform="translate(382.32 582.67575) scale(0.105 -0.105)">
+     <use ns4:href="#SourceSansPro-Regular-43" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="57.099991" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="111.299988" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="145.999985" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="180.699982" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="230.299973" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="275.899963" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="309.699951" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="334.299942" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="388.499939" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="443.199936" />
+     <use ns4:href="#SourceSansPro-Regular-67" x="463.199921" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="513.599915" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="563.999908" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="588.599899" />
+     <use ns4:href="#SourceSansPro-Regular-3a" x="643.299896" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="668.19989" />
+     <use ns4:href="#SourceSansPro-Regular-2d" x="688.199875" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="719.299866" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="768.999863" />
+     <use ns4:href="#SourceSansPro-Regular-36" x="793.899857" />
+     <use ns4:href="#SourceSansPro-Regular-34" x="843.599854" />
+     <use ns4:href="#SourceSansPro-Regular-31" x="893.29985" />
+    </g>
+    
+    <g style="fill: #c7d6ce" transform="translate(382.32 594) scale(0.105 -0.105)">
+     <use ns4:href="#SourceSansPro-Regular-39" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="49.699997" />
+     <use ns4:href="#SourceSansPro-Regular-25" x="99.399994" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="181.799988" />
+     <use ns4:href="#SourceSansPro-Regular-43" x="201.799973" />
+     <use ns4:href="#SourceSansPro-Regular-49" x="258.899963" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="285.199951" />
+     <use ns4:href="#SourceSansPro-Regular-5b" x="305.199936" />
+     <use ns4:href="#SourceSansPro-Regular-2d" x="335.499924" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="366.599915" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="416.299911" />
+     <use ns4:href="#SourceSansPro-Regular-37" x="441.199905" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="490.899902" />
+     <use ns4:href="#SourceSansPro-Regular-31" x="540.599899" />
+     <use ns4:href="#SourceSansPro-Regular-2c" x="590.299896" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="615.19989" />
+     <use ns4:href="#SourceSansPro-Regular-2d" x="635.199875" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="666.299866" />
+     <use ns4:href="#SourceSansPro-Regular-2e" x="715.999863" />
+     <use ns4:href="#SourceSansPro-Regular-35" x="740.899857" />
+     <use ns4:href="#SourceSansPro-Regular-33" x="790.599854" />
+     <use ns4:href="#SourceSansPro-Regular-33" x="840.29985" />
+     <use ns4:href="#SourceSansPro-Regular-5d" x="889.999847" />
+     <use ns4:href="#SourceSansPro-Regular-3b" x="920.299835" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="945.199829" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="965.199814" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1020.699799" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="1071.099792" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="1095.699783" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="1130.39978" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="1179.999771" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1235.499756" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1255.499741" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1310.199738" />
+     <use ns4:href="#SourceSansPro-Regular-3d" x="1330.199722" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="1379.899719" />
+     <use ns4:href="#SourceSansPro-Regular-32" x="1399.899704" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1449.599701" />
+     <use ns4:href="#SourceSansPro-Regular-30" x="1499.299698" />
+    </g>
+   </g>
+   <g id="text_42">
+    
+    <g style="fill: #f2f7f4" transform="translate(382.32 368.2) scale(0.125 -0.125)">
+     <use ns4:href="#SourceSansPro-Regular-43" />
+     <use ns4:href="#SourceSansPro-Regular-68" x="57.099991" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="111.499985" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="161.899979" />
+     <use ns4:href="#SourceSansPro-Regular-67" x="216.599976" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="266.999969" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="291.59996" />
+     <use ns4:href="#SourceSansPro-Regular-67" x="346.299957" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="396.699951" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="416.699936" />
+     <use ns4:href="#SourceSansPro-Regular-68" x="458.59993" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="512.999924" />
+     <use ns4:href="#SourceSansPro-Regular-70" x="563.399918" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="618.899902" />
+     <use ns4:href="#SourceSansPro-Regular-2c" x="668.499893" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="693.399887" />
+     <use ns4:href="#SourceSansPro-Regular-73" x="713.399872" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="755.299866" />
+     <use ns4:href="#SourceSansPro-Regular-6d" x="805.69986" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="888.599854" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="938.199844" />
+     <use ns4:href="#SourceSansPro-Regular-76" x="958.199829" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1004.899826" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="1055.29982" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="1089.999817" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="1114.599808" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="1164.999802" />
+     <use ns4:href="#SourceSansPro-Regular-63" x="1219.699799" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="1265.299789" />
+    </g>
+   </g>
+  </g>
+  <g id="text_43">
+   
+   <g style="fill: #c7d6ce" transform="translate(48.6 38.535) scale(0.125 -0.125)">
+    <defs>
+     <path id="SourceSansPro-Regular-7c" d="M 589 -1600  L 589 4800  L 960 4800  L 960 -1600  L 589 -1600  z " transform="scale(0.015625)" />
+     <path id="SourceSansPro-Regular-6b" d="M 525 0  L 525 4557  L 1043 4557  L 1043 1472  L 1062 1472  L 2387 3110  L 2970 3110  L 1926 1862  L 3110 0  L 2534 0  L 1626 1498  L 1043 819  L 1043 0  L 525 0  z " transform="scale(0.015625)" />
+    </defs>
+    <use ns4:href="#SourceSansPro-Regular-65" />
+    <use ns4:href="#SourceSansPro-Regular-78" x="49.599991" />
+    <use ns4:href="#SourceSansPro-Regular-41" x="94.199982" />
+    <use ns4:href="#SourceSansPro-Regular-4c" x="148.599976" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="197.199966" />
+    <use ns4:href="#SourceSansPro-Regular-7c" x="217.199951" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="241.299942" />
+    <use ns4:href="#SourceSansPro-Regular-4d" x="261.299927" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="333.999908" />
+    <use ns4:href="#SourceSansPro-Regular-78" x="384.399902" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="428.999893" />
+    <use ns4:href="#SourceSansPro-Regular-6d" x="453.599884" />
+    <use ns4:href="#SourceSansPro-Regular-75" x="536.499878" />
+    <use ns4:href="#SourceSansPro-Regular-6d" x="590.899872" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="673.799866" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="693.79985" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="719.299835" />
+    <use ns4:href="#SourceSansPro-Regular-6b" x="743.899826" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="793.399811" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="842.999802" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="868.499786" />
+    <use ns4:href="#SourceSansPro-Regular-68" x="893.099777" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="947.499771" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="1001.699768" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="1055.899765" />
+   </g>
+   
+   <g style="fill: #c7d6ce" transform="translate(48.6 52.91) scale(0.125 -0.125)">
+    <defs>
+     <path id="SourceSansPro-Regular-45" d="M 576 0  L 576 4198  L 2995 4198  L 2995 3750  L 1107 3750  L 1107 2432  L 2701 2432  L 2701 1978  L 1107 1978  L 1107 454  L 3059 454  L 3059 0  L 576 0  z " transform="scale(0.015625)" />
+    </defs>
+    <use ns4:href="#SourceSansPro-Regular-45" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="52.699997" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="94.599991" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="128.399979" />
+    <use ns4:href="#SourceSansPro-Regular-6d" x="152.999969" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="235.899963" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="286.299957" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="320.099945" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="369.699936" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="425.199921" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="445.199905" />
+    <use ns4:href="#SourceSansPro-Regular-66" x="495.599899" />
+    <use ns4:href="#SourceSansPro-Regular-66" x="524.799896" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="553.999893" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="578.599884" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="633.299881" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="682.899872" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="702.899857" />
+    <use ns4:href="#SourceSansPro-Regular-63" x="744.79985" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="790.399841" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="840.799835" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="866.29982" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="915.899811" />
+    <use ns4:href="#SourceSansPro-Regular-7c" x="935.899796" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="959.999786" />
+    <use ns4:href="#SourceSansPro-Regular-4d" x="979.999771" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="1052.699753" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="1102.299744" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="1152.699738" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="1207.399734" />
+    <use ns4:href="#SourceSansPro-Regular-63" x="1227.399719" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="1272.99971" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="1327.199707" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="1381.899704" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="1437.399689" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="1461.99968" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="1495.799667" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="1520.399658" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="1574.599655" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="1629.299652" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="1679.699646" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="1705.199631" />
+    <use ns4:href="#SourceSansPro-Regular-68" x="1725.199615" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="1779.599609" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="1804.1996" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="1837.999588" />
+   </g>
+  </g>
+  <g id="text_44">
+   
+   <g style="fill: #c7d6ce" transform="translate(48.6 625.1205) scale(0.11 -0.11)">
+    <defs>
+     <path id="SourceSansPro-Regular-44" d="M 576 0  L 576 4198  L 1626 4198  Q 2598 4198 3104 3657  Q 3610 3117 3610 2118  Q 3610 1114 3107 557  Q 2605 0 1651 0  L 576 0  z M 1107 435  L 1587 435  Q 2323 435 2691 880  Q 3059 1325 3059 2118  Q 3059 2912 2691 3337  Q 2323 3763 1587 3763  L 1107 3763  L 1107 435  z " transform="scale(0.015625)" />
+     <path id="SourceSansPro-Regular-47" d="M 2227 -77  Q 1677 -77 1248 182  Q 819 442 576 928  Q 333 1414 333 2099  Q 333 2778 582 3264  Q 832 3750 1267 4012  Q 1702 4275 2259 4275  Q 2694 4275 2992 4112  Q 3290 3949 3469 3757  L 3174 3411  Q 3014 3578 2803 3693  Q 2592 3808 2272 3808  Q 1850 3808 1536 3600  Q 1222 3392 1052 3014  Q 883 2637 883 2112  Q 883 1318 1244 854  Q 1606 390 2278 390  Q 2502 390 2707 457  Q 2912 525 3034 640  L 3034 1734  L 2144 1734  L 2144 2176  L 3520 2176  L 3520 410  Q 3322 198 2986 60  Q 2650 -77 2227 -77  z " transform="scale(0.015625)" />
+     <path id="SourceSansPro-Regular-77" d="M 1018 0  L 154 3110  L 691 3110  L 1152 1312  Q 1203 1094 1248 880  Q 1293 666 1338 448  L 1363 448  Q 1414 666 1465 880  Q 1517 1094 1574 1312  L 2054 3110  L 2566 3110  L 3053 1312  Q 3110 1094 3164 880  Q 3219 666 3270 448  L 3296 448  Q 3347 666 3395 880  Q 3443 1094 3488 1312  L 3942 3110  L 4442 3110  L 3610 0  L 2970 0  L 2522 1670  Q 2464 1894 2416 2112  Q 2368 2330 2310 2566  L 2285 2566  Q 2234 2330 2182 2109  Q 2131 1888 2067 1664  L 1632 0  L 1018 0  z " transform="scale(0.015625)" />
+     <path id="SourceSansPro-Regular-7a" d="M 198 0  L 198 282  L 1837 2682  L 378 2682  L 378 3110  L 2502 3110  L 2502 2829  L 864 429  L 2554 429  L 2554 0  L 198 0  z " transform="scale(0.015625)" />
+    </defs>
+    <use ns4:href="#SourceSansPro-Regular-44" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="61.499985" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="115.699982" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="149.499969" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="183.299957" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="232.899948" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="288.399933" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="308.399918" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="333.899902" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="358.499893" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="413.19989" />
+    <use ns4:href="#SourceSansPro-Regular-3a" x="462.799881" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="487.699875" />
+    <use ns4:href="#SourceSansPro-Regular-35" x="507.69986" />
+    <use ns4:href="#SourceSansPro-Regular-25" x="557.399857" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="639.79985" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="659.799835" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="693.599823" />
+    <use ns4:href="#SourceSansPro-Regular-72" x="743.999817" />
+    <use ns4:href="#SourceSansPro-Regular-67" x="778.699814" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="829.099808" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="878.699799" />
+    <use ns4:href="#SourceSansPro-Regular-2e" x="912.499786" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="937.39978" />
+    <use ns4:href="#SourceSansPro-Regular-47" x="957.399765" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="1019.099762" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="1069.499756" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="1094.099747" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="1148.799744" />
+    <use ns4:href="#SourceSansPro-Regular-3a" x="1190.699738" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="1215.599731" />
+    <use ns4:href="#SourceSansPro-Regular-72" x="1235.599716" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="1270.299713" />
+    <use ns4:href="#SourceSansPro-Regular-77" x="1320.699707" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="1392.499695" />
+    <use ns4:href="#SourceSansPro-Regular-6d" x="1412.49968" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="1495.399673" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="1519.999664" />
+    <use ns4:href="#SourceSansPro-Regular-75" x="1574.699661" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="1629.099655" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="1670.999649" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="1690.999634" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="1732.899628" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="1766.699615" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="1817.099609" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="1871.799606" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="1927.299591" />
+    <use ns4:href="#SourceSansPro-Regular-72" x="1977.699585" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="2012.399582" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="2067.899567" />
+    <use ns4:href="#SourceSansPro-Regular-7a" x="2092.499557" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="2134.999542" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="2184.599533" />
+   </g>
+   
+   <g style="fill: #c7d6ce" transform="translate(48.6 636.984) scale(0.11 -0.11)">
+    <defs>
+     <path id="SourceSansPro-Regular-62" d="M 1901 -77  Q 1683 -77 1449 28  Q 1216 134 1011 320  L 992 320  L 947 0  L 525 0  L 525 4557  L 1050 4557  L 1050 3315  L 1037 2752  Q 1248 2938 1501 3062  Q 1754 3187 2010 3187  Q 2618 3187 2931 2758  Q 3245 2330 3245 1606  Q 3245 1075 3056 697  Q 2867 320 2563 121  Q 2259 -77 1901 -77  z M 1811 365  Q 2195 365 2448 694  Q 2701 1024 2701 1600  Q 2701 2112 2512 2429  Q 2323 2746 1882 2746  Q 1683 2746 1478 2637  Q 1274 2528 1050 2323  L 1050 691  Q 1254 512 1456 438  Q 1658 365 1811 365  z " transform="scale(0.015625)" />
+    </defs>
+    <use ns4:href="#SourceSansPro-Regular-65" />
+    <use ns4:href="#SourceSansPro-Regular-78" x="49.599991" />
+    <use ns4:href="#SourceSansPro-Regular-63" x="94.199982" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="139.799973" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="189.399963" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="231.299957" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="273.199951" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="293.199936" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="318.699921" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="372.899918" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="414.799911" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="456.699905" />
+    <use ns4:href="#SourceSansPro-Regular-78" x="476.69989" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="521.299881" />
+    <use ns4:href="#SourceSansPro-Regular-31" x="541.299866" />
+    <use ns4:href="#SourceSansPro-Regular-2c" x="590.999863" />
+    <use ns4:href="#SourceSansPro-Regular-30" x="615.899857" />
+    <use ns4:href="#SourceSansPro-Regular-30" x="665.599854" />
+    <use ns4:href="#SourceSansPro-Regular-30" x="715.29985" />
+    <use ns4:href="#SourceSansPro-Regular-3b" x="764.999847" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="789.899841" />
+    <use ns4:href="#SourceSansPro-Regular-70" x="809.899826" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="865.399811" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="915.799805" />
+    <use ns4:href="#SourceSansPro-Regular-72" x="940.399796" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="975.099792" />
+    <use ns4:href="#SourceSansPro-Regular-64" x="1024.699783" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="1080.199768" />
+    <use ns4:href="#SourceSansPro-Regular-77" x="1100.199753" />
+    <use ns4:href="#SourceSansPro-Regular-68" x="1171.999741" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="1226.399734" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="1280.599731" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="1306.099716" />
+    <use ns4:href="#SourceSansPro-Regular-2d" x="1355.699707" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="1386.799698" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="1428.699692" />
+    <use ns4:href="#SourceSansPro-Regular-6d" x="1479.099686" />
+    <use ns4:href="#SourceSansPro-Regular-70" x="1561.99968" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="1617.499664" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="1642.999649" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="1692.59964" />
+    <use ns4:href="#SourceSansPro-Regular-62" x="1712.599625" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="1767.899612" />
+    <use ns4:href="#SourceSansPro-Regular-6f" x="1822.099609" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="1876.299606" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="1910.099594" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="1951.999588" />
+    <use ns4:href="#SourceSansPro-Regular-72" x="1985.799576" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="2020.499573" />
+    <use ns4:href="#SourceSansPro-Regular-70" x="2070.899567" />
+    <use ns4:href="#SourceSansPro-Regular-20" x="2126.399551" />
+    <use ns4:href="#SourceSansPro-Regular-69" x="2146.399536" />
+    <use ns4:href="#SourceSansPro-Regular-6e" x="2170.999527" />
+    <use ns4:href="#SourceSansPro-Regular-74" x="2225.699524" />
+    <use ns4:href="#SourceSansPro-Regular-65" x="2259.499512" />
+    <use ns4:href="#SourceSansPro-Regular-72" x="2309.099503" />
+    <use ns4:href="#SourceSansPro-Regular-76" x="2343.7995" />
+    <use ns4:href="#SourceSansPro-Regular-61" x="2390.499496" />
+    <use ns4:href="#SourceSansPro-Regular-6c" x="2440.89949" />
+    <use ns4:href="#SourceSansPro-Regular-73" x="2466.399475" />
+    <use ns4:href="#SourceSansPro-Regular-2e" x="2508.299469" />
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="line2d_56">
+    <path d="M 53.4 80.424375  L 68.4 80.424375  L 83.4 80.424375  " style="fill: none; stroke-dasharray: 10,4,2,4; stroke-dashoffset: 0; stroke: #8fd0e6; stroke-width: 2" />
+   </g>
+   <g id="text_45">
+    
+    <g style="fill: #f2f7f4" transform="translate(93 84.624375) scale(0.12 -0.12)">
+     <use ns4:href="#SourceSansPro-Regular-52" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="56.899994" />
+     <use ns4:href="#SourceSansPro-Regular-77" x="107.299988" />
+     <use ns4:href="#SourceSansPro-Regular-20" x="179.099976" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="199.09996" />
+     <use ns4:href="#SourceSansPro-Regular-78" x="248.699951" />
+     <use ns4:href="#SourceSansPro-Regular-41" x="293.299942" />
+     <use ns4:href="#SourceSansPro-Regular-4c" x="347.699936" />
+    </g>
+   </g>
+   <g id="line2d_57">
+    <path d="M 162.155625 80.424375  L 177.155625 80.424375  L 192.155625 80.424375  " style="fill: none; stroke-dasharray: 10,6; stroke-dashoffset: 0; stroke: #f0c95b; stroke-width: 2" />
+   </g>
+   <g id="text_46">
+    
+    <g style="fill: #f2f7f4" transform="translate(201.755625 84.624375) scale(0.12 -0.12)">
+     <use ns4:href="#SourceSansPro-Regular-47" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="61.699997" />
+     <use ns4:href="#SourceSansPro-Regular-6f" x="87.199982" />
+     <use ns4:href="#SourceSansPro-Regular-62" x="141.399979" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="196.699966" />
+     <use ns4:href="#SourceSansPro-Regular-6c" x="247.09996" />
+    </g>
+   </g>
+   <g id="line2d_58">
+    <path d="M 256.06875 80.424375  L 271.06875 80.424375  L 286.06875 80.424375  " style="fill: none; stroke: #80c596; stroke-width: 2; stroke-linecap: square" />
+   </g>
+   <g id="text_47">
+    
+    <g style="fill: #f2f7f4" transform="translate(295.66875 84.624375) scale(0.12 -0.12)">
+     <defs>
+      <path id="SourceSansPro-Regular-53" d="M 1741 -77  Q 1299 -77 921 92  Q 544 262 269 544  L 589 915  Q 813 678 1117 534  Q 1421 390 1747 390  Q 2163 390 2393 579  Q 2624 768 2624 1075  Q 2624 1293 2531 1421  Q 2438 1549 2281 1638  Q 2125 1728 1926 1818  L 1325 2080  Q 1126 2163 931 2297  Q 736 2432 605 2643  Q 474 2854 474 3162  Q 474 3482 643 3734  Q 813 3987 1113 4131  Q 1414 4275 1792 4275  Q 2170 4275 2490 4131  Q 2810 3987 3034 3757  L 2746 3411  Q 2554 3597 2320 3702  Q 2086 3808 1792 3808  Q 1440 3808 1225 3641  Q 1011 3475 1011 3194  Q 1011 2995 1116 2864  Q 1222 2733 1382 2649  Q 1542 2566 1709 2496  L 2304 2240  Q 2547 2138 2742 1994  Q 2938 1850 3053 1642  Q 3168 1434 3168 1120  Q 3168 787 2995 515  Q 2822 243 2502 83  Q 2182 -77 1741 -77  z " transform="scale(0.015625)" />
+     </defs>
+     <use ns4:href="#SourceSansPro-Regular-53" />
+     <use ns4:href="#SourceSansPro-Regular-74" x="53.399994" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="87.199982" />
+     <use ns4:href="#SourceSansPro-Regular-6e" x="137.599976" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="192.299973" />
+     <use ns4:href="#SourceSansPro-Regular-61" x="247.799957" />
+     <use ns4:href="#SourceSansPro-Regular-72" x="298.199951" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="332.899948" />
+     <use ns4:href="#SourceSansPro-Regular-69" x="388.399933" />
+     <use ns4:href="#SourceSansPro-Regular-7a" x="412.999924" />
+     <use ns4:href="#SourceSansPro-Regular-65" x="455.499908" />
+     <use ns4:href="#SourceSansPro-Regular-64" x="505.099899" />
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p61c60e9f8b">
+   <rect x="68.04" y="144" width="239.76" height="129.6" />
+  </clipPath>
+  <clipPath id="pc4bf72154c">
+   <rect x="382.32" y="144" width="239.76" height="129.6" />
+  </clipPath>
+  <clipPath id="pcbf3fc12c1">
+   <rect x="68.04" y="403.2" width="239.76" height="129.6" />
+  </clipPath>
+  <clipPath id="p6666daf3d1">
+   <rect x="382.32" y="403.2" width="239.76" height="129.6" />
+  </clipPath>
+ </defs>
+</svg>

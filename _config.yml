@@ -53,6 +53,7 @@ include:
 
 exclude:
   - vendor/
+  - tests/
   - local_audit_reports/
   - cv/*.tex
   - cv/README.md
