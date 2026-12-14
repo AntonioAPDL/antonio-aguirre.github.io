@@ -6,10 +6,12 @@ Source: `_posts/2026-12-13-al-exal-quantile-calibration.md`.
 
 ## Release State
 
-Prepared on `review/al-exal-estimated-scale-20261214` in a separate worktree.
-Do not push or deploy until Antonio reviews the rendered article. Production
-metadata remains intact so the review tests the actual canonical URL and
-feed entry. Do not create a second post.
+Prepared and verified on `review/al-exal-estimated-scale-20261214` in a separate
+worktree. Antonio authorized publication on December 14, 2026. Release this
+revision through the production `main` branch after the final checks; preserve
+the existing canonical URL and feed entry. Do not create a second post or
+promote the separate algorithm branch. The scientific limitations below remain
+part of the published article.
 
 ## Scientific Scope
 
