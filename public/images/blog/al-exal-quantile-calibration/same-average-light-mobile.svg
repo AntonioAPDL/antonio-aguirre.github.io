@@ -40,8 +40,8 @@ z
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <!-- −1.5 -->
-      <g style="fill: #46594f" transform="translate(57.848765 319.368438) scale(0.14 -0.14)">
+      <!-- −1 -->
+      <g style="fill: #46594f" transform="translate(96.680135 319.368438) scale(0.14 -0.14)">
        <defs>
         <path id="SourceSansPro-Regular-2212" d="M 218 1914
 L 218 2310
@@ -65,58 +65,17 @@ L 2810 0
 L 506 0
 z
 " transform="scale(0.015625)"/>
-        <path id="SourceSansPro-Regular-2e" d="M 800 -77
-Q 640 -77 528 35
-Q 416 147 416 320
-Q 416 506 528 618
-Q 640 730 800 730
-Q 954 730 1066 618
-Q 1178 506 1178 320
-Q 1178 147 1066 35
-Q 954 -77 800 -77
-z
-" transform="scale(0.015625)"/>
-        <path id="SourceSansPro-Regular-35" d="M 1498 -77
-Q 1011 -77 691 96
-Q 371 269 160 480
-L 416 826
-Q 602 646 845 502
-Q 1088 358 1446 358
-Q 1824 358 2083 611
-Q 2342 864 2342 1293
-Q 2342 1715 2105 1952
-Q 1869 2189 1472 2189
-Q 1261 2189 1110 2125
-Q 960 2061 774 1939
-L 493 2118
-L 627 4083
-L 2669 4083
-L 2669 3629
-L 1088 3629
-L 979 2419
-Q 1126 2496 1273 2541
-Q 1421 2586 1606 2586
-Q 1958 2586 2243 2448
-Q 2528 2310 2701 2028
-Q 2874 1747 2874 1306
-Q 2874 864 2678 553
-Q 2483 243 2169 83
-Q 1856 -77 1498 -77
-z
-" transform="scale(0.015625)"/>
        </defs>
        <use xlink:href="#SourceSansPro-Regular-2212"/>
        <use xlink:href="#SourceSansPro-Regular-31" transform="translate(49.699997 0)"/>
-       <use xlink:href="#SourceSansPro-Regular-2e" transform="translate(99.399994 0)"/>
-       <use xlink:href="#SourceSansPro-Regular-35" transform="translate(124.299988 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <!-- 0.0 -->
-      <g style="fill: #46594f" transform="translate(162.154125 319.368438) scale(0.14 -0.14)">
+      <!-- 0 -->
+      <g style="fill: #46594f" transform="translate(167.376781 319.368438) scale(0.14 -0.14)">
        <defs>
         <path id="SourceSansPro-Regular-30" d="M 1594 -77
 Q 979 -77 630 476
@@ -141,19 +100,15 @@ z
 " transform="scale(0.015625)"/>
        </defs>
        <use xlink:href="#SourceSansPro-Regular-30"/>
-       <use xlink:href="#SourceSansPro-Regular-2e" transform="translate(49.699997 0)"/>
-       <use xlink:href="#SourceSansPro-Regular-30" transform="translate(74.599991 0)"/>
       </g>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <!-- 1.5 -->
-      <g style="fill: #46594f" transform="translate(262.980267 319.368438) scale(0.14 -0.14)">
+      <!-- 1 -->
+      <g style="fill: #46594f" transform="translate(234.594209 319.368438) scale(0.14 -0.14)">
        <use xlink:href="#SourceSansPro-Regular-31"/>
-       <use xlink:href="#SourceSansPro-Regular-2e" transform="translate(49.699997 0)"/>
-       <use xlink:href="#SourceSansPro-Regular-35" transform="translate(74.599991 0)"/>
       </g>
      </g>
     </g>
@@ -514,6 +469,36 @@ L 287.28 216.754839
      <g id="text_7">
       <!-- 5% -->
       <g style="fill: #46594f" transform="translate(28.936688 221.739057) scale(0.14 -0.14)">
+       <defs>
+        <path id="SourceSansPro-Regular-35" d="M 1498 -77
+Q 1011 -77 691 96
+Q 371 269 160 480
+L 416 826
+Q 602 646 845 502
+Q 1088 358 1446 358
+Q 1824 358 2083 611
+Q 2342 864 2342 1293
+Q 2342 1715 2105 1952
+Q 1869 2189 1472 2189
+Q 1261 2189 1110 2125
+Q 960 2061 774 1939
+L 493 2118
+L 627 4083
+L 2669 4083
+L 2669 3629
+L 1088 3629
+L 979 2419
+Q 1126 2496 1273 2541
+Q 1421 2586 1606 2586
+Q 1958 2586 2243 2448
+Q 2528 2310 2701 2028
+Q 2874 1747 2874 1306
+Q 2874 864 2678 553
+Q 2483 243 2169 83
+Q 1856 -77 1498 -77
+z
+" transform="scale(0.015625)"/>
+       </defs>
        <use xlink:href="#SourceSansPro-Regular-35"/>
        <use xlink:href="#SourceSansPro-Regular-25" transform="translate(49.699997 0)"/>
       </g>
@@ -850,7 +835,7 @@ z
    <g id="line2d_14">
     <path d="M 54.432 216.754839
 L 287.28 216.754839
-" clip-path="url(#pe5bbcd0a86)" style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: #46594f; stroke-width: 1.2"/>
+" clip-path="url(#pe5bbcd0a86)" style="fill: none; stroke-dasharray: 1.2,3.6; stroke-dashoffset: 0; stroke: #46594f; stroke-width: 1.2"/>
    </g>
    <g id="line2d_15">
     <path d="M 54.432 214.778756
@@ -903,6 +888,19 @@ L 287.28 114.378735
    <g id="text_11">
     <!-- 1.13% -->
     <g style="fill: #8c6800" transform="translate(60.73951 268.249533) scale(0.14 -0.14)">
+     <defs>
+      <path id="SourceSansPro-Regular-2e" d="M 800 -77
+Q 640 -77 528 35
+Q 416 147 416 320
+Q 416 506 528 618
+Q 640 730 800 730
+Q 954 730 1066 618
+Q 1178 506 1178 320
+Q 1178 147 1066 35
+Q 954 -77 800 -77
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#SourceSansPro-Regular-31"/>
      <use xlink:href="#SourceSansPro-Regular-2e" transform="translate(49.699997 0)"/>
      <use xlink:href="#SourceSansPro-Regular-31" transform="translate(74.599991 0)"/>

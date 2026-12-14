@@ -69,6 +69,79 @@ body.dark-theme .al-exal-note .al-exal-figure--dark {
   white-space: nowrap;
 }
 
+.al-exal-note .al-exal-table small {
+  color: var(--text-muted);
+}
+
+.al-exal-note details {
+  border-block: 1px solid var(--border-color);
+  margin: 1.75rem 0;
+  padding: 0.8rem 0;
+}
+
+.al-exal-note summary {
+  color: var(--accent-color);
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.55;
+  padding: 0.25rem 0;
+}
+
+.al-exal-note summary:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+.al-exal-note details[open] > summary {
+  margin-bottom: 1rem;
+}
+
+@media print {
+  .skip-link,
+  .sidebar,
+  .sidebar-toggle,
+  .post-footer-nav {
+    display: none !important;
+  }
+
+  .post-article {
+    --text-color: #16251f;
+    --text-muted: #46594f;
+    --text-subtle: #63746a;
+    --accent-color: #176a94;
+    --border-color: #d7e4dd;
+    --table-stripe: #f2f7f3;
+    --surface-1: #ffffff;
+    color: var(--text-color);
+    background: #ffffff;
+  }
+
+  .al-exal-note .al-exal-figure--light {
+    display: block !important;
+  }
+
+  .al-exal-note .al-exal-figure--dark {
+    display: none !important;
+  }
+
+  .al-exal-note details {
+    break-inside: auto;
+  }
+
+  .al-exal-note summary {
+    color: inherit;
+  }
+
+  .al-exal-note .al-exal-table {
+    overflow: visible;
+  }
+
+  .al-exal-note figure,
+  .al-exal-note tr {
+    break-inside: avoid;
+  }
+}
+
 .al-exal-note .al-exal-loss-table .method-column {
   width: 42%;
 }

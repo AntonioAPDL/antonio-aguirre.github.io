@@ -5,7 +5,7 @@
     <a class="al-exal-figure--{{ figure_theme }}" href="{{ figure_base | append: '.svg' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ include.alt | escape }} Open full-size figure.">
       <picture>
         <source media="(max-width: 600px)" srcset="{{ figure_base | append: '-mobile.svg' | relative_url }}" width="420" height="{{ include.mobile_height }}">
-        <img src="{{ figure_base | append: '.svg' | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async">
+        <img src="{{ figure_base | append: '.svg' | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}" loading="eager" decoding="async">
       </picture>
     </a>
   {% endfor %}
