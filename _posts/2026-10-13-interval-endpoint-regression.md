@@ -165,7 +165,7 @@ dev.off()
 
 ## Add tilt or dynamics without changing the interpretation
 
-A fixed retained-mean tilt adds $$-2c\delta(y-m)$$ to the per-observation loss and changes the interval target. It is distinct from the learning rate. This example keeps $$\delta=0$$. For nonzero tilt, specify the retained-mean offset and assumptions supporting that target before interpreting the resulting endpoint estimates.
+A fixed retained-mean tilt adds $$-2c\delta(m-y)$$ to the per-observation loss and changes the interval target. It is distinct from the learning rate. This example keeps $$\delta=0$$. For nonzero tilt, specify the retained-mean offset and assumptions supporting that target before interpreting the resulting endpoint estimates.
 
 The manuscript allows more general root functions, including fixed nonlinear features and time-varying coefficients. Raw roots can exchange labels, so lower and upper endpoints must be obtained by sorting their values at each predictor, not by sorting regression coefficients. Our positive-half-width restriction avoids that ambiguity by construction.
 
