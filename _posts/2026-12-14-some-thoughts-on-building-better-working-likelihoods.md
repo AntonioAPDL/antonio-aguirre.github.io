@@ -10,8 +10,8 @@ author: "Antonio de León"
 theme: Working likelihoods
 compact_header: true
 tags: [quantile-regression, working-likelihoods, statistical-inference]
-description: "A working likelihood can get the distribution wrong and the quantile right. What survives when we give it more flexibility?"
-excerpt: "A working likelihood can get the distribution wrong and the quantile right. What survives when we give it more flexibility?"
+description: "A Gaussian median, a quantile regression and a correction that makes the first fit disappear."
+excerpt: "If I correct the fitted quantile with the same observations, what part of the original fit am I still using?"
 math: true
 ---
 
@@ -87,13 +87,13 @@ The first fit has disappeared.
 
 I could spend a week improving the likelihood, estimating its shape parameter and checking convergence. This particular correction would still return the sample quantile I could have computed on Monday morning.
 
-That identity tells me where to look for a possible gain. In regression, a single vertical shift leaves the fitted slopes alone. If the more flexible model estimates how the quantile changes with the predictors more precisely, some of that gain can survive the correction. If it gets the slopes wrong, shifting the intercept leaves that error in place too.
+In a regression I still have the slopes. A constant residual adjustment moves the fitted line up or down and leaves the slope alone. That makes me much more interested in how I estimated the slope than in where the original line crossed the axis.
 
-A global shift preserves every difference between two fitted values. That gives me a reason to try the more flexible fit. Whether it pays off depends on how precisely I can estimate those differences and how much uncertainty I introduce by estimating the shift.
+More generally, I can pick any two predictor values and subtract their fitted quantiles. I get exactly the same difference before and after a common shift. If the new likelihood estimated that difference more precisely, I get to keep the improvement. I also get to keep any error in it.
 
 ## When the same error looks different on different days
 
-Suppose a price forecast misses its target by the same fraction of the local scale on quiet days and volatile days. Measured in dollars, the error is much larger on volatile days. A single dollar adjustment will usually be too large for one group and too small for the other.
+A five-dollar error might be large on a quiet day and small on a volatile one. Now suppose my forecast misses by half a local standard deviation on both kinds of days. If the standard deviation doubles on volatile days, so does the correction I need in dollars. A common shift can’t do both jobs.
 
 A simple location–scale model makes the condition behind that argument explicit. Write
 
@@ -148,11 +148,13 @@ I can estimate the right quantile and report a poor interval for it. The AL itse
 
 Under misspecification, the curvature of the likelihood and the variability of its score can tell different stories about precision. [Kleijn and van der Vaart](https://doi.org/10.1214/12-EJS675) give a general Bayesian account of this problem. [Sriram](https://arxiv.org/abs/1502.06481) develops a sandwich adjustment for Bayesian quantile regression using the AL.
 
-An interval adjustment around the wrong center can leave me increasingly confident about the wrong quantity. And once I estimate a correction, I need the uncertainty of the whole procedure. The original fit and the estimated shift often use the same observations.
+I find the intercept calculation useful here too. The first fit and the estimated shift use the same observations. Add them together and I have exactly the sample quantile, so the sampling variability has to be that of the sample quantile. Treating the two estimates as independent would miss the cancellation completely.
 
-The intercept example gives a quick check. If the corrected estimate is exactly the sample quantile, its sampling variability must be that of the sample quantile. Treating the first fit and the correction as independent would miss the cancellation completely.
+In a regression I don’t usually have an identity that does the accounting for me. I want the uncertainty of the whole calculation, including the scale I estimated and the residuals I reused.
 
 One option is to repeat the fit, scale estimation and correction together under common random weights. [Lyddon, Holmes and Walker](https://arxiv.org/abs/1709.07616) give a useful starting point for understanding weighted optimization under general losses. For time series I’d also need to account for dependence and overlapping forecast horizons. I’d check coverage for the conditional quantile separately from coverage for a future price.
+
+I worked through the comparison with and without a scale adjustment in [a separate simulation]({{ '/2026/12/13/al-exal-quantile-calibration/' | relative_url }}). The comparison I care most about gives both fits the same opportunity to use the scale information.
 
 ## A note to myself
 
