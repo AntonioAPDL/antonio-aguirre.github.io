@@ -3,20 +3,20 @@ layout: post
 published: true
 title: "Preparing and monitoring computation"
 date: 2024-10-11
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
 theme: Bayesian workflow
 tags: [bayesian-statistics, computation, diagnostics]
 series: "Bayesian workflow"
 series_order: 2
-description: "How to prepare Bayesian computation, fit models in stages, and monitor the quantities that determine whether the approximation is usable."
-excerpt: "Test computation on reduced cases, monitor error in the reported quantities, and record the settings needed to reproduce the fit."
+description: "Monte Carlo error in an exceedance probability can be easy to miss in a table of coefficient summaries."
+excerpt: "How many useful draws do I have for the event I actually plan to report?"
 math: true
 ---
 
-Computational checks can proceed from small test cases to the full analysis. The stages address three questions: whether the code evaluates the intended model, whether the algorithm explores or optimizes the relevant region, and whether numerical error is sufficiently small for the quantities being reported. A failure at one stage determines which checks to run next.
+Suppose I want the probability that tomorrow’s gauge reading exceeds a warning level. My simulation might estimate the average reading to three decimal places and still leave me unsure whether the chance of an exceedance is one in fifty or one in a hundred.
 
-A Markov chain can have high effective sample sizes for some parameters while estimating a decision-relevant tail probability poorly. A stable variational objective can accompany an underdispersed approximation. A local optimizer can miss regions with substantial posterior mass. Diagnostics therefore need to assess the reported quantities as well as the algorithm's standard output.
+For each predictive draw I record a one if the reading exceeds the threshold and a zero otherwise. The mean of that sequence estimates the probability. When I ask for an effective sample size, it’s this sequence I have in mind.
 
 ## Prepare the model for computation
 
@@ -34,24 +34,25 @@ These checks help separate implementation errors from difficulties caused by the
 
 ## Fit in stages
 
-Start with small cases. Fit a reduced dataset, a reduced hierarchy, or a simpler likelihood before using the full model. This is not a substitute for the final fit. It is a way to isolate failure. If the small model fails, the full model is unlikely to clarify the issue. If the small model works and the full one fails, the difference is informative.
+For the gauge I’d first fix both variances and start from a known level. Tomorrow’s reading is then Gaussian. I can compare my simulated exceedance probability with a normal tail area, including a case where the threshold lies below the mean. That second case catches an easy mistake, returning the lower tail instead of the upper one.
 
-A typical sequence is:
+Next I’d let the current level be uncertain, then estimate the variances. If the discrepancy appears only after the last change, I know which part of the calculation to investigate. On real data I’d start with a short stretch that includes a rise and a fall before fitting the entire record.
 
-1. Simulate from the prior or from fixed known parameters.
-2. Fit the model to a small simulated dataset.
-3. Fit the model to a small real-data subset.
-4. Fit a simpler baseline to the full data.
-5. Fit the intended model to the full data.
-6. Re-run the final fit with the recorded production settings.
-
-At each step, the diagnostic target changes. Early runs test code and geometry. Later runs test inference, approximation quality, and reproducibility. Mixing these purposes makes debugging slower.
+There’s a practical benefit to keeping the small case. When a faster implementation becomes available I can rerun it before committing to a long comparison. I keep the exact tail area alongside the inputs so that the old sampler never becomes the definition of the right answer.
 
 ## MCMC diagnostics
 
 For Markov chain Monte Carlo, convergence is not a single number. Multiple chains should start from dispersed initial values when possible. Rank plots, trace plots, split $$\hat R$$, effective sample size, divergences, tree depth, energy diagnostics, and Monte Carlo standard errors all provide different information.
 
-Assess Monte Carlo error for the quantities being reported. For a forecast interval, estimate the numerical error of its endpoints. For tail probabilities, examine effective sample sizes and Monte Carlo uncertainty in the relevant tail. For model comparison, assess uncertainty in predictive score differences. Diagnostics for an unrelated latent state do not answer these questions.
+For a stationary run with a suitable central limit theorem, a useful estimate of the Monte Carlo standard error is
+
+$$
+\sqrt{\widehat p(1-\widehat p)/N_{\rm eff}},
+$$
+
+where the effective sample size is for the indicator. With a probability near 0.01 and 1,000 effectively independent draws, that error is about 0.003. It is large compared with the probability. If I see no exceedances, substituting zero in this formula gives an especially misleading impression of precision.
+
+When I know the conditional distribution of tomorrow’s reading given a state and the parameters, I can average conditional tail areas instead of simulating a fresh reading each time. I then estimate Monte Carlo error from that new sequence.
 
 Additional iterations can reduce Monte Carlo error when chains explore the relevant posterior regions. They do not ensure movement between separated modes or correct an invalid transformation. Persistent mixing problems require examination of the parameterization, prior assumptions, and sampling algorithm before a longer run is justified.
 
@@ -69,6 +70,8 @@ For approximate inference, I look for:
 
 Describe which posterior features the approximation is designed to retain and which checks support its use. Agreement in posterior means, for example, does not establish agreement in variances or tail probabilities. Report numerical approximation error separately from uncertainty under the fitted model whenever it can be assessed.
 
+For this example I can get a useful reference without fitting the full model by MCMC. With known variances the filtering distribution of the current level is Gaussian. I’d compare the approximate mean and variance with that calculation, then pass both distributions through the same exceedance calculation. A small discrepancy in variance can be much easier to see in the tail area.
+
 ## Record the run
 
 Record the data version, code commit, random seeds, package versions, hardware or cluster environment, model configuration, and output paths when launching a run. For long jobs, retain logs that distinguish failures in model code from resource limits, missing files, and external services. These records should be written with the results, before the computing environment changes.
@@ -77,7 +80,7 @@ This record also protects interpretation. If a result changes, the analyst can a
 
 ## Practical stopping rule for computation
 
-A computational stopping criterion should relate numerical error to the precision required for the reported summaries. Check stability across relevant settings and compare numerical error with statistical uncertainty. Meeting this criterion does not establish complete posterior exploration; the report should state the method, diagnostics, tolerances, and any unresolved limitations.
+If another run changes the last digit of a probability I plan to publish, I can usually report fewer digits. If it changes which side of a warning threshold I’m on, I need to find out why. I’d check the chains first and extend them if the remaining problem is Monte Carlo error. Generating more draws from the wrong region only makes the average there more precise.
 
 ## References
 

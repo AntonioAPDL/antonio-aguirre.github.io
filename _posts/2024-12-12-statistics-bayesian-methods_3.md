@@ -3,30 +3,32 @@ layout: post
 published: true
 title: "Simulation, recovery, and calibration"
 date: 2024-11-01
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
 theme: Bayesian workflow
 tags: [bayesian-statistics, simulation, calibration]
 series: "Bayesian workflow"
 series_order: 3
-description: "Simulation checks for Bayesian models: code verification, parameter recovery, prior predictive behavior, repeated-sampling performance, and simulation-based calibration."
-excerpt: "Simulation helps separate coding errors, weak identification, poor priors, and biased computation before real-data conclusions are trusted."
+description: "In a simulation the answer depends on which quantities I draw again each time."
+excerpt: "A fixed parameter, a draw from the prior and a draw from the posterior lead to three different checks."
 math: true
 ---
 
-Simulation allows a statistical procedure to be examined under a specified data-generating mechanism. With known parameters and distributions, discrepancies can be traced to implementation, identification, prior assumptions, or computation. The conclusions remain conditional on the simulation design: performance under a chosen mechanism does not establish performance on an unknown real process.
+I can simulate a hundred river records with the same measurement error variance. I can also draw a new variance from its prior before simulating each record. If I count how often an interval covers the variance I used, what have I learned?
 
-The checks below address distinct questions. Record the generating assumptions, fitted procedure, and diagnostic target for each one; a successful recovery experiment does not replace a prior predictive or computational calibration check.
+In the first experiment I learn something about instruments with that particular precision. In the second I average over instruments I considered plausible before seeing any readings. Good average behavior can hide poor performance for the instrument on my river.
 
 ## Deterministic checks
 
-Before fitting any simulated data, check deterministic pieces of the model. If a link function, matrix construction, indexing rule, state update, or likelihood contribution is wrong, posterior diagnostics will be confusing. Unit tests for these pieces are often simple: feed in a small input whose output can be calculated by hand, then verify the code returns the same result.
+Take the smallest record for which the transition is defined. I want to be able to follow the first state into the second, reproduce a single likelihood contribution, and check that the same observation has not appeared in both the prior and the likelihood. A fixed seed makes a failure repeatable. It doesn’t tell me whether the arithmetic is right.
 
 A shifted time index, transposed design matrix, or incorrect scale conversion can produce plausible numerical output. Test these operations against known inputs before interpreting fitted parameters or predictions. Numerical tolerances should reflect the operation being checked, and failures should identify the input and expected result so they can be reproduced.
 
+In the gauge model, independent measurement errors of variance $$r$$ imply that successive changes in readings have covariance $$-r$$ when the underlying daily increments are independent. I’d check the sign with a long simulated series. I’d also set the observation noise to zero and verify that every reading equals the simulated level. Only the second check is exact in finite samples.
+
 ## Fixed-parameter recovery
 
-Choose known parameter values, simulate observations, and apply the fitted procedure at sample sizes relevant to the application. Compare estimates and uncertainty summaries with the generating values. These experiments assess recovery under the selected parameter settings and can identify combinations that the available observations distinguish poorly.
+Choose a daily process variance and a gauge error variance, simulate a record, and fit the model without telling the fitting routine either value. Retain the simulated levels. I want to know whether the fit can recover both sources of variation and whether the estimated levels follow the river. These can have very different answers when the record is short.
 
 A single posterior interval that excludes the generating value is insufficient to diagnose a failure. Repeated simulations can assess bias and interval coverage under the specified mechanism. Parameter recovery and predictive accuracy can also differ: in overparameterized or partially identified models, several parameter settings may imply nearly identical predictive distributions.
 
@@ -62,16 +64,15 @@ Choose posterior predictive summaries according to the features being modeled. F
 
 ## Sequence of simulation checks
 
-The sequence I prefer is:
+Here is how I would read three results from the same program.
 
-1. Deterministic code checks.
-2. Fixed-parameter simulation and recovery.
-3. Prior predictive simulation.
-4. Repeated-sampling checks for selected operating regimes.
-5. SBC when the computational burden is justified.
-6. Posterior predictive checks on real data.
+| What changes across runs? | What I examine | Question |
+| --- | --- | --- |
+| Readings and states at fixed variances | Errors and interval coverage | How well do I recover these particular values? |
+| Parameters from the prior, then states and readings | Posterior ranks of generated parameters | Does my computation reproduce the proposed joint model? |
+| Replicated records conditional on the observed data through the posterior | Runs of unusually high readings | Does the model resemble the observed river in this respect? |
 
-The sequence separates implementation checks from assessments of inference and model fit. Failed deterministic tests identify discrepancies in specific operations. Recovery failures can indicate estimation bias or limited identification. Implausible prior predictive outcomes indicate assumptions to reconsider. Posterior predictive discrepancies identify features of the observed data that the fitted model does not reproduce, even when the earlier computational checks pass.
+For the rank comparison I need exchangeability of the generated parameter and the posterior draws conditional on the data. Strongly autocorrelated draws can spoil the reference distribution. A prior-averaged rank check can pass even if none of the rivers I simulate looks much like the one I’m studying.
 
 ## References
 

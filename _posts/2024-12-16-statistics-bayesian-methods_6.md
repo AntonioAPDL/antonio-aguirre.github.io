@@ -3,24 +3,24 @@ layout: post
 published: true
 title: "Iteration, stopping, and reporting"
 date: 2024-12-19
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
 theme: Bayesian workflow
 tags: [bayesian-statistics, reproducibility, reporting]
 series: "Bayesian workflow"
 series_order: 6
-description: "How to stop an iterative Bayesian workflow, control repeated model search, and report what was checked, changed, and left unresolved."
-excerpt: "A model is ready to report when it answers the target with acceptable uncertainty, not when every possible discrepancy has disappeared."
+description: "The day a forecast fails can teach me how to revise it. That changes what the same day can tell me about the revision."
+excerpt: "A short revision history makes it possible to tell which forecasts were genuinely prospective."
 math: true
 ---
 
-Bayesian analyses commonly involve repeated model construction, fitting, checking, and revision. Each revision uses information from the data and previous results. The report should distinguish exploratory changes from the procedure used for final evaluation, particularly when the same observations informed both model selection and performance assessment.
+Suppose I change my river model after looking at the week’s largest forecast error. I’d keep that week in the report. I’d also say exactly what I learned from it before choosing the next version.
 
-Before reporting results, assess whether the remaining uncertainty and model limitations are acceptable for the target. This requires a defined precision or predictive requirement and a record of unresolved discrepancies. Further model development may be possible even when the current analysis meets those requirements.
+If the new model had been in place on Monday, would it have anticipated the rise? I can replay the week with Monday’s data to answer that question about a particular model. The harder question is whether I would have chosen that model on Monday. I already know the answer in this example.
 
 ## Different working modes
 
-Applied modeling often moves through several modes. In an exploratory mode, the analyst tries models to understand data structure, software behavior, and possible failures. Approximate computation and rough checks may be acceptable because the goal is learning. In a development mode, the analyst stabilizes the model, checks simulations, evaluates predictive behavior, and records decisions. In a reporting or deployment mode, the analysis should be reproducible, diagnostics should be complete, and the final evaluation should be protected from uncontrolled repeated tuning.
+When I’m trying to understand an unexpected rise, I may be quite happy to fit a short stretch of the record with a rough approximation. I wouldn’t quote a tail probability from that fit without checking the approximation in the tail. The same calculation can be adequate for deciding what to try next and inadequate for the number that goes into a report.
 
 A validation set consulted repeatedly during development contributes to model selection. Its results should not then be described as an untouched final evaluation. Similarly, an exploratory fit needs further computational checks before reporting, and selection from many alternatives should be disclosed. Specify the transition to final evaluation and which model choices are fixed at that stage.
 
@@ -42,14 +42,15 @@ These criteria concern adequacy for a specified task, not the truth of the compl
 
 Every model revision uses information. If the same data are used repeatedly to choose transformations, priors, covariates, interactions, and diagnostics, the final performance estimate can be optimistic. This is not unique to Bayesian analysis. It is a general consequence of researcher degrees of freedom.
 
-Several practices reduce the problem:
+For example, here’s the short revision record I’d keep for the gauge.
 
-- keep a log of material model revisions;
-- separate exploratory diagnostics from locked final evaluation when possible;
-- use validation designs that reflect the deployment setting;
-- report sensitivity to plausible alternatives;
-- avoid claiming confirmatory evidence from a test that guided model construction;
-- reserve a final holdout or future-data evaluation for high-stakes predictive claims.
+| Record | What I learned or decided | Role in the analysis |
+| --- | --- | --- |
+| First high-water week | The model missed a run of high readings. | Motivated a change in persistence. |
+| Replay of the same week | Compare run lengths under the two fits. | Check the proposed explanation. |
+| Later dates set aside in advance | Score each one-day forecast as issued. | Evaluate the rule chosen earlier. |
+
+I can refit the parameters each evening during the last period if that was the rule I set out to evaluate. Choosing a fresh model structure whenever a forecast misses would evaluate a different procedure. That could also be an interesting experiment if I specify how the changes are made.
 
 When exploration and confirmation cannot be separated, describe how the data informed successive choices. State which conclusions are exploratory and which have independent predictive or confirmatory support. A transparent account of data reuse is necessary to interpret the reported evidence and any limitations of the final evaluation.
 
@@ -67,7 +68,7 @@ A report should describe the revisions that affected the target, model assumptio
 8. Sensitivity analyses for assumptions not identified by the data.
 9. The final limitations and what would change the conclusion.
 
-The same information can support a paper, technical note, model-review document, or software vignette. Organizing it consistently allows a later revision to identify which assumptions, inputs, and checks have changed, and which earlier results remain applicable.
+I’d put the forecast origin and last available reading directly in the figure caption. A plot of fitted and observed levels is easy to misread once it’s separated from the paragraph that explains which observations were held out.
 
 ## Versioning and reproducibility
 
@@ -77,17 +78,9 @@ When a result changes, the run record should distinguish changes in data, code, 
 
 ## Final audit
 
-Before releasing a model-based analysis, I use a final audit:
+I’d try to reconstruct a single forecast from the report. Which reading was I predicting? Which instrument supplied it? When did that value become available? If I can recover the fitted distribution but can’t tell whether I used Wednesday’s reading to predict Tuesday, the most important part of the comparison is still missing.
 
-- Does the introduction state the actual target?
-- Are the reported quantities produced by the model being described?
-- Are figures labeled with correct units, dates, and uncertainty definitions?
-- Are approximation and computation limitations stated plainly?
-- Are predictive claims supported by the validation design?
-- Are model weights, posterior probabilities, and score differences interpreted correctly?
-- Are unresolved failures either fixed or disclosed?
-
-Document the stopping criteria, diagnostic results, and limitations alongside the final model specification. This record allows readers to assess which revisions were supported by evidence, whether unresolved discrepancies affect the target, and what additional observations or checks would be needed to extend the conclusions.
+If a missed peak led me to revise the model, I want that peak in the final figure. It explains why I made the change. I’d look to the following weeks for evidence about the next forecast.
 
 ## References
 
