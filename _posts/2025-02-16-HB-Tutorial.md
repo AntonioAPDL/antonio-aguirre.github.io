@@ -3,19 +3,22 @@ layout: post
 published: true
 title: "A practical Slurm workflow on UCSC Hummingbird"
 date: 2025-02-16
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
 last_verified: 2026-07-29
+compact_header: true
 theme: Scientific computing
 tags: [slurm, hpc, reproducibility, ucsc]
-description: "Run statistical computing jobs on UCSC Hummingbird using current allocation settings, reduced test jobs, controlled threading, and restartable Slurm batches."
-excerpt: "Use Hummingbird by discovering current partitions, testing small interactive jobs, controlling threads, and submitting reproducible Slurm batches."
+description: "From the first interactive allocation to a batch job that can restart after interruption."
+excerpt: "Before submitting an array, check that a single task can find its inputs and write a result."
 math: false
 ---
 
-Running a statistical analysis on UCSC Hummingbird requires an allocation, a suitable software environment, and a script that can run without interactive input. Partition names, modules, hardware, and allocation rules can change. Check the current configuration, test a reduced analysis, and measure its resource use before submitting larger jobs.
+Before submitting a hundred jobs on Hummingbird, I’d run one task through the batch script. Can it load R, find its input and write a result after my interactive shell is gone?
 
-Hummingbird is a Slurm-managed cluster. Its main components include login nodes, compute nodes, partitions, accounts or allocations, jobs, and job steps. Use the login node for editing files, submitting jobs, moving modest amounts of data, and checking status. Run analyses on compute nodes through an interactive allocation or a batch job.
+For a first run, use a small input and one CPU. Connect through the endpoint for your allocation, inspect the available partitions, and try the computation on a compute node. Then submit the same small case as a batch job. The array and notebook sections can wait until that job works.
+
+Use the login node for editing files, submitting jobs and checking status. The partition names and module versions you see when you log in are more useful than a list copied from an older run.
 
 ## Connect and inspect the current system
 
@@ -80,6 +83,10 @@ If your work uses user-level environments, create them in your home or project s
 
 ## Use conservative batch scripts
 
+Create the log directory **before** submitting. Slurm needs somewhere to open the output and error files before the first line of your script runs. The directory creation inside the job comes too late for that purpose.
+
+From the project root, run `mkdir -p logs results`. Save the example below as `fit.sh`. It assumes your project provides `code/run_model.R` and that it accepts the two options shown here. Substitute your own reduced configuration for the first run.
+
 A batch script should request resources supported by measurements of the analysis. Unused memory, CPUs, or wall time can restrict scheduling without improving the calculation. Check that the code actually uses the requested parallelism and that memory requirements are measured at the intended problem size.
 
 ```bash
@@ -105,6 +112,8 @@ export VECLIB_MAXIMUM_THREADS=1
 
 Rscript --vanilla code/run_model.R --config config/base.yml --out results/run_${SLURM_JOB_ID}.rds
 ```
+
+Submit with `sbatch fit.sh` and keep the returned job number. For job 12345, look for `logs/fit_model_12345.err` and `results/run_12345.rds`. A missing log is a reason to check the submission directory, job state and permissions before debugging R.
 
 Many R and Python numerical libraries use threaded BLAS or OpenMP. When several processes each start multiple threads, their combined demand can exceed the allocated CPUs. Set thread counts explicitly and choose whether to parallelize across processes, within a process, or through a documented combination of both.
 
@@ -188,6 +197,8 @@ sbatch --dependency=afterok:${first} code/fit_model.sh
 Do not hard-code private paths, module versions, GPU syntax, or partition names in public instructions. Put allocation-specific details in a local README or configuration file that can be updated independently.
 
 Batch scripts need explicit working directories, software environments, inputs, and output paths. An analysis that succeeds in an interactive session may depend on objects in memory, shell initialization, or a graphical display that is unavailable to a scheduled job. Test the exact submission command in a small allocation, with logs and noninteractive plotting enabled, before using an array or a long allocation.
+
+Before increasing the array size, open the result from that first task. Check that the input identifier, dimensions and seed agree with the case you meant to run. A job can exit successfully a hundred times and write the same answer a hundred times if the program never reads its array index.
 
 ## References
 
