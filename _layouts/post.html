@@ -19,7 +19,9 @@ layout: default
   </nav>
 
   <header class="post-hero">
-    {% if page.series %}
+    {% if page.series and series_posts.size > 1 %}
+      <p class="section-kicker"><a href="#series-nav-title">Part {{ page.series_order }} of {{ series_posts.size }}</a></p>
+    {% elsif page.series %}
       <p class="section-kicker">{{ page.series }} · Part {{ page.series_order }}</p>
     {% elsif page.theme and page.compact_header != true %}
       <p class="section-kicker">{{ page.theme }}</p>
@@ -68,6 +70,10 @@ layout: default
     </aside>
   {% endif %}
 
+  <div class="post-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
   {% if page.series and series_posts.size > 1 %}
     <nav class="post-series-nav" aria-labelledby="series-nav-title">
       <h2 id="series-nav-title">{{ page.series }}</h2>
@@ -83,10 +89,6 @@ layout: default
       </ol>
     </nav>
   {% endif %}
-
-  <div class="post-content" itemprop="articleBody">
-    {{ content }}
-  </div>
 </article>
 
 <nav class="post-footer-nav" aria-label="Blog navigation">
