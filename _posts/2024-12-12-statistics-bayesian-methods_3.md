@@ -1,16 +1,16 @@
 ---
 layout: post
 published: true
-title: "Simulation, recovery, and calibration"
+title: "Simulation checks for a Bayesian river model"
 date: 2024-11-01
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 theme: Bayesian workflow
 tags: [bayesian-statistics, simulation, calibration]
 series: "Bayesian workflow"
 series_order: 3
-description: "In a simulation the answer depends on which quantities vary from one record to the next."
-excerpt: "A fixed parameter, a draw from the prior and a draw from the posterior lead to three different checks."
+description: "Holding the gauge variance fixed tests recovery at one precision. Drawing it from the prior changes the population of records under study."
+excerpt: "Which quantities vary from one simulated river record to the next?"
 math: true
 ---
 
@@ -18,7 +18,8 @@ Consider a hundred simulated river records. In one experiment the gauge has the 
 
 The first experiment concerns instruments of a particular precision. The second averages over the range of instruments represented by the prior. Good performance on average can conceal poor performance for the gauge at a particular site.
 
-## Deterministic checks
+## Checks with two consecutive readings
+{: #deterministic-checks}
 
 The shortest record with a state transition already permits several checks. The first state determines the distribution of the second, a single likelihood contribution can be evaluated by hand, and the observation used for initialization can be traced through the likelihood to detect double counting. A fixed seed makes an error reproducible without revealing whether the arithmetic is correct.
 
@@ -28,43 +29,43 @@ In the gauge model, independent measurement errors of variance $$r$$ imply that 
 
 ## Fixed-parameter recovery
 
-Choose a daily process variance and a gauge error variance, simulate a record, and fit the model without telling the fitting routine either value. Retain the simulated levels. Can the fit distinguish the two sources of variation? Do the estimated levels follow the river? The answers may differ when the record is short.
+Choose a daily process variance and a measurement variance. Simulate a record and fit the model with both variances unknown. Retaining the simulated levels allows a direct comparison of each estimated level with its generating value. A short record may track the river closely while giving little information about either variance.
 
 A single posterior interval that excludes the generating value is insufficient to diagnose a failure. Repeated simulations can assess bias and interval coverage under the specified mechanism. Parameter recovery and predictive accuracy can also differ: in overparameterized or partially identified models, several parameter settings may imply nearly identical predictive distributions.
 
 Include both parameter estimates and observable implications in recovery checks. Limited recovery of a latent parameter restricts scientific claims about that parameter, even when predictions are accurate. If prediction is the primary target, evaluate the predictive distribution directly and specify which aspects of parameter uncertainty affect it.
 
+## Repeated sampling at fixed settings
+{: #repeated-sampling-behavior}
+
+Repeating the fit at the same pair of variances gives estimates of bias and interval coverage for that setting. For example, the proportion of intervals containing the true measurement variance estimates coverage for an instrument of that precision.
+
+Vary the length of the record and repeat the experiment at other pairs of variances. A separate experiment could introduce serial dependence in the instrument errors while leaving the fitting procedure unchanged. Report those coverage estimates separately so a failure under correlated errors can be distinguished from a failure under the assumed model.
+
 ## Prior predictive simulation
 
-Prior predictive simulation checks the consequences of priors before the observed outcome is used. It answers a simple question: what kinds of data does this model think are plausible before fitting?
+For a prior predictive record, draw both variances and the initial level from their joint prior. Generate the daily changes, then the readings. A record of the same length as the observed series allows the range of simulated water levels to be compared with plausible heights at the site.
 
-Nonlinear transformations and dynamic recursions can amplify the combined effects of prior assumptions. Broad parameter priors may imply impossible counts, explosive series, negative physical quantities after transformation, or implausibly smooth trajectories. Simulate the complete observation process to assess these outcomes; examining each marginal parameter prior separately may not reveal them.
+Daily increments that look modest in isolation can accumulate over a season. A few draws with high process variance may generate implausible flood peaks. A large measurement variance produces a different signature, with sharp reversals in consecutive readings even during a quiet week.
 
-Choose summaries on the scale of the intended analysis. For forecasting, inspect simulated trajectories and intervals. For regression, inspect outcome ranges over relevant covariate settings. For hierarchical models, examine between-group and within-group variation separately. Compare these implications with domain knowledge and document any revisions made before using the observed outcomes to fit the model.
-
-## Repeated-sampling behavior
-
-Sometimes the question is frequentist in form: if this procedure were used repeatedly under a specified data-generating mechanism, how often would intervals cover, how biased would estimates be, or how well calibrated would predictive probabilities be? This is a property of a procedure under a simulation design, not a universal property of Bayesian inference.
-
-Repeated-sampling checks assess a procedure over a defined set of operating conditions. Include the sample sizes, parameter settings, and forms of misspecification relevant to the application. Calibration under the fitted model and calibration under a different generating mechanism are separate results; report the conditions under which each result was obtained.
+At this site, a hydrologist might compare the largest simulated overnight rise with the height of the bank. At several sites, variation between rivers may be as revealing as the variation from day to day within each river. A revision to the prior made after inspecting the observed flood record should be documented separately.
 
 ## Simulation-based calibration
 
-Simulation-based calibration, or SBC, checks whether the combination of prior, data simulation, and posterior computation is calibrated. The basic idea is to draw parameters from the prior, simulate data from the model, fit the model, and compare the true simulated parameter values with posterior draws. Under correct implementation and exact computation, the rank of the true value among posterior draws should be uniform, up to Monte Carlo error.
+In simulation-based calibration (SBC), each repetition begins with a fresh parameter draw from the prior. The simulator generates the observations and the fitting routine returns posterior draws. For a continuous scalar parameter, conditional on the simulated data, the generating value and independent exact posterior draws are exchangeable. The rank of the generating value among those draws is therefore discrete uniform.
 
 SBC can reveal discrepancies associated with biased computation, poor mixing, incorrect likelihoods, and coding errors. Each simulated dataset requires a fit, and interpretation must account for autocorrelation in posterior draws and the number of simulated datasets. Extreme datasets drawn under broad priors may require separate examination to identify where a computational discrepancy occurs.
 
-The shape of SBC rank histograms is informative. U-shaped patterns can indicate underdispersed posteriors. Hump-shaped patterns can indicate overdispersion. Skew can indicate bias. But SBC should be interpreted with simulation uncertainty and with knowledge of the model geometry.
+A U-shaped rank histogram can suggest underdispersion. A concentration of ranks near the center can indicate overdispersion, and a concentration near one end can indicate bias. Each shape has other possible explanations, including dependence between draws. Finite repetitions also produce irregular counts even under exact sampling.
 
 ## Posterior predictive simulation
 
-After fitting real data, posterior predictive simulation checks whether the fitted model can reproduce features of the observed data that matter for the target. This is not the same as parameter recovery. It asks whether replicated data from the fitted model resemble the observed data in relevant ways.
+For each posterior draw, simulate a gauge record and count the longest run above the warning level. Where does the observed run fall in that distribution? Replicating observations at the fitted levels checks the instrument model. Simulating new paths also tests whether the model can sustain a rise.
 
-Choose posterior predictive summaries according to the features being modeled. For time series, relevant checks may include persistence, extremes, seasonality, and residual autocorrelation, with separate held-out assessment of forecast calibration. For grouped data, examine behavior within and between groups. For quantile models, assess predictions at the levels being reported.
+The comparison must use the same recording schedule and definition of a run. A missing reading during the crest can split one event into two. Forecast calibration requires a separate check on observations withheld from fitting.
 
-## Sequence of simulation checks
-
-The same simulation program can address three distinct questions.
+## Three experiments with the same simulator
+{: #sequence-of-simulation-checks}
 
 | What changes across runs? | Diagnostic | Question |
 | --- | --- | --- |

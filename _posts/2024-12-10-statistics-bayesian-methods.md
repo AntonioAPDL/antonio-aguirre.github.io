@@ -1,28 +1,29 @@
 ---
 layout: post
 published: true
-title: "From questions to a generative model"
+title: "Forecasting the river level and the gauge reading"
 date: 2024-09-29
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 theme: Bayesian workflow
 tags: [bayesian-statistics, workflow, modeling]
 series: "Bayesian workflow"
 series_order: 1
-description: "A daily river gauge gives two plausible targets for tomorrow’s forecast. The difference is a measurement error."
-excerpt: "Should tomorrow’s forecast include the noise in tomorrow’s measurement?"
+description: "Measurement error adds to the variance of tomorrow’s reading. The two forecasts have the same mean."
+excerpt: "A bridge engineer needs the height of the river. A forecast scored against the gauge has to allow for instrument noise."
 math: true
 ---
 
-A river gauge records the water level once a day. A forecast for tomorrow might refer to the number that will appear on the gauge or to the height of the water at the site. How much difference can that distinction make?
+A river gauge records the water level once a day. On the evening before a storm, a forecaster and a bridge engineer consult the same record.
 
-The distinction matters whenever the instrument is noisy. A forecaster whose predictions are checked against the published record needs a distribution for the next reading. An engineer concerned about water reaching a bridge needs a distribution for the level itself. The same fitted model can supply both.
+The forecaster will check tomorrow’s forecast against the published reading. The engineer needs to know how high the water will rise relative to the bridge. An instrument can register a rise even when the river stays level.
 
-This hypothetical gauge will recur throughout the six notes on Bayesian workflow. It offers a simple way to follow a modeling choice from the observation equation to the evaluation of a forecast.
+A single model can provide both forecasts. The difference between them appears in the last step of a simulation.
 
-## From data to assumptions
+## River level and measurement error
+{: #from-data-to-assumptions}
 
-A generative model describes how observations could arise under specified assumptions. It need not reproduce the physical process in every detail. It must specify the distributions and dependencies needed to simulate observations, examine prior and posterior predictive behavior, and assess discrepancies relevant to the analysis target.
+Over a few days, two sources of variation may account for much of the movement in the record. The river rises and falls between visits. Each visit also introduces a measurement error. Repeated measurements taken a few seconds apart would help estimate the second source, but the archive contains only one reading per day.
 
 Call the water level $$X_t$$ and the reading $$Y_t$$. As a first approximation over a short period, suppose
 
@@ -34,43 +35,44 @@ Let the initial level have a normal distribution centered at a plausible height 
 
 Suppose the current level, given the readings so far, has variance $$P_t$$. Tomorrow’s level has variance $$P_t+q$$. Tomorrow’s reading has variance $$P_t+q+r$$. The two forecasts have the same mean. A comparison of means alone would miss the difference in the probability of crossing a warning threshold.
 
-## Model modules
+## A drifting gauge or a persistent rise?
+{: #model-modules}
 
 A gauge that starts drifting calls the measurement equation into question. A rise that persists for several days after a storm casts doubt on the independent daily increments in the first equation. Both can produce a sequence of positive forecast errors.
 
 A nearby gauge may help distinguish these explanations. A rise at both sites, separated by a plausible travel time, is difficult to attribute to a fault in one instrument. If both gauges underwent recalibration on the same day, the maintenance records become especially relevant.
 
-The distinction also matters when transferring a model from an upstream site. The two sites may use identical instruments even though the river responds quite differently to rainfall at each location.
+Two sites can use identical instruments even though the river responds quite differently to rainfall at each location. A calibration study upstream might inform the measurement variance downstream. Transferring the variance of daily changes would require a hydrological argument as well.
 
-## Priors as predictive statements
+## Priors for overnight changes
+{: #priors-as-predictive-statements}
 
 How far could the river plausibly rise overnight? A hydrologist may find this question considerably easier to answer than a question about the upper tail of a prior for $$q$$. In the Gaussian model, roughly 95% of daily changes fall within $$2\sqrt{q}$$ of zero for fixed $$q$$. This calculation gives the prior a scale in units of water level.
 
-A useful prior predictive exercise draws the variance, simulates a week of levels, then adds the measurement errors. A plausible sequence of levels accompanied by implausibly erratic readings points to the prior on instrument precision.
+For each draw of the variances from their prior, simulate a week of levels and add the measurement errors. A plausible sequence of levels accompanied by implausibly erratic readings points to the prior on instrument precision.
 
-The length of the simulation matters. After seven independent daily increments the variance of the change from the starting level is $$7q$$, conditional on $$q$$. A prior that gives plausible one-day forecasts can put far too much probability on a river that wanders out of any reasonable range over a season.
+After seven independent daily increments the variance of the change from the starting level is $$7q$$, conditional on $$q$$. A prior that gives plausible one-day forecasts can put far too much probability on a river that wanders out of any reasonable range over a season.
 
-## A first complete model
+## What consecutive readings reveal
+{: #a-first-complete-model}
 
-The small model is already rich enough to expose a difficulty. A change in consecutive readings contains the change in water level and the difference of two measurement errors. Conditional on fixed $$q$$ and $$r$$, its variance is $$q+2r$$. A noisy series of changes could therefore come from a very responsive river or from an imprecise instrument.
+A change in consecutive readings contains the change in water level and the difference of two measurement errors. Conditional on fixed $$q$$ and $$r$$, its variance is $$q+2r$$. A noisy series of changes could therefore come from a very responsive river or from an imprecise instrument.
 
 Consecutive changes share one error with opposite signs. Their covariance is $$-r$$ under these assumptions. A simulation can check this covariance as well as the variance of the changes. If the instrument errors persist or the river has momentum, the interpretation of that covariance changes.
 
-The model is a useful starting point precisely because both calculations are available by hand. Its limitations become apparent over longer periods. Nothing in the random walk brings the river back toward a typical seasonal level.
+The two calculations also expose a limitation of the random walk. Its daily changes can reproduce the short-term variation in the record even as the uncertainty in the level grows without bound. Nothing brings the river back toward a typical seasonal height.
 
-## Pre-fit checklist
+## Before fitting the gauge model
+{: #pre-fit-checklist}
 
-A short description of the proposed analysis can settle several questions before fitting begins.
+A forecast of a warning-level reading can be specified before the first fit.
 
-1. The target quantity and the future or population setting.
-2. The observed data, transformations, exclusions, and missingness rules.
-3. The modular generative assumptions.
-4. The priors or regularization choices on observable scales.
-5. The smallest data example that should run correctly.
-6. The posterior or predictive summaries that will be reported.
-7. The first checks that would make the model unacceptable.
+- Issue the probability of a reading above the warning level tomorrow, using measurements available by this evening. Record the gauge, units, issue time and treatment of missing days.
+- State the independence assumptions and the prior ranges for an overnight change and a measurement error. Check them against short sequences of simulated readings.
+- Save a two-day example with known variances. Check the variance of the increment and the covariance of consecutive increments on longer simulations.
+- Report the estimated exceedance probability and its numerical uncertainty. Examine runs of missed warnings before relying on the forecast during a storm.
 
-For tomorrow’s reported reading, the simulation requires one additional draw after generating the water level. That draw represents tomorrow’s measurement error. How precisely can the resulting simulation estimate the probability of crossing a warning threshold?
+For the bridge engineer, a simulated path ends with tomorrow’s water level. For the published reading, the simulation continues for one more draw, the error made by the instrument tomorrow.
 
 ## References
 

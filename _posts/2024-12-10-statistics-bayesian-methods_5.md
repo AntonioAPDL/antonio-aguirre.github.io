@@ -1,22 +1,22 @@
 ---
 layout: post
 published: true
-title: "Comparing and combining predictive models"
+title: "Comparing river forecasts with data available at the time"
 date: 2024-12-02
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 theme: Bayesian workflow
 tags: [bayesian-statistics, forecasting, model-comparison]
 series: "Bayesian workflow"
 series_order: 5
-description: "A missing day and a future day give different tests of the same river model."
-excerpt: "When is Wednesday’s observation useful for estimating Tuesday’s river level?"
+description: "Wednesday’s gauge reading can help reconstruct Tuesday’s flood peak. A forecast issued on Monday cannot use it."
+excerpt: "Combining two forecasts on Monday requires weights estimated before Tuesday’s reading arrives."
 math: true
 ---
 
 Suppose Tuesday’s gauge reading is missing from the archive. Wednesday’s reading can help reconstruct it. A forecast issued on Monday evening has to do without that information.
 
-That extra observation can matter quite a bit during a flood. A high reading on Wednesday provides information about when the river started rising. A model that uses neighboring days to reconstruct the peak might still be poor at anticipating it.
+During a flood, a high reading on Wednesday provides information about when the river started rising. A model that uses neighboring days to reconstruct the peak might still be poor at anticipating it.
 
 | Task | Last reading before the gap | Is Wednesday available? |
 | --- | --- | --- |
@@ -25,9 +25,10 @@ That extra observation can matter quite a bit during a flood. A high reading on 
 
 One way to evaluate the forecasts is to move the cutoff through the record, retaining the predictions made at each origin. The methods then face the same issue dates, forecast horizon and verification readings.
 
-## Proper scores and uncertainty
+## Paired score differences during a flood
+{: #proper-scores-and-uncertainty}
 
-For probabilistic forecasts, proper scoring rules reward calibrated and sharp predictive distributions. Log predictive density, continuous ranked probability score, energy score, variogram score, interval score, and quantile score emphasize different features. The score should be chosen because it matches the target, not because it is convenient.
+A forecast of the entire distribution can be scored with the continuous ranked probability score. For a forecast of the 90th percentile alone, quantile check loss assigns nine times as much cost to a unit of underprediction as to a unit of overprediction. A comparison of the two river models can give different rankings under these criteria, even on exactly the same days.
 
 For each origin $$t$$, subtract the loss of the simpler forecast from the loss of the more elaborate one. Negative values favor the more elaborate forecast. The mean of these paired differences estimates the change in average loss on the dates both methods cover. If one method fails mainly during storms, those failures deserve a separate count. Restricting attention to the easy days changes the comparison.
 
@@ -35,25 +36,28 @@ A week of errors during a single flood carries less independent information than
 
 Losses by lead time can reveal a difference obscured by the overall average. For a comparison during high water, Monday’s observed level provides a grouping variable available at issue time. Selecting only Tuesdays that subsequently flooded changes the incentive of a proper score. A forecast that always predicts a flood would look very good on that subset.
 
-## Cross-validation design
+## Validation by forecast origin
+{: #cross-validation-design}
 
 Cross-validation estimates predictive performance under a specific data-generating and data-splitting scheme. The split design is part of the estimand. For independent and identically distributed rows, random folds may be reasonable. For time series, blocked or rolling-origin validation is often more appropriate. For hierarchical data, leaving out groups may answer a different question than leaving out observations within known groups.
 
 All preprocessing that would be unavailable at prediction time should happen inside each training fold. This includes scaling, feature selection, imputation, tuning, and sometimes transformation choices. Otherwise the validation score can be too optimistic.
 
-## PSIS-LOO and diagnostics
+## When PSIS-LOO estimates a different task
+{: #psis-loo-and-diagnostics}
 
 Pareto-smoothed importance sampling leave-one-out cross-validation reuses posterior draws from the full-data fit to estimate leave-one-out predictive accuracy. Large Pareto $$k$$ values indicate unreliable importance-sampling estimates. Depending on the source of the problem, further analysis may require exact refits for affected observations, a different validation design, or a revision of the model.
 
 PSIS-LOO estimates pointwise out-of-sample predictive accuracy under a leave-one-observation structure. It does not automatically validate time-series extrapolation, new-group prediction, or decisions with asymmetric costs. The interpretation depends on whether the leave-one-out task matches the target.
 
-## Stacking
+## Stacking predictive distributions
+{: #stacking}
 
-Suppose the simpler model performs well on ordinary days while its competitor assigns more probability to large rises. How well would a mixture of their predictive distributions perform on later days? The distinction between mixing distributions and averaging predictions matters here. The 90th percentile of the mixture generally differs from the weighted average of the two 90th percentiles.
+The 90th percentile of a mixture generally differs from the weighted average of the two component 90th percentiles. To obtain the former, combine the two distribution functions at each height and find the first height at which the mixture reaches 0.9. A model that assigns more probability to large rises can change that crossing even with a modest weight.
 
 Stacking combines predictive distributions using weights estimated under a validation criterion. Models can contribute different predictive features, so a combination may score better than any individual member. Its performance must still be evaluated under the stated prediction task, with the weight-estimation step included in the evaluation design.
 
-Stacking weights should not be read as posterior probabilities that each model is true. They are optimization weights for prediction under a specified criterion and validation design. A model can receive a high stacking weight because it complements other models, not because it is the most plausible data-generating mechanism. Conversely, a useful diagnostic model may receive a low weight because it adds little to the ensemble.
+A stacking weight describes a model’s contribution to the combination under the chosen predictive criterion. Two models may produce nearly identical forecasts on ordinary days. A difference on a handful of flood days can then have considerable influence on the fitted weights. Interpreting those weights as posterior model probabilities would give those few events a different meaning.
 
 ## Bayesian model averaging
 
@@ -63,11 +67,12 @@ Bayesian model averaging uses posterior model probabilities defined by a model s
 
 Projection predictive inference seeks a reduced model that approximates a fitted reference model's predictions. The reference model is fitted first, and candidate reductions are assessed relative to its predictive distribution. This separates predictive reduction from an unrestricted search for the best noisy validation score among independently fitted small models.
 
-For example, an upstream gauge may provide useful readings that often arrive late. A reference model can incorporate those readings. Projection then asks how closely a model based on the local gauge alone can reproduce the reference predictions. Later dates when the upstream reading is genuinely unavailable provide a particularly useful check.
+For example, an upstream gauge may transmit readings too late for the evening forecast. A reference model can incorporate those readings. Projection then asks how closely a model based on the local gauge alone can reproduce the reference predictions. Later dates when the upstream reading actually arrived late provide a test of the reduced model.
 
-## What to report
+## The Monday forecast record
+{: #what-to-report}
 
-For the gauge, the reporting rule might be as simple as this. Each Monday, both models are refitted using readings through that evening. Their Tuesday distributions are combined using weights estimated from earlier one-day forecasts. The date of the last weight update belongs in the record. If Tuesday’s reading influenced those weights, the comparison has slipped back toward reconstruction.
+Each Monday, both models are refitted using readings through that evening. Their Tuesday distributions are combined using weights estimated from earlier one-day forecasts. The date of the last weight update belongs in the record. If Tuesday’s reading influenced those weights, the comparison has slipped back toward reconstruction.
 
 ## References
 
