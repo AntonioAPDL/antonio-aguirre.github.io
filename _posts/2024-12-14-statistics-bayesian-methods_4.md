@@ -14,15 +14,15 @@ excerpt: "What would distinguish a forecast that reacts too slowly from a readin
 math: true
 ---
 
-Suppose the gauge reads above my forecast interval three days in a row. I’d start with the dates. Shifting a rising hydrograph by a day can make a forecast look as though it responds too slowly to a storm.
+Suppose the gauge reads above the upper forecast limit three days in a row. Before adding a parameter for persistence, it is worth checking the dates. Shifting a rising hydrograph by one day can make a forecast look as though it responds too slowly to a storm.
 
-I’d take one forecast issued just before the rise and reconstruct the information available that evening. If the file labels a day by the end of the reporting period and my code uses its beginning, I can account for an apparent lag without changing a single parameter.
+Consider a forecast issued just before the rise. What information was available that evening? If the file labels a day by the end of the reporting period and the code uses its beginning, the apparent lag may be entirely attributable to the indexing convention.
 
 ## Start with the failure type
 
-Once the dates line up I’d check what the band represents. A band for the underlying water level leaves out the noise in tomorrow’s reading. Counting observations outside it diagnoses a mismatch between the forecast and the verification data.
+Even with the dates aligned, the interpretation of the band matters. A band for the underlying water level leaves out the noise in tomorrow’s reading. Counting observations outside it diagnoses a mismatch between the forecast and the verification data.
 
-If the target agrees, I can separate three other possibilities. The code could evaluate the wrong distribution, the sampler could explore the intended distribution poorly, or the fitted model could miss the persistence of high water. I can reproduce the first on a small known case. The other two require looking at the fit.
+If the band describes the intended target, three possibilities remain. The code could evaluate the wrong distribution, the sampler could explore the intended distribution poorly, or the fitted model could miss the persistence of high water. A small case with a known answer can expose the first error. The other two require looking at the fit.
 
 In Hamiltonian Monte Carlo, divergences may indicate difficult posterior geometry associated with parameterization, prior assumptions, limited information, or a coding error. The diagnostic identifies behavior to investigate, but additional checks are needed to distinguish these causes and choose a revision.
 
@@ -52,15 +52,15 @@ These reductions should be temporary and documented. They are not the final anal
 
 Posterior predictive checks compare observed data with data replicated from the fitted model. Select discrepancies that address the reported target, and document any additional checks suggested by the results. Agreement in a marginal distribution does not establish agreement in extremes, temporal dependence, spatial structure, or subgroup behavior.
 
-There are two ways I might simulate a new record. If I keep the fitted water levels and generate fresh gauge errors, I can look for unusual measurement noise. If I also generate new levels, I can ask whether the river model produces long stretches of high water. Keeping the observed peak in every replicate would make that second question hard to answer.
+Replicating gauge readings at the fitted water levels isolates the behavior of the measurement model. Generating fresh water levels as well makes it possible to ask how often the model produces long stretches of high water. A simulation that retains the observed peak in every replicate can say little about how frequently such peaks arise.
 
-For the gauge, fix a warning level and count the longest run above it in each replicated record. Use the same calendar and missing-data rule throughout. A missing day might break a run in the recorded series without interrupting the physical event. If my question concerns the recorded series, I have to reproduce that gap.
+For the gauge, fix a warning level and count the longest run above it in each replicated record. Use the same calendar and missing-data rule throughout. A missing day might break a run in the recorded series without interrupting the physical event. Replicates of the recorded series must reproduce that gap.
 
-I’d compare run lengths alongside the total number of exceedances. If the count looks ordinary but runs are unusually long, increasing the variance to produce more high readings may do little for the timing of those readings.
+The total number of exceedances helps interpret the run lengths. If the count looks ordinary but runs are unusually long, increasing the variance to produce more high readings may do little for the timing of those readings.
 
 ## Revise one assumption at a time when possible
 
-Suppose I replace independent daily changes with a weakly persistent process. I’d leave the measurement equation alone on the first pass. Otherwise, if the run lengths improve, it will be difficult to say how much credit belongs to the additional persistence.
+An initial revision might allow weak persistence in daily changes while leaving the measurement equation alone. Changing both components at once makes it difficult to determine how much of an improvement in run lengths comes from persistence.
 
 Assess whether a discrepancy changes the target estimate, conflicts with a scientific assumption, or limits the reported interpretation. Additional flexibility can improve in-sample agreement while increasing computational cost or weakening identification. Evaluate the proposed revision using the original diagnostic and the predictive or inferential criterion specified for the analysis.
 
@@ -72,9 +72,9 @@ Sensitivity analysis should be reported in a way that connects to the decision o
 
 ## A revision loop
 
-I’d try persistent changes in level and repeat the run-length comparison, keeping the threshold fixed. I’d save the earlier fit too. If the revised model gets the durations right by making high water much too common, I’ve traded one discrepancy for another.
+The original and revised models can now be compared at the same warning level. A revised model that reproduces the duration of high water by making high readings much too common has traded one discrepancy for another.
 
-What would change my mind about persistence? Suppose the runs look typical, and the errors all occur during the use of one replacement gauge. I’d go back to the measurement equation and look for calibration records before adding another river process.
+What evidence would weaken the persistence explanation? Suppose the runs look typical and the errors occur only during the use of a replacement gauge. Its calibration records would be a good place to look before adding another component to the river model.
 
 ## References
 

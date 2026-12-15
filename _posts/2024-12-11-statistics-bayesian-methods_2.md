@@ -10,19 +10,19 @@ tags: [bayesian-statistics, computation, diagnostics]
 series: "Bayesian workflow"
 series_order: 2
 description: "Monte Carlo error in an exceedance probability can be easy to miss in a table of coefficient summaries."
-excerpt: "How many useful draws do I have for the event I actually plan to report?"
+excerpt: "How many effective draws support a reported exceedance probability?"
 math: true
 ---
 
-Suppose I want the probability that tomorrow’s gauge reading exceeds a warning level. My simulation might estimate the average reading to three decimal places and still leave me unsure whether the chance of an exceedance is one in fifty or one in a hundred.
+A simulation may estimate tomorrow’s average gauge reading to three decimal places and still leave considerable doubt about whether the chance of crossing a warning level is one in fifty or one in a hundred.
 
-For each predictive draw I record a one if the reading exceeds the threshold and a zero otherwise. The mean of that sequence estimates the probability. When I ask for an effective sample size, it’s this sequence I have in mind.
+For each predictive draw, an indicator records a one if the reading exceeds the threshold and a zero otherwise. Its average estimates the probability. The effective sample size that matters for this calculation is the one for the indicator sequence.
 
 ## Prepare the model for computation
 
 Parameterization affects posterior geometry and numerical stability. Centered and noncentered forms can produce different computational behavior in hierarchical models. Scale parameters spanning several orders of magnitude may require rescaling or transformation. For constrained parameters, the transformation must preserve support and allow stable evaluation of the density and its derivatives.
 
-Before fitting the full model, I prefer to check the following:
+Several checks are inexpensive before the first full fit.
 
 - Can the log density be evaluated at reasonable parameter values?
 - Do simulated data have the expected dimensions and units?
@@ -34,11 +34,11 @@ These checks help separate implementation errors from difficulties caused by the
 
 ## Fit in stages
 
-For the gauge I’d first fix both variances and start from a known level. Tomorrow’s reading is then Gaussian. I can compare my simulated exceedance probability with a normal tail area, including a case where the threshold lies below the mean. That second case catches an easy mistake, returning the lower tail instead of the upper one.
+With a known initial level and fixed variances, tomorrow’s gauge reading has a Gaussian distribution. A normal tail area therefore provides an independent check on the simulated probability. A threshold below the mean makes a useful additional case. It can expose a routine that returns the lower tail when the calculation calls for the upper one.
 
-Next I’d let the current level be uncertain, then estimate the variances. If the discrepancy appears only after the last change, I know which part of the calculation to investigate. On real data I’d start with a short stretch that includes a rise and a fall before fitting the entire record.
+The next fit allows the current level to be uncertain. A third fit estimates the variances as well. A discrepancy that first appears in the third calculation narrows the search considerably. With observed data, a short record containing a rise and a fall provides a useful intermediate test before fitting the full series.
 
-There’s a practical benefit to keeping the small case. When a faster implementation becomes available I can rerun it before committing to a long comparison. I keep the exact tail area alongside the inputs so that the old sampler never becomes the definition of the right answer.
+The reduced example remains useful when a faster implementation becomes available. Saving the exact tail area alongside the inputs allows both implementations to be checked against the same independent calculation.
 
 ## MCMC diagnostics
 
@@ -50,9 +50,9 @@ $$
 \sqrt{\widehat p(1-\widehat p)/N_{\rm eff}},
 $$
 
-where the effective sample size is for the indicator. With a probability near 0.01 and 1,000 effectively independent draws, that error is about 0.003. It is large compared with the probability. If I see no exceedances, substituting zero in this formula gives an especially misleading impression of precision.
+where the effective sample size is for the indicator. With a probability near 0.01 and 1,000 effectively independent draws, that error is about 0.003. It is large compared with the probability. If the run contains no exceedances, substituting zero in this formula gives an especially misleading impression of precision.
 
-When I know the conditional distribution of tomorrow’s reading given a state and the parameters, I can average conditional tail areas instead of simulating a fresh reading each time. I then estimate Monte Carlo error from that new sequence.
+Sometimes the conditional distribution of tomorrow’s reading is available given the state and the parameters. Averaging the conditional tail areas then avoids simulating a fresh reading at each iteration. The Monte Carlo error calculation uses this new sequence of probabilities.
 
 Additional iterations can reduce Monte Carlo error when chains explore the relevant posterior regions. They do not ensure movement between separated modes or correct an invalid transformation. Persistent mixing problems require examination of the parameterization, prior assumptions, and sampling algorithm before a longer run is justified.
 
@@ -60,7 +60,7 @@ Additional iterations can reduce Monte Carlo error when chains explore the relev
 
 Variational inference, Laplace approximations, expectation propagation, and other approximations need their own checks. A stable optimization objective does not guarantee a good approximation to the posterior. The approximation may understate uncertainty, miss dependence, or fail in tails.
 
-For approximate inference, I look for:
+For approximate inference, several comparisons are informative.
 
 - sensitivity to initialization;
 - agreement with a slower method on small cases;
@@ -70,7 +70,7 @@ For approximate inference, I look for:
 
 Describe which posterior features the approximation is designed to retain and which checks support its use. Agreement in posterior means, for example, does not establish agreement in variances or tail probabilities. Report numerical approximation error separately from uncertainty under the fitted model whenever it can be assessed.
 
-For this example I can get a useful reference without fitting the full model by MCMC. With known variances the filtering distribution of the current level is Gaussian. I’d compare the approximate mean and variance with that calculation, then pass both distributions through the same exceedance calculation. A small discrepancy in variance can be much easier to see in the tail area.
+The gauge also provides a reference calculation for approximate inference. With known variances, the filtering distribution of the current level is Gaussian. Comparing its moments with the approximate moments is a first check. Passing both distributions through the exceedance calculation can reveal a consequential tail error even when the variance estimates appear close.
 
 ## Record the run
 
@@ -80,7 +80,7 @@ This record also protects interpretation. If a result changes, the analyst can a
 
 ## Practical stopping rule for computation
 
-If another run changes the last digit of a probability I plan to publish, I can usually report fewer digits. If it changes which side of a warning threshold I’m on, I need to find out why. I’d check the chains first and extend them if the remaining problem is Monte Carlo error. Generating more draws from the wrong region only makes the average there more precise.
+If independent runs disagree in the last digit of a reported probability, fewer digits may suffice. If the difference changes whether a warning would be issued, the source of that disagreement matters. Additional iterations help once the chains explore the relevant distribution and the remaining error is Monte Carlo variation.
 
 ## References
 

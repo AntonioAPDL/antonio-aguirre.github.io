@@ -9,24 +9,24 @@ theme: Bayesian workflow
 tags: [bayesian-statistics, reproducibility, reporting]
 series: "Bayesian workflow"
 series_order: 6
-description: "The day a forecast fails can teach me how to revise it. That changes what the same day can tell me about the revision."
+description: "A missed flood peak can suggest a useful revision. What evidence remains for evaluating the revised forecast?"
 excerpt: "A short revision history makes it possible to tell which forecasts were genuinely prospective."
 math: true
 ---
 
-Suppose I change my river model after looking at the week’s largest forecast error. I’d keep that week in the report. I’d also say exactly what I learned from it before choosing the next version.
+Suppose a forecaster changes the river model after examining the week’s largest error. That week belongs in the report. It explains the choice of model, and it also places a limit on the evidence for the revision.
 
-If the new model had been in place on Monday, would it have anticipated the rise? I can replay the week with Monday’s data to answer that question about a particular model. The harder question is whether I would have chosen that model on Monday. I already know the answer in this example.
+Would the revised model have anticipated the rise with the data available on Monday? Replaying the week can answer that question. Would the forecaster have chosen this model on Monday? In this example, the choice depended on what happened later.
 
 ## Different working modes
 
-When I’m trying to understand an unexpected rise, I may be quite happy to fit a short stretch of the record with a rough approximation. I wouldn’t quote a tail probability from that fit without checking the approximation in the tail. The same calculation can be adequate for deciding what to try next and inadequate for the number that goes into a report.
+A rough approximation fitted to a few days of observations may be adequate for investigating an unexpected rise. Reporting a tail probability from that fit requires some evidence about the quality of the approximation in the tail. A calculation useful for deciding what to try next may still be too crude for the published forecast.
 
 A validation set consulted repeatedly during development contributes to model selection. Its results should not then be described as an untouched final evaluation. Similarly, an exploratory fit needs further computational checks before reporting, and selection from many alternatives should be disclosed. Specify the transition to final evaluation and which model choices are fixed at that stage.
 
 ## Practical stopping criteria
 
-I consider a model ready to report when these conditions are met:
+The decision to stop depends on the intended use. For a forecast, the following conditions provide a starting point.
 
 - The model answers the stated target at the required resolution.
 - Major posterior or predictive summaries are stable under reasonable computational settings.
@@ -42,21 +42,21 @@ These criteria concern adequacy for a specified task, not the truth of the compl
 
 Every model revision uses information. If the same data are used repeatedly to choose transformations, priors, covariates, interactions, and diagnostics, the final performance estimate can be optimistic. This is not unique to Bayesian analysis. It is a general consequence of researcher degrees of freedom.
 
-For example, here’s the short revision record I’d keep for the gauge.
+For the gauge, a short revision history might read as follows.
 
-| Record | What I learned or decided | Role in the analysis |
+| Record | Finding or decision | Role in the analysis |
 | --- | --- | --- |
 | First high-water week | The model missed a run of high readings. | Motivated a change in persistence. |
 | Replay of the same week | Compare run lengths under the two fits. | Check the proposed explanation. |
 | Later dates set aside in advance | Score each one-day forecast as issued. | Evaluate the rule chosen earlier. |
 
-I can refit the parameters each evening during the last period if that was the rule I set out to evaluate. Choosing a fresh model structure whenever a forecast misses would evaluate a different procedure. That could also be an interesting experiment if I specify how the changes are made.
+Refitting the parameters each evening during the final period is appropriate when that is the forecast rule under evaluation. Choosing a new structure after each miss defines a different procedure. An evaluation of that procedure would also need to specify how the structure changes.
 
 When exploration and confirmation cannot be separated, describe how the data informed successive choices. State which conclusions are exploratory and which have independent predictive or confirmatory support. A transparent account of data reuse is necessary to interpret the reported evidence and any limitations of the final evaluation.
 
 ## Reporting the workflow
 
-A report should describe the revisions that affected the target, model assumptions, computation, or interpretation. Minor exploratory variations need not all receive equal attention, but readers need enough information to reconstruct the main decisions. I include:
+A report can give most of its space to the changes that affected the conclusions. A reader trying to reconstruct the analysis needs the following information.
 
 1. The target quantity or prediction task.
 2. The data source, preprocessing, exclusions, and timing.
@@ -68,7 +68,7 @@ A report should describe the revisions that affected the target, model assumptio
 8. Sensitivity analyses for assumptions not identified by the data.
 9. The final limitations and what would change the conclusion.
 
-I’d put the forecast origin and last available reading directly in the figure caption. A plot of fitted and observed levels is easy to misread once it’s separated from the paragraph that explains which observations were held out.
+The forecast origin and last available reading belong in the figure caption. A graph of fitted and observed levels can be easy to misread once separated from the paragraph describing the held-out period.
 
 ## Versioning and reproducibility
 
@@ -78,9 +78,9 @@ When a result changes, the run record should distinguish changes in data, code, 
 
 ## Final audit
 
-I’d try to reconstruct a single forecast from the report. Which reading was I predicting? Which instrument supplied it? When did that value become available? If I can recover the fitted distribution but can’t tell whether I used Wednesday’s reading to predict Tuesday, the most important part of the comparison is still missing.
+Can a reader reconstruct a single forecast from the report? Which reading did the model predict? Which instrument supplied it? When did the observation become available? Even a perfectly reproducible fitted distribution leaves the comparison ambiguous if the reader cannot tell whether Wednesday’s reading helped predict Tuesday’s.
 
-If a missed peak led me to revise the model, I want that peak in the final figure. It explains why I made the change. I’d look to the following weeks for evidence about the next forecast.
+The peak that motivated the change belongs in the final figure. It explains the revision. The evidence about the next forecast comes from the weeks that followed.
 
 ## References
 

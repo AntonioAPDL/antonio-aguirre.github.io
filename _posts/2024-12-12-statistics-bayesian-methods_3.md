@@ -9,26 +9,26 @@ theme: Bayesian workflow
 tags: [bayesian-statistics, simulation, calibration]
 series: "Bayesian workflow"
 series_order: 3
-description: "In a simulation the answer depends on which quantities I draw again each time."
+description: "In a simulation the answer depends on which quantities vary from one record to the next."
 excerpt: "A fixed parameter, a draw from the prior and a draw from the posterior lead to three different checks."
 math: true
 ---
 
-I can simulate a hundred river records with the same measurement error variance. I can also draw a new variance from its prior before simulating each record. If I count how often an interval covers the variance I used, what have I learned?
+Consider a hundred simulated river records. In one experiment the gauge has the same measurement error variance throughout. In another, a fresh variance is drawn from its prior for each record. Both experiments can count how often an interval contains the variance that generated the data. What does each count estimate?
 
-In the first experiment I learn something about instruments with that particular precision. In the second I average over instruments I considered plausible before seeing any readings. Good average behavior can hide poor performance for the instrument on my river.
+The first experiment concerns instruments of a particular precision. The second averages over the range of instruments represented by the prior. Good performance on average can conceal poor performance for the gauge at a particular site.
 
 ## Deterministic checks
 
-Take the smallest record for which the transition is defined. I want to be able to follow the first state into the second, reproduce a single likelihood contribution, and check that the same observation has not appeared in both the prior and the likelihood. A fixed seed makes a failure repeatable. It doesn’t tell me whether the arithmetic is right.
+The shortest record with a state transition already permits several checks. The first state determines the distribution of the second, a single likelihood contribution can be evaluated by hand, and the observation used for initialization can be traced through the likelihood to detect double counting. A fixed seed makes an error reproducible without revealing whether the arithmetic is correct.
 
 A shifted time index, transposed design matrix, or incorrect scale conversion can produce plausible numerical output. Test these operations against known inputs before interpreting fitted parameters or predictions. Numerical tolerances should reflect the operation being checked, and failures should identify the input and expected result so they can be reproduced.
 
-In the gauge model, independent measurement errors of variance $$r$$ imply that successive changes in readings have covariance $$-r$$ when the underlying daily increments are independent. I’d check the sign with a long simulated series. I’d also set the observation noise to zero and verify that every reading equals the simulated level. Only the second check is exact in finite samples.
+In the gauge model, independent measurement errors of variance $$r$$ imply that successive changes in readings have covariance $$-r$$ when the underlying daily increments are independent. A long simulated series provides a check on the sign. Setting observation noise to zero gives a second check. Every reading must then equal its simulated level. Only the second check is exact in finite samples.
 
 ## Fixed-parameter recovery
 
-Choose a daily process variance and a gauge error variance, simulate a record, and fit the model without telling the fitting routine either value. Retain the simulated levels. I want to know whether the fit can recover both sources of variation and whether the estimated levels follow the river. These can have very different answers when the record is short.
+Choose a daily process variance and a gauge error variance, simulate a record, and fit the model without telling the fitting routine either value. Retain the simulated levels. Can the fit distinguish the two sources of variation? Do the estimated levels follow the river? The answers may differ when the record is short.
 
 A single posterior interval that excludes the generating value is insufficient to diagnose a failure. Repeated simulations can assess bias and interval coverage under the specified mechanism. Parameter recovery and predictive accuracy can also differ: in overparameterized or partially identified models, several parameter settings may imply nearly identical predictive distributions.
 
@@ -64,15 +64,15 @@ Choose posterior predictive summaries according to the features being modeled. F
 
 ## Sequence of simulation checks
 
-Here is how I would read three results from the same program.
+The same simulation program can address three distinct questions.
 
-| What changes across runs? | What I examine | Question |
+| What changes across runs? | Diagnostic | Question |
 | --- | --- | --- |
-| Readings and states at fixed variances | Errors and interval coverage | How well do I recover these particular values? |
-| Parameters from the prior, then states and readings | Posterior ranks of generated parameters | Does my computation reproduce the proposed joint model? |
+| Readings and states at fixed variances | Errors and interval coverage | How accurately does the fit recover these values? |
+| Parameters from the prior, then states and readings | Posterior ranks of generated parameters | Are the ranks consistent with the proposed joint model and posterior algorithm? |
 | Replicated records conditional on the observed data through the posterior | Runs of unusually high readings | Does the model resemble the observed river in this respect? |
 
-For the rank comparison I need exchangeability of the generated parameter and the posterior draws conditional on the data. Strongly autocorrelated draws can spoil the reference distribution. A prior-averaged rank check can pass even if none of the rivers I simulate looks much like the one I’m studying.
+The rank comparison requires exchangeability of the generated parameter and the posterior draws conditional on the data. Strong autocorrelation can invalidate that reference distribution. Even a perfect rank histogram can coexist with simulated rivers that bear little resemblance to the one under study.
 
 ## References
 

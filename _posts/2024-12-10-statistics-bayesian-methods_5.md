@@ -10,30 +10,30 @@ tags: [bayesian-statistics, forecasting, model-comparison]
 series: "Bayesian workflow"
 series_order: 5
 description: "A missing day and a future day give different tests of the same river model."
-excerpt: "When can I use Wednesday’s observation to predict Tuesday’s reading?"
+excerpt: "When is Wednesday’s observation useful for estimating Tuesday’s river level?"
 math: true
 ---
 
-Suppose I remove Tuesday’s gauge reading and leave Wednesday’s in the record. I’ve made a reasonable test of how well I can fill a gap. If I had issued the forecast on Monday evening, though, I wouldn’t have had Wednesday’s reading.
+Suppose Tuesday’s gauge reading is missing from the archive. Wednesday’s reading can help reconstruct it. A forecast issued on Monday evening has to do without that information.
 
-That extra observation can matter quite a bit during a flood. A high reading on Wednesday tells me something about when the river started rising. A model that uses neighboring days to reconstruct the peak might still be poor at anticipating it.
+That extra observation can matter quite a bit during a flood. A high reading on Wednesday provides information about when the river started rising. A model that uses neighboring days to reconstruct the peak might still be poor at anticipating it.
 
-| Task | Last reading before the gap | Can I use Wednesday? |
+| Task | Last reading before the gap | Is Wednesday available? |
 | --- | --- | --- |
 | Reconstruct Tuesday in the archive | Monday | Yes |
 | Forecast Tuesday from Monday evening | Monday | No |
 
-For the forecast I would move the cutoff through the record and keep the predictions made at each origin. Each model gets the same set of issue dates, the same horizon and the same verification readings.
+One way to evaluate the forecasts is to move the cutoff through the record, retaining the predictions made at each origin. The methods then face the same issue dates, forecast horizon and verification readings.
 
 ## Proper scores and uncertainty
 
 For probabilistic forecasts, proper scoring rules reward calibrated and sharp predictive distributions. Log predictive density, continuous ranked probability score, energy score, variogram score, interval score, and quantile score emphasize different features. The score should be chosen because it matches the target, not because it is convenient.
 
-For each origin $$t$$, subtract the loss of the simpler forecast from the loss of the more elaborate one. Negative values favor the more elaborate forecast. The mean of these paired differences tells me how much I gain on the dates both methods cover. If one method fails mainly during storms, I would report those missing forecasts separately. Restricting attention to the easy days changes the comparison.
+For each origin $$t$$, subtract the loss of the simpler forecast from the loss of the more elaborate one. Negative values favor the more elaborate forecast. The mean of these paired differences estimates the change in average loss on the dates both methods cover. If one method fails mainly during storms, those failures deserve a separate count. Restricting attention to the easy days changes the comparison.
 
-A week of errors during a single flood carries less independent information than seven unrelated events. For uncertainty in the mean difference, consider a block resampling scheme that keeps adjacent origins together when the record and dependence structure support it. With very few floods I’d show the results event by event.
+A week of errors during a single flood carries less independent information than seven unrelated events. For uncertainty in the mean difference, consider a block resampling scheme that keeps adjacent origins together when the record and dependence structure support it. When the record contains only a few floods, the individual event comparisons are often more informative.
 
-I’d also report losses by lead time. For a high-water comparison I can group forecasts by Monday’s observed level when it was available at issue time. Selecting only the Tuesdays that flooded after seeing the outcomes would change the incentive of a proper score. A forecast that always predicts a flood would look very good on that subset.
+Losses by lead time can reveal a difference obscured by the overall average. For a comparison during high water, Monday’s observed level provides a grouping variable available at issue time. Selecting only Tuesdays that subsequently flooded changes the incentive of a proper score. A forecast that always predicts a flood would look very good on that subset.
 
 ## Cross-validation design
 
@@ -49,7 +49,7 @@ PSIS-LOO estimates pointwise out-of-sample predictive accuracy under a leave-one
 
 ## Stacking
 
-Perhaps the simpler model does well on ordinary days while the other puts more mass on large rises. If I want a forecast distribution for tomorrow, I can try combining their predictive distributions and check the combination on later days. Averaging two reported 90th percentiles would generally give a different answer from taking the 90th percentile of the mixture.
+Suppose the simpler model performs well on ordinary days while its competitor assigns more probability to large rises. How well would a mixture of their predictive distributions perform on later days? The distinction between mixing distributions and averaging predictions matters here. The 90th percentile of the mixture generally differs from the weighted average of the two 90th percentiles.
 
 Stacking combines predictive distributions using weights estimated under a validation criterion. Models can contribute different predictive features, so a combination may score better than any individual member. Its performance must still be evaluated under the stated prediction task, with the weight-estimation step included in the evaluation design.
 
@@ -63,11 +63,11 @@ Bayesian model averaging uses posterior model probabilities defined by a model s
 
 Projection predictive inference seeks a reduced model that approximates a fitted reference model's predictions. The reference model is fitted first, and candidate reductions are assessed relative to its predictive distribution. This separates predictive reduction from an unrestricted search for the best noisy validation score among independently fitted small models.
 
-For instance, a second gauge upstream may be useful but often report late. I could use it in a reference model and ask how closely a model based on the local gauge alone reproduces the reference predictions. I’d still check the reduced model on later dates when the upstream reading is genuinely unavailable.
+For example, an upstream gauge may provide useful readings that often arrive late. A reference model can incorporate those readings. Projection then asks how closely a model based on the local gauge alone can reproduce the reference predictions. Later dates when the upstream reading is genuinely unavailable provide a particularly useful check.
 
 ## What to report
 
-For the gauge I’d finish with one line describing the next forecast. For example, I’ll use all readings through Monday, refit both models, and combine their Tuesday distributions with weights estimated from earlier one-day forecasts. I would record when I last estimated those weights. If I chose them after seeing Tuesday, I’ve lost the very distinction that motivated the comparison.
+For the gauge, the reporting rule might be as simple as this. Each Monday, both models are refitted using readings through that evening. Their Tuesday distributions are combined using weights estimated from earlier one-day forecasts. The date of the last weight update belongs in the record. If Tuesday’s reading influenced those weights, the comparison has slipped back toward reconstruction.
 
 ## References
 
