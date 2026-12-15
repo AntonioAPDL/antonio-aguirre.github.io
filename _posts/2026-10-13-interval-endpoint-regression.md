@@ -3,18 +3,26 @@ layout: post
 published: true
 title: "Modeling interval endpoints in regression and time series"
 date: 2026-10-13
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
+compact_header: true
 theme: Interval models
 tags: [regression, generalized-bayes, mean-tilted-intervals, time-series]
-description: "Build a small loss-based endpoint regression and distinguish interval content, posterior endpoint uncertainty, and dynamic-state computation."
-excerpt: "Estimate covariate-dependent interval endpoints under a specified loss, and interpret their generalized-posterior uncertainty."
+description: "A finite grid makes it possible to follow the calculation from a loss on two endpoints to bands for the fitted curves."
+excerpt: "What do the bands around an estimated interval tell me about the next observation?"
 math: true
 ---
 
-When a response depends on predictors, interval endpoints may also vary with those predictors or evolve through time. Specifying an endpoint-regression model first requires a choice of interval target, such as an equal-tailed region, a shortest region, or another fixed-content functional. The target determines which loss or probability model is appropriate.
+The dashed green curves in this example enclose 80% of the conditional distribution. The pale blue bands answer a different question. They show how uncertain the fit is about the endpoints on my grid.
 
-The mean-tilted interval framework separates the target from the computation used to estimate it. The example below evaluates a discrete endpoint-regression model by enumerating its parameter grid. Its loss, prior masses, and generalized-posterior summaries are calculated directly. The continuous-parameter algorithms are described in the accompanying manuscript and are not implemented here.
+Imagine tracing a vertical line through the figure at one predictor value. The distance between the two green curves measures spread in the response. The thickness of a blue band describes uncertainty about the location of one boundary. Even with enough data to pin down both boundaries, the responses would still vary.
+
+I’ll use a linear midpoint and a constant half-width. A finite grid lets me add up the mass at every candidate without running a sampler. At the end I’ll return to what changes when the endpoints evolve through time.
+
+<figure>
+  <a href="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}"><img src="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}" alt="Simulated regression data with estimated lower and upper endpoint curves, pointwise endpoint uncertainty bands, and known population endpoints." width="1400" height="800" loading="lazy"></a>
+  <figcaption>Zero-tilt endpoint regression on a finite parameter grid. Dashed green curves show the known Gaussian content-0.8 interval. Pale blue bands describe endpoint uncertainty, not uncertainty for future responses.</figcaption>
+</figure>
 
 ## Use a loss for the interval target
 
@@ -86,6 +94,8 @@ stopifnot(abs(sum(weight) - 1) < 1e-12, all(is.finite(weight)),
 
 Subtracting the largest log weight stabilizes normalization. The second learning rate provides a sensitivity comparison, not a calibration procedure. Small posterior mass at the grid boundary indicates limited concentration at the truncation limits, but does not establish accuracy relative to a continuous posterior. Assess sensitivity to the parameter support and grid resolution before interpreting those comparisons.
 
+Changing the rate from 1 to 0.5 here moves the estimated half-width from about 0.686 to 0.691. There is very little movement in the midpoint coefficients. I wouldn’t infer much about the uncertainty of either endpoint from that agreement. The weights can spread out over the grid while their average barely moves.
+
 ## Summarize endpoint uncertainty, not response uncertainty
 
 Each parameter value gives two endpoints at every predictor value. We can summarize their marginal generalized-posterior distributions separately. The following calculation uses exact sums over the finite grid, with no Monte Carlo error.
@@ -129,7 +139,7 @@ stopifnot(all(lower[1, ] < upper[1, ]),
 example_verified <- TRUE
 ```
 
-The blue curves below are posterior means of endpoint functions. The pale bands are pointwise 90% credible bands for those endpoints under this discrete generalized posterior. They are **not** 90% response prediction bands, simultaneous bands over the covariate range, or a tolerance certificate. The region between the two endpoint curves represents the estimated interval target; uncertainty about those curves is a separate object.
+The blue curves in the opening figure are posterior means of endpoint functions. The pale bands are pointwise 90% credible bands for those endpoints under this discrete generalized posterior. They are **not** 90% response prediction bands, simultaneous bands over the covariate range, or a tolerance certificate. The region between the two endpoint curves represents the estimated interval target; uncertainty about those curves is a separate object.
 
 Recovery is assessed through endpoint RMSE against the known target, content on 1,000 independent verification observations, and average population content calculated from the known Gaussian CDF. These results are excluded from selection of the learning rate, prior, and grid. They assess the fitted interval in this simulation, but do not establish a tolerance guarantee or repeated-sampling coverage for the endpoint bands.
 
@@ -158,14 +168,19 @@ legend("topleft", c("Posterior mean endpoints", "Known population endpoints"),
 dev.off()
 ```
 
-<figure>
-  <a href="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}"><img src="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}" alt="Simulated regression data with estimated lower and upper endpoint curves, pointwise endpoint uncertainty bands, and known population endpoints." width="1400" height="800" loading="lazy"></a>
-  <figcaption>Zero-tilt endpoint regression on a finite parameter grid. Dashed green curves show the known Gaussian content-0.8 interval. Pale blue bands describe endpoint uncertainty, not uncertainty for future responses.</figcaption>
-</figure>
+<a id="add-tilt-or-dynamics-without-changing-the-interpretation"></a>
 
-## Add tilt or dynamics without changing the interpretation
+## What changes when I tilt the interval or follow it through time?
 
-A fixed retained-mean tilt adds $$-2c\delta(m-y)$$ to the per-observation loss and changes the interval target. It is distinct from the learning rate. This example keeps $$\delta=0$$. For nonzero tilt, specify the retained-mean offset and assumptions supporting that target before interpreting the resulting endpoint estimates.
+With $$m=(a+b)/2$$, I add $$-2c\delta(m-y)$$ to the loss when I want the retained mean to exceed the population mean by a signed amount $$\delta$$. At a regular unrestricted interior solution, differentiating in the midpoint and using the content condition gives
+
+$$
+E[Y\,\mathbf{1}\{a<Y<b\}]=c\{E[Y]+\delta\}.
+$$
+
+Dividing by $$c$$ gives the desired retained mean. The tilt changes the target. The learning rate changes how strongly the fit weights the loss relative to the prior.
+
+*Correction, December 14, 2026.* An earlier version reversed the subtraction in the tilt term. The example uses zero tilt, so its calculations and figure are unchanged.
 
 The manuscript allows more general root functions, including fixed nonlinear features and time-varying coefficients. Raw roots can exchange labels, so lower and upper endpoints must be obtained by sorting their values at each predictor, not by sorting regression coefficients. Our positive-half-width restriction avoids that ambiguity by construction.
 

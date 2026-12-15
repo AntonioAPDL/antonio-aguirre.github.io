@@ -3,18 +3,26 @@ layout: post
 published: true
 title: "Fitting and checking dynamic quantile models in R"
 date: 2025-06-12
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
+compact_header: true
 theme: Statistical software
 tags: [quantile-regression, forecasting, exdqlm, r]
-description: "Fit a trend-plus-seasonal quantile model with fixed evolution, inspect its diagnostics, and check forecasts against a known simulation target."
-excerpt: "Fit a seasonal upper quantile, distinguish smoothed estimates from forecasts, and evaluate predictions against held-out observations and baseline models."
+description: "An R example with a known seasonal signal, one forecast origin and two simple baselines."
+excerpt: "My dynamic model followed the simulated 85th percentile closely. Why did harmonic regression score a little better?"
 math: true
 ---
 
-A conditional mean summarizes the expected response. An upper conditional quantile estimates a threshold exceeded with a specified probability. For a continuous distribution, the 85th percentile has 85% of the conditional probability below it. Forecast evaluation can assess both the estimated threshold and the frequency of observations below it.
+My seasonal model tracked the simulated 85th percentile fairly closely. Over the eighty observations I held out, a harmonic regression had slightly lower check loss. Since I generated the series with fixed seasonal coefficients, that comparison is worth looking at first.
 
-The R package `exdqlm`, which I co-develop, fits time-varying quantile models. The example below uses its asymmetric Laplace special case to estimate an upper quantile of a seasonal series and evaluate eighty forecasts from a fixed cutoff. It covers component specification, computational diagnostics, and held-out evaluation; the software article describes the package's other methods.
+I fit the asymmetric Laplace special case in `exdqlm`, an R package I co-develop. I stopped the training series at observation 800 and issued all eighty forecasts there. The division between the green and blue curves matters. I used later training readings to smooth earlier states. None of the eighty verification readings went into the forecast.
+
+<figure>
+  <a href="/public/images/blog/exdqlm-dynamic-quantile-example.png" target="_blank" rel="noopener noreferrer" aria-label="Open forecast comparison at full size">
+    <img src="/public/images/blog/exdqlm-dynamic-quantile-example.png" alt="The final two training cycles of simulated seasonal data and eighty forecasts after observation 800, compared with the known 85th quantile." loading="lazy" width="1400" height="800">
+  </a>
+  <figcaption>Compare the blue forecasts after observation 800 with the dashed gold 85th percentile. Green shows smoothed estimates before the cutoff. All three curves describe quantiles. The observations themselves can fall well away from them.</figcaption>
+</figure>
 
 ## A series with a known quantile
 
@@ -122,16 +130,9 @@ stopifnot(identical(dim(forecast$samp.fore), c(80L, 1000L)))
 
 The field `ff` contains forecast means of the quantile state. `samp.fore` contains simulated future **observations** under the fitted working model. They are different outputs. In particular, a posterior mean of a conditional quantile need not equal the same quantile of a distribution that integrates over state and parameter uncertainty.
 
-<figure>
-  <a href="/public/images/blog/exdqlm-dynamic-quantile-example.png" target="_blank" rel="noopener noreferrer" aria-label="Open forecast comparison at full size">
-    <img src="/public/images/blog/exdqlm-dynamic-quantile-example.png" alt="The final two training cycles of simulated seasonal data and eighty forecasts after observation 800, compared with the known 85th quantile." loading="lazy" width="1400" height="800">
-  </a>
-  <figcaption>Simulated data: the final two training cycles and one full forecast cycle. Green shows smoothed training estimates; blue shows forecast quantile-state means. The dashed gold curve is the known simulation target. The figure has no response prediction band.</figcaption>
-</figure>
-
 The seasonal component propagates the fitted cycle through the forecast period. Its amplitude and phase, together with the trend and scale, are estimated from training observations. The known simulation target is used only to measure recovery after fitting.
 
-The following plotting block reproduces the figure. Its default output is a temporary directory; set `EXDQLM_BLOG_FIGURE_DIR` to choose another location.
+Here is the code for the opening figure. The default destination is a temporary directory. Set `EXDQLM_BLOG_FIGURE_DIR` to save the plot elsewhere.
 
 ```r
 figure_dir <- Sys.getenv("EXDQLM_BLOG_FIGURE_DIR", unset = tempdir())
@@ -206,16 +207,17 @@ Check loss evaluates predictions against realized responses. Target RMSE measure
 
 The reference fit converges in 43 iterations. Forecast target RMSE is **0.0801**, compared with observation-noise standard deviation 0.8. The estimated quantile has **81.25%** of verification responses below it, versus **83.75%** for the known target in this sample. Mean check losses are **0.1882** for the seasonal model and **0.1842** for harmonic regression. These results describe recovery of the seasonal pattern and the remaining estimation error in this simulation.
 
-
 Static harmonic regression represents the constant-coefficient generating mechanism, so it provides a relevant comparison for this example. Results from one series and one forecast origin do not establish general model rankings or calibrated posterior uncertainty. The forecast errors share a fitted model and origin; repeated simulations and horizon-specific results are needed to assess variability across forecasting settings.
 
 The package diagnostics also return a CRPS approximation computed from predictive draws using a finite grid of quantile scores. It assesses the working model's response distribution. Since that distribution is misspecified here, target-quantile check loss is the primary comparison. Predictive scores and exceedance counts do not assess posterior credible-interval coverage for the quantile curve.
+
+It helps to count the observations. The fitted curve had 65 of 80 readings below it. Even the known conditional quantile had only 67 of 80 below it, one short of the 68 I’d expect on average. I wouldn’t shift the fitted line to make that count come out right on these same eighty observations.
 
 ## What to change for an application
 
 Start with a forecasting cutoff and the information available there. Choose trend, seasonal, or regression components for the question at hand. Any discount-factor selection, scaling, or covariate processing should occur inside the training period, using an inner validation period if necessary. For repeated forecasting, rebuild that information set at each origin.
 
-Assess computational diagnostics and forecast performance separately. Compare approximations on manageable cases and include baseline forecasts. Systematic upper-tail errors require examination of the state dynamics, working likelihood, scale, and predictors. Fitting several quantile levels also requires checks for crossings and a specification of how the fitted quantiles will be combined into a predictive summary.
+If the seasonal amplitude drifted from one cycle to the next, both harmonic regression and the discount-one model here would have trouble following it. I’d fit a third model with a discount below one, chosen using the training data, and compare all three over several origins. Separating the first few days from the end of the cycle would tell me where adaptation earns its cost.
 
 The [companion software article](https://arxiv.org/abs/2607.22760) describes the broader package workflow and its methodological foundations. The [released source and manual](https://CRAN.R-project.org/package=exdqlm) document the interfaces used here. The complete calculation can also be rerun with the [example runner](https://github.com/AntonioAPDL/antonio-aguirre.github.io/blob/main/scripts/run_exdqlm_blog_example.R) from this website repository.
 

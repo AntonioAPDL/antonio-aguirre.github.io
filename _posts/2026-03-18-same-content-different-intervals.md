@@ -3,18 +3,24 @@ layout: post
 published: true
 title: "Intervals with the same coverage can look very different"
 date: 2026-03-18
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
+compact_header: true
 theme: Interval targets
 tags: [intervals, uncertainty, mean-tilted-intervals, r]
-description: "Calculate shortest, equal-tailed, and mean-preserving intervals for an exponential distribution and compare their endpoints, widths, and retained means."
-excerpt: "An interval containing 80% of a distribution need not be central, shortest, or balanced around the mean. Those are different statistical targets."
+description: "Three ways to place an 80% interval for the same exponential distribution."
+excerpt: "What happens to the average of the observations I keep when I move an interval without changing its probability?"
 math: true
 ---
 
-Probability content specifies the mass between an interval's endpoints, but does not determine their placement. Intervals containing the same population fraction can differ in location, width, and tail allocation. A statistical target must therefore specify a placement criterion as well as the requested probability content.
+For an exponential variable with mean one, I can put the entire excluded 20% in the upper tail. I can also leave 10% in each tail. Both intervals contain 80% of the distribution. Which one would I choose if I wanted the observations I kept to average one?
 
-Some placement criteria coincide for symmetric unimodal distributions but differ under skewness. The exponential example below compares shortest, equal-tailed, and mean-preserving intervals using a known distribution. The calculations concern population functionals. Estimation uncertainty and tolerance confidence arise when intervals are constructed from samples, as discussed at the end.
+The shortest interval discards the largest values. Leaving a little probability out on the left lets me bring some of those large values back in. The dotted line in the figure stays put while the average inside the shaded region changes.
+
+<figure>
+  <a href="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}"><img src="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}" alt="Three exponential density panels shading shortest, equal-tailed, and mean-preserving intervals, each containing 80 percent of the distribution." width="1400" height="800" loading="lazy"></a>
+  <figcaption>All shaded regions have population content 0.8. The vertical dotted line is the population mean, not the retained mean of each shaded region. Identical axes make the placement differences visible.</figcaption>
+</figure>
 
 ## Describe the whole content class
 
@@ -43,6 +49,16 @@ summary <- data.frame(intervals,
 summary$tilt <- summary$retained_mean - population_mean
 print(round(summary, 4))
 ```
+
+Here are the widths and conditional means from that calculation, rounded to four decimals.
+
+| Placement | Width | Average inside |
+| --- | --- | --- |
+| Shortest | 1.6094 | 0.5976 |
+| Equal tails | 2.1972 | 0.8307 |
+| Mean preserving | 2.9130 | 1.0000 |
+
+Even removing the same amount of probability from each tail pulls the mean down. The values lost at the upper end are far enough from one to outweigh the effect of removing the smallest observations.
 
 The shortest interval starts at zero because the density decreases throughout its support: moving a fixed-content window to the right makes it wider. The equal-tailed interval instead leaves 10% in each tail. That symmetry is in probability, not in distances from the mean or in the density heights at the endpoints.
 
@@ -111,18 +127,13 @@ for (i in 1:3) {
 dev.off()
 ```
 
-<figure>
-  <a href="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}"><img src="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}" alt="Three exponential density panels shading shortest, equal-tailed, and mean-preserving intervals, each containing 80 percent of the distribution." width="1400" height="800" loading="lazy"></a>
-  <figcaption>All shaded regions have population content 0.8. The vertical dotted line is the population mean, not the retained mean of each shaded region. Identical axes make the placement differences visible.</figcaption>
-</figure>
-
 ## Estimation and tolerance confidence
 
 If the distribution were unknown, we would need to estimate the chosen interval from data. That introduces a new question: how variable are its endpoints? A posterior distribution or a sampling calculation can address endpoint uncertainty, but that uncertainty should not be confused with the probability mass between the endpoints.
 
 A tolerance procedure must satisfy a repeated-sampling statement about containing at least the requested population fraction. Estimating a content-0.8 interval or reporting endpoint credible bands does not establish that statement. [The next note]({{ '/2026/07/09/tolerance-intervals/' | relative_url }}) describes the additional calibration requirement and a finite-sample construction.
 
-Identify the target before comparing interval procedures. Equal-tailed, shortest, and mean-preserving intervals impose different placement criteria even when their content agrees. Report the criterion rewarded by the evaluation so that differences in the target are not attributed to estimation accuracy alone.
+If I scored these intervals by width alone, the first would win before I drew a single sample. If I cared about keeping the average at one, I’d pick the mean-preserving window. No amount of additional data resolves that choice for me.
 
 ## References
 

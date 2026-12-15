@@ -3,16 +3,19 @@ layout: post
 published: true
 title: "What makes an interval a tolerance interval?"
 date: 2026-07-09
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
+compact_header: true
 theme: Interval inference
 tags: [tolerance-intervals, uncertainty, order-statistics, r]
-description: "Separate population content from repeated-sampling confidence, then construct a conservative shortest-window tolerance rule with order statistics."
-excerpt: "Containing a requested fraction of the observed sample is not the same as containing that fraction of the population with a stated confidence."
+description: "An order-statistic calculation tells me whether it is even worth trying to shorten the sample range."
+excerpt: "With thirty observations, even the full sample range falls short of a 90% content requirement at 95% confidence."
 math: true
 ---
 
-Suppose we want an interval containing at least 90% of a population. If the population distribution were known, we could calculate such an interval directly. With only a sample, its true content is unknown. An interval containing 90% of the observed values can contain less than 90% of the population.
+I have thirty observations. I take the smallest and the largest, so my interval contains every value I saw. How confident can I be that it contains at least 90% of the population?
+
+For independent observations from a common continuous distribution, the procedure succeeds in about 81.6% of repeated samples. If I want 95% confidence, searching for a shorter interval inside that range cannot help. The full range already gives me the best possible chance among those intervals.
 
 A tolerance interval adds a repeated-sampling requirement. For an interval procedure $$[L(D),U(D)]$$ based on a sample $$D$$ from a continuous distribution $$F$$, the statement is
 
@@ -81,6 +84,8 @@ stopifnot(bound[d] >= confidence,
 
 The construction is conservative because it bounds the event that any candidate fails, even when the selected candidate succeeds. It does not exploit dependence among overlapping windows. TCSP in my tolerance-interval paper uses scan-specific calibration. The union-bound example here has a separate calibration rule and should not be interpreted as an implementation of TCSP.
 
+Imagine labeling one window before opening the data file. Its rank gap is all I need for the beta calculation. Now imagine measuring every candidate width first and keeping the smallest. I have used the observations to pick the label. Repeating that choice on each new sample is part of the experiment.
+
 ## Simulate the complete procedure
 
 An exponential generating distribution allows the true content of every selected interval to be calculated from its CDF. The experiment repeats sampling and interval selection across 2,000 independent datasets. These results check the implementation under that distribution. The content-confidence guarantee follows from the analytic bound, not from the observed simulation success rate.
@@ -129,11 +134,15 @@ dev.off()
   <figcaption>At n = 90, the rule fixes its spacing before sampling. The left dashed line marks confidence 0.95; the right dashed line marks population content 0.9. These are different quantities on different axes.</figcaption>
 </figure>
 
+In the example the selected spacing is 88, so the window contains 89 order statistics. The conservative lower bound on success is about 0.991. In the simulated exponential samples the procedure succeeded about 99.4% of the time. The bound and the observed fraction needn’t coincide. The bound allows for a failure in any candidate window, including one the procedure never selects in a particular sample.
+
 ## Scope of the tolerance guarantee
 
 The argument assumes iid continuous observations. Serial dependence, ties from discrete outcomes, regression-dependent populations, and changing distributions need additional treatment. Running the same code on a time series does not preserve the theorem. Nor does a posterior credible interval for estimated endpoints provide the frequentist content-confidence statement automatically.
 
 The population target, its estimator or posterior, and calibration of the reported action are separate specifications. [Interval placement]({{ '/2026/03/18/same-content-different-intervals/' | relative_url }}) addresses the target; [endpoint regression]({{ '/2026/10/13/interval-endpoint-regression/' | relative_url }}) concerns estimation. A tolerance claim additionally requires a content-confidence argument covering the actual construction, its selection rule, and the assumptions on the observations.
+
+The obstacle with thirty observations was the restriction to the observed range. Extending an endpoint beyond the data is a different construction. I would need a justification for the extension before attaching a confidence level to it.
 
 ## References
 

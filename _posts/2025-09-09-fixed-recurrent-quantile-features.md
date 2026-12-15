@@ -3,18 +3,26 @@ layout: post
 published: true
 title: "Quantile forecasting with fixed recurrent features"
 date: 2025-09-09
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
+compact_header: true
 theme: Prediction models
 tags: [quantile-regression, recurrent-features, forecasting, r]
-description: "Build fixed recurrent features, fit an upper-quantile readout, and evaluate rolling one-step predictions without using future observations."
-excerpt: "Use fixed recurrent states as predictors in quantile regression, then evaluate one-step forecasts with training-only preprocessing."
+description: "A single layer of recurrent features and an ordinary quantile regression give 400 one-step forecasts."
+excerpt: "At time 1,602 the weights are fixed, but the forecast already uses observation 1,601. What changed?"
 math: true
 ---
 
-A time series can depend nonlinearly on earlier observations. The effect of a lagged value may flatten, change direction, or depend on previous states. A recurrent feature map represents this history through a sequence of nonlinear states. Quantile regression can use those states to estimate selected parts of the conditional response distribution.
+To forecast observation 1,602 I use the value I just saw at 1,601. I haven’t refit the regression or changed the recurrent weights. I’ve updated the state.
 
-An echo state network separates **feature construction** from **readout estimation**. Its recurrent weights are fixed, and an output model is estimated using the resulting states. My Q-DESN research uses Bayesian readouts and can include several recurrent layers. The example here uses one layer and ordinary quantile regression to show how inputs become features and forecasts; it does not implement the paper's Bayesian model.
+That distinction is easy to miss in a plot with a single vertical line at the end of training. I trained on 1,600 observations. Here is how I use the next two.
+
+| Forecast for | Last response used in the state | Last response used to fit the coefficients |
+| --- | --- | --- |
+| 1,601 | 1,600 | 1,600 |
+| 1,602 | 1,601 | 1,600 |
+
+The recurrent part of an echo state network gives me features. The regression that turns those features into a quantile is called the readout. In my Q-DESN work I use Bayesian readouts and can stack several recurrent layers. Here I’ll use just one layer and ordinary quantile regression so we can follow a row all the way from the lagged observation to the forecast.
 
 ## Start with a target and a split
 
@@ -107,7 +115,7 @@ stopifnot(max(abs(features(changed)[unchanged, ] - H[unchanged, ])) == 0,
 example_verified <- TRUE
 ```
 
-These are **rolling one-step predictions**. At time 1,602, observation 1,601 is available to update the recurrent state, while the coefficients remain fixed. A four-hundred-step forecast issued at time 1,600 would instead require a rule for unknown future inputs. Specify which task is being evaluated: sequentially observed response lags are unavailable for a trajectory issued at a single origin.
+These are **rolling one-step predictions**. If I wanted the whole trajectory at time 1,600, I would have to supply a way of generating the unknown future inputs. Passing the test responses through the recursion would give that exercise information it could never have at the forecast origin.
 
 ## Forecast diagnostics and target recovery
 
@@ -145,7 +153,9 @@ dev.off()
 
 Inspect upper-tail misses, error persistence, and variability over time alongside the mean loss. Recovery RMSE compares estimates with known conditional quantiles; check loss evaluates predictions against realized responses. Even the oracle quantile has a random fraction of observations below it in a finite sample. Results from one data seed and one level do not establish general performance differences. A broader comparison would repeat the simulation and evaluate several origins and horizons under a common protocol.
 
-The reference run has target RMSE **0.1392**. The fraction below the estimated 90th quantile is **0.9025**, compared with **0.8950** for the known target. Mean check loss is **0.1077**, versus **0.1176** for the linear readout. These numbers describe this simulated series, not an expected improvement on other data.
+The reference run has target RMSE **0.1392**. There are 361 observations out of 400 below the estimated 90th quantile, a fraction of **0.9025**, compared with **0.8950** for the known target. Mean check loss is **0.1077**, versus **0.1176** for the linear readout. These numbers describe this simulated series, not an expected improvement on other data.
+
+The count alone gives no indication of whether the forecasts are too high after a small observation and too low after a large one. In this example I’d split the errors by the magnitude of the last response, since that is precisely where I put the change in spread.
 
 ## Where the Bayesian model enters
 

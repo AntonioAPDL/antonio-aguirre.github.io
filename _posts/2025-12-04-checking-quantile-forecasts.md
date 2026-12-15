@@ -3,22 +3,31 @@ layout: post
 published: true
 title: "Checking quantile forecasts across levels and horizons"
 date: 2025-12-04
-updated: 2026-10-27
-last_modified_at: 2026-10-27
+updated: 2026-12-14
+last_modified_at: 2026-12-14
+compact_header: true
 theme: Forecast evaluation
 tags: [forecasting, quantile-regression, calibration, scoring-rules]
-description: "Use check loss, calibration diagnostics, crossing checks, and horizon-specific comparisons to evaluate quantile forecasts."
-excerpt: "Evaluate quantile accuracy and calibration separately, with comparisons by probability level, forecast horizon, and data availability."
+description: "A forecast comparison starts with the dates, observations and probability levels that the competing methods have in common."
+excerpt: "How can nine observations in ten fall below the forecast when neither horizon is calibrated?"
 math: true
 ---
 
-Numerical convergence and predictive accuracy require separate checks. A stopping rule assesses a computation under its numerical criteria. Forecast evaluation assesses target accuracy, calibration, and performance on observations excluded from fitting, using only information available when each prediction could have been issued.
+Suppose eight in ten observations fall below tomorrow’s predicted 90th percentile, and ten in ten fall below the forecast a week ahead. Give the two horizons equal numbers of observations and the combined fraction is exactly 90%. I’d be uneasy using either forecast without looking at more cases.
 
-For a forecast comparison, specify the information set, prediction object, and evaluation rule. The example below separates these choices using known Gaussian distributions. Because the distributions are specified rather than fitted, their correct quantiles are available for checking the evaluation code, and a shifted forecast provides a known error to diagnose.
+That example illustrates cancellation. In the calculation below I introduce a different error deliberately. I move every quantile up by 0.6 local standard deviations. The simulated Gaussian distributions give me the correct answers, so I can check which parts of the evaluation detect the shift.
 
 ## Define an evaluation row
 
-A row should identify a forecast origin, a horizon, a verifying observation, and the predictions being compared. All methods should be scored on the same eligible rows. If a source is missing on some dates, either restrict the comparison to common support or report the different support explicitly. Otherwise a difference attributed to the method may be a difference in which cases were evaluated.
+Here is one possible daily record. The values are illustrative and use a common response unit.
+
+| Issued | Lead | Target | Level | Forecast A | Forecast B | Observed |
+| --- | --- | --- | --- | --- | --- | --- |
+| Monday | 2 days | Wednesday | 0.90 | 12 | 15 | 11 |
+
+Both forecasts lie above the observation. An indicator records a one for each of them. Check loss will charge the second forecast more for the extra distance.
+
+I’d join the forecasts by issue time, lead, target time and quantile level before computing any averages. If one source missed the wettest week, the remaining cases may be easier. Report how many rows the join dropped and what happened during the missing period.
 
 For a time series, random train-test shuffling usually does not reproduce the prediction task. Scaling, feature selection, tuning, and coefficient estimation must respect the information available at each origin. Rolling evaluation can incorporate newly observed responses, but that update rule must be the same one the application would permit. [The fixed-feature example]({{ '/2025/09/09/fixed-recurrent-quantile-features/' | relative_url }}) illustrates rolling one-step prediction, not a long forecast from a single origin.
 
@@ -83,7 +92,7 @@ dev.off()
 
 <figure>
   <a href="{{ '/public/images/blog/checking-quantile-forecasts.png' | relative_url }}"><img src="{{ '/public/images/blog/checking-quantile-forecasts.png' | relative_url }}" alt="Calibration fractions for correct and shifted Gaussian quantiles, and their mean check losses at six horizons." width="1400" height="800" loading="lazy"></a>
-  <figcaption>Independent simulated cases. The diagonal is the calibration reference. Scores increase with horizon partly because the simulated response scale increases; compare methods within the same horizon.</figcaption>
+  <figcaption>Compare the two forecasts within each horizon. The diagonal marks calibration. In these independent simulations the response spread grows with lead time, so even the correct quantile can incur larger losses later.</figcaption>
 </figure>
 
 ## Check ordering before interpreting a quantile curve
@@ -130,6 +139,8 @@ example_verified <- TRUE
 Specify the levels, weights, horizon aggregation, and missing-data rule before final evaluation. Report horizon-specific differences where averaging would obscure systematic errors. Interpret score differences alongside their uncertainty and the number of evaluated cases; a small estimated difference may provide insufficient evidence to distinguish the methods.
 
 Marginal quantile scores do not assess the dependence structure of a future trajectory. Two forecasts can have identical quantiles at every horizon while assigning different probabilities to paths or events involving several times. If decisions depend on those features, evaluate the joint forecast as well as its horizon-specific marginals. State which predictive features each diagnostic assesses.
+
+For the daily record above I can now evaluate Wednesday’s threshold. If the question is whether the river stays high on Tuesday **and** Wednesday, I need the probability of a joint event. Two separate daily quantiles leave that question open.
 
 ## References
 
