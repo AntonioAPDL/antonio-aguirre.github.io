@@ -1,23 +1,21 @@
 ---
 layout: post
 published: true
-title: "Energy scores for Gaussian forecasts: what is closed form and what is not"
+title: "Gaussian energy scores under unequal variances"
 date: 2025-02-12
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 compact_header: true
 theme: Probabilistic forecasting
 tags: [forecasting, scoring-rules, gaussian-models, r]
-description: "The Gaussian energy score depends on distances measured in the original coordinates. A two-dimensional example shows where the spherical formula stops working."
-excerpt: "Whitening simplifies the distribution. What happens to the distances in the energy score?"
+description: "Whitening changes the Euclidean distances in both terms of the score."
+excerpt: "A rotation preserves distances. Rescaling coordinates with variances one and four changes their relative contributions."
 math: true
 ---
 
-Whitening a Gaussian forecast takes only a few lines of R. There is a catch when the quantity of interest is the energy score. Whitening changes the distances that enter the score.
+Consider two independent Gaussian coordinates, one with variance one and the other with variance four. Put the observation at the forecast mean. For independent standard normals $$Z_1,Z_2$$ the squared distance from a draw to the observation is $$Z_1^2+4Z_2^2$$. After whitening, it’s $$Z_1^2+Z_2^2$$. No single multiplier undoes that change for every draw. A displacement along the second axis has become cheaper relative to one along the first.
 
-Take two independent coordinates with variances one and four, and put the observation at the forecast mean. For independent standard normals $$Z_1,Z_2$$ the squared distance from a draw to the observation is $$Z_1^2+4Z_2^2$$. After whitening, it’s $$Z_1^2+Z_2^2$$. No single multiplier undoes that change for every draw. A displacement along the second axis has become cheaper relative to one along the first.
-
-That matters because the energy score uses distances twice.
+The energy score uses two distances. Whitening changes the distance from a draw to the observation and the distance between independent draws.
 
 For a forecast distribution $$P$$ on $$\mathbb R^d$$ and an observation $$y$$, the energy score with Euclidean distance is
 
@@ -31,7 +29,8 @@ $$
 
 where $$X$$ and $$X'$$ are independent draws from $$P$$. Smaller values are better. The usual power-score family requires the corresponding moment condition; for the Euclidean version above, finite first moments are enough.
 
-## The Gaussian problem
+## Two expected distances
+{: #the-gaussian-problem}
 
 Let $$X \sim N_d(\mu,\Sigma)$$. The two terms in the score are expectations of Euclidean norms:
 
@@ -43,7 +42,7 @@ $$
 
 The second term is another Gaussian norm because $$X-X' \sim N_d(0,2\Sigma)$$. The difficulty is therefore the same in both terms: compute $$\mathbb E\sqrt{Z^\top Z}$$ for $$Z \sim N_d(m,\Sigma)$$.
 
-An orthogonal rotation preserves the distance. In the eigenbasis of the covariance matrix the squared norm is a sum of independent squared Gaussian coordinates. Their variances are the eigenvalues. The question is whether a single scale factor comes out of the square root.
+An orthogonal rotation preserves the distance. In the eigenbasis of the covariance matrix the squared norm is a sum of independent squared Gaussian coordinates. Their variances are the eigenvalues. A common eigenvalue can be factored out of the square root. With unequal eigenvalues the contribution of each coordinate depends on the direction of the draw.
 
 ## Spherical covariance
 
@@ -51,7 +50,8 @@ When $$\Sigma=\sigma^2I_d$$, the noncentral-chi representation is valid. In that
 
 Equal variances in the opening example would allow precisely this simplification. With eigenvalues one and four, the squared distance is a weighted sum of squares. A one-dimensional integral retains both weights.
 
-## Integral for general covariance
+## A one-dimensional integral for general covariance
+{: #integral-for-general-covariance}
 
 For general positive-definite $$\Sigma$$, use the Laplace transform of
 
@@ -84,7 +84,7 @@ This representation reduces each Gaussian norm expectation to a one-dimensional 
 
 ## Base R implementation
 
-The following code uses only base R. It maps the semi-infinite integral to $$u\in(0,1)$$ through $$t=u/(1-u)$$.
+The base R implementation maps the semi-infinite integral to $$u\in(0,1)$$ through $$t=u/(1-u)$$.
 
 ```r
 norm_mean_quad <- function(mean, Sigma, rel.tol = 1e-8) {
@@ -142,7 +142,8 @@ Two numerical checks are needed. First, symmetrize the covariance matrix to remo
 
 Monte Carlo estimation provides an independent comparison for the integral. Account for simulation error when interpreting a difference between the two estimates. Computing all draw pairs can be expensive; the random-pair calculation above avoids that quadratic cost. If disagreement exceeds Monte Carlo uncertainty, check covariance scaling, vector dimensions, and whether the draws represent the intended response distribution.
 
-## Checks
+## Univariate and unequal-variance checks
+{: #checks}
 
 For a one-dimensional normal forecast at its mean, the energy score equals the Gaussian CRPS:
 
@@ -168,13 +169,14 @@ score_quad <- gaussian_energy_score(mu, Sigma, y)
 stopifnot(is.finite(score_quad))
 ```
 
-## Dependence sensitivity
+## Sensitivity to dependence
+{: #dependence-sensitivity}
 
-The energy score is proper, but in higher dimensions it may be less sensitive to dependence misspecification than analysts expect. Forecasts with different covariance structures can have similar Euclidean-distance behavior. For multivariate forecasting problems where dependence matters, the energy score should often be paired with variogram scores, marginal calibration checks, rank histograms, event-specific scores, or summaries tied to the decision problem.
+Two forecasts with different covariance matrices can give similar energy scores, particularly in high dimensions. When the aim is to detect errors in dependence, a variogram score can supplement the energy score. For a pair of river gauges, for instance, a forecast might reproduce the marginal variation at each site while allowing much larger differences between sites than the observations support.
 
-The univariate calculation offers a quick diagnostic. At the forecast mean, doubling the standard deviation must double the score. Once that check passes, the unequal-variance example becomes especially useful. A calculation that silently replaces the covariance by a common scale can pass every spherical check.
+At the mean of a univariate Gaussian forecast, doubling the standard deviation must double the score. The corresponding spherical check in several dimensions still leaves room for a coding error. A routine that substitutes a common variance for the diagonal entries can pass every spherical test and fail on the example with variances one and four.
 
-A fair comparison uses the same distance convention for all forecasts. A common rescaling chosen in advance can make sense when the coordinates use different units. Whitening each forecast by its own covariance would let each forecaster decide how expensive its own errors are.
+Comparisons across forecasts require a common definition of distance. A common rescaling chosen in advance can make sense when the coordinates use different units. Whitening each forecast by its own covariance would let each forecaster decide how expensive its own errors are.
 
 ## References
 

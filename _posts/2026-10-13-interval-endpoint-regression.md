@@ -1,30 +1,31 @@
 ---
 layout: post
 published: true
-title: "Modeling interval endpoints in regression and time series"
+title: "Uncertainty in fitted interval endpoints"
 date: 2026-10-13
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 compact_header: true
 theme: Interval models
 tags: [regression, generalized-bayes, mean-tilted-intervals, time-series]
-description: "A finite grid makes it possible to follow the calculation from a loss on two endpoints to bands for the fitted curves."
-excerpt: "What do the bands around an estimated interval tell the reader about the next observation?"
+description: "A regression with a linear midpoint and constant half-width separates variation in the response from uncertainty in the two boundaries."
+excerpt: "Halving the learning rate moves the fitted half-width from about 0.686 to 0.691. A small change in the estimate says little about the spread of its posterior."
 math: true
 ---
 
-The dashed green curves in this example enclose 80% of the conditional distribution. The pale blue bands answer a different question. They show how uncertain the fit is about the endpoints on the parameter grid.
+At a fixed predictor value, the gap between the dashed green curves gives the width of an interval containing 80% of the conditional distribution. Each pale blue band describes uncertainty in the location of one estimated boundary.
 
-Imagine tracing a vertical line through the figure at one predictor value. The distance between the two green curves measures spread in the response. The thickness of a blue band describes uncertainty about the location of one boundary. Even with enough data to pin down both boundaries, the responses would still vary.
+With more observations the blue bands may become very narrow. Even if both boundaries were known exactly, the responses at that predictor value would still vary.
 
-The model uses a linear midpoint and a constant half-width. On a finite grid, the mass at every candidate can be calculated directly. This provides a useful point of comparison for the continuous models in which the two endpoints evolve through time.
+The model uses a linear midpoint and a constant half-width. With a finite grid of parameter values, the calculation can assign and normalize the mass at every candidate directly. The extension to time-varying endpoints comes later.
 
 <figure>
   <a href="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}"><img src="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}" alt="Simulated regression data with estimated lower and upper endpoint curves, pointwise endpoint uncertainty bands, and known population endpoints." width="1400" height="800" loading="lazy"></a>
-  <figcaption>Zero-tilt endpoint regression on a finite parameter grid. Dashed green curves show the known Gaussian content-0.8 interval. Pale blue bands describe endpoint uncertainty, not uncertainty for future responses.</figcaption>
+  <figcaption>Zero-tilt regression on a finite parameter grid. Dashed green curves mark the known endpoints of the Gaussian 80% interval. Blue curves give the fitted endpoints and pale blue bands show their pointwise uncertainty.</figcaption>
 </figure>
 
-## Use a loss for the interval target
+## Residual-product loss for ordered endpoints
+{: #use-a-loss-for-the-interval-target}
 
 For ordered endpoints $$a<b$$, the product $$e=(y-a)(y-b)$$ is negative inside the interval and positive outside. Applying check loss at content level $$c$$ gives
 
@@ -60,7 +61,8 @@ log_prior <- dnorm(grid$intercept, 0, 1.5, log = TRUE) +
 
 The prior assigns mass proportional to these positive weights on 68,921 grid points and is proper after normalization. The fit uses 600 observations. The finite grid defines a discrete model with bounded coefficient support and constant interval width. Its summaries need not agree with those of a continuous-parameter model; the support and grid resolution are part of the specification.
 
-## Update with the loss
+## Generalized Bayes on a finite grid
+{: #update-with-the-loss}
 
 A generalized posterior weights parameter values by their cumulative loss and prior mass:
 
@@ -96,7 +98,8 @@ Subtracting the largest log weight stabilizes normalization. The second learning
 
 Changing the learning rate from 1 to 0.5 moves the estimated half-width from about 0.686 to 0.691. The midpoint coefficients change very little. Such agreement says little about uncertainty in the endpoints. The weights can spread out over the grid while their average barely moves.
 
-## Summarize endpoint uncertainty, not response uncertainty
+## Pointwise bands for the fitted endpoints
+{: #summarize-endpoint-uncertainty-not-response-uncertainty}
 
 Each parameter value gives two endpoints at every predictor value. Each endpoint has its own marginal generalized-posterior distribution. The following calculation uses exact sums over the finite grid, with no Monte Carlo error.
 
@@ -139,7 +142,7 @@ stopifnot(all(lower[1, ] < upper[1, ]),
 example_verified <- TRUE
 ```
 
-The blue curves in the opening figure are posterior means of endpoint functions. The pale bands are pointwise 90% credible bands for those endpoints under this discrete generalized posterior. They are **not** 90% response prediction bands, simultaneous bands over the covariate range, or a tolerance certificate. The region between the two endpoint curves represents the estimated interval target; uncertainty about those curves is a separate object.
+The blue curves are posterior means of the endpoint functions. At each predictor value the pale bands give pointwise 90% credible intervals for the endpoints under the discrete generalized posterior. The 90% refers to posterior mass for an endpoint. It gives no simultaneous guarantee over the covariate range, no prediction probability for a new response and no tolerance guarantee.
 
 Recovery is assessed through endpoint RMSE against the known target, content on 1,000 independent verification observations, and average population content calculated from the known Gaussian CDF. These results are excluded from selection of the learning rate, prior, and grid. They assess the fitted interval in this simulation, but do not establish a tolerance guarantee or repeated-sampling coverage for the endpoint bands.
 
@@ -170,7 +173,7 @@ dev.off()
 
 <a id="add-tilt-or-dynamics-without-changing-the-interpretation"></a>
 
-## How do tilt and time affect the endpoints?
+## Mean tilt and time-varying roots
 {: #what-changes-when-i-tilt-the-interval-or-follow-it-through-time}
 
 With $$m=(a+b)/2$$, a signed offset $$\delta$$ in the retained mean corresponds to adding $$-2c\delta(m-y)$$ to the loss. At a regular unrestricted interior solution, differentiating with respect to the midpoint and using the content condition gives

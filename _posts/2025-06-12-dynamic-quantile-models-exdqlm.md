@@ -1,19 +1,19 @@
 ---
 layout: post
 published: true
-title: "Fitting and checking dynamic quantile models in R"
+title: "Forecasting a seasonal 85th percentile in R"
 date: 2025-06-12
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 compact_header: true
 theme: Statistical software
 tags: [quantile-regression, forecasting, exdqlm, r]
-description: "An R example with a known seasonal signal, one forecast origin and two simple baselines."
-excerpt: "The dynamic model followed the simulated 85th percentile closely. Why did harmonic regression score a little better?"
+description: "A model fitted through observation 800 gives forecasts for the next 80 observations."
+excerpt: "Harmonic regression had slightly lower check loss in this simulation. The seasonal coefficients were constant throughout the series."
 math: true
 ---
 
-The seasonal model tracked the simulated 85th percentile closely. Over the eighty held-out observations, however, a harmonic regression achieved slightly lower check loss. A feature of the simulation helps explain why. The seasonal coefficients stayed fixed throughout the series.
+The seasonal model tracked the simulated 85th percentile closely. Over the 80 held-out observations, harmonic regression achieved slightly lower check loss. The seasonal coefficients stayed fixed throughout the series, just as the harmonic regression assumes.
 
 The example uses the asymmetric Laplace special case of the R package `exdqlm`. The forecast origin is observation 800. The green curve smooths earlier states using the entire training record. The blue curve gives all eighty forecasts issued at the cutoff, before any of the verification readings became available.
 
@@ -21,12 +21,12 @@ The example uses the asymmetric Laplace special case of the R package `exdqlm`. 
   <a href="/public/images/blog/exdqlm-dynamic-quantile-example.png" target="_blank" rel="noopener noreferrer" aria-label="Open forecast comparison at full size">
     <img src="/public/images/blog/exdqlm-dynamic-quantile-example.png" alt="The final two training cycles of simulated seasonal data and eighty forecasts after observation 800, compared with the known 85th quantile." loading="lazy" width="1400" height="800">
   </a>
-  <figcaption>Compare the blue forecasts after observation 800 with the dashed gold 85th percentile. Green shows smoothed estimates before the cutoff. All three curves describe quantiles. The observations themselves can fall well away from them.</figcaption>
+  <figcaption>The blue curve gives the 80 forecasts issued at observation 800. The dashed gold curve is the known 85th percentile. Green shows smoothed estimates in the training period. All three curves describe quantiles of the response.</figcaption>
 </figure>
 
 ## A series with a known quantile
 
-Simulation makes the target available independently of the estimate. Here the observations have a smooth, changing level and independent Gaussian noise with standard deviation 0.8. The conditional 85th quantile is therefore the level plus `0.8 * qnorm(0.85)`. In an application that curve would be unknown.
+Here the observations have a smooth, changing level and independent Gaussian noise with standard deviation 0.8. The conditional 85th quantile is therefore the level plus `0.8 * qnorm(0.85)`. In an application that curve would be unknown.
 
 The code below was run with `exdqlm` 1.1.2 and R 4.5.3. The package requires compilation when installed from source; CRAN also provides binaries for supported systems.
 
@@ -54,7 +54,8 @@ The split comes before fitting. Ten complete cycles, observations 1 through 800,
 
 The observations are Gaussian around the changing level, so the asymmetric Laplace distribution is a misspecified working likelihood. It is used to estimate the selected quantile. Accuracy at that quantile, accuracy of the full predictive distribution, and calibration of uncertainty summaries require separate assessments.
 
-## Include both trend and seasonality
+## Trend and seasonal states
+{: #include-both-trend-and-seasonality}
 
 A local linear trend has two states: the current quantile level and its rate of change. Between observations, the model propagates the level by adding the slope, and propagates the slope unchanged, before allowing for evolution uncertainty. Its observation vector and evolution matrix are
 
@@ -96,9 +97,10 @@ The quantile state changes through its trend and seasonal rotation, with no addi
 
 `dqlm.ind = TRUE` fixes the extra shape parameter to zero, giving the asymmetric Laplace/DQLM special case. The scale is estimated: `sig.init` is an initial value, not a fixed scale, and is not the Gaussian standard deviation used to generate the data. The unrestricted exAL model is available without this restriction, but adds a shape parameter and more computation to inspect.
 
-## Check what stopped the algorithm
+## The variational stopping criterion
+{: #check-what-stopped-the-algorithm}
 
-`exdqlmLDVB()` uses variational inference. A returned object alone does not establish that the numerical stopping criteria were met. Inspect both the status and the final iteration trace:
+`exdqlmLDVB()` uses variational inference. The status and the last few entries in the trace show which stopping criterion ended the fit.
 
 ```r
 convergence <- fit$diagnostics$convergence
@@ -113,7 +115,8 @@ The trace records the evidence lower bound, scale, and changes used in the stopp
 
 The historical state estimates stored in `fit$theta.out$sm` are **smoothed**: they use all 800 training observations. They describe the training period, not forecasts available at each historical time. Even filtered states from a full-sample fit can depend on global parameters estimated with later observations. Historical forecast evaluation therefore requires fitting and preprocessing that respect each origin's information set.
 
-## Forecast from the training cutoff
+## Eighty forecasts from one origin
+{: #forecast-from-the-training-cutoff}
 
 Now propagate the fitted model eighty steps ahead. The test observations are not arguments to `predict()`. The combined model's design and evolution matrices stay constant, so the future matrices equal those used in fitting. The seasonal rotation in the evolution matrix carries the cycle forward without access to future responses.
 
@@ -132,7 +135,7 @@ The field `ff` contains forecast means of the quantile state. `samp.fore` contai
 
 The seasonal component propagates the fitted cycle through the forecast period. Its amplitude and phase, together with the trend and scale, are estimated from training observations. The known simulation target is used only to measure recovery after fitting.
 
-Here is the code for the opening figure. The default destination is a temporary directory. Set `EXDQLM_BLOG_FIGURE_DIR` to save the plot elsewhere.
+The plotting code saves the opening figure in a temporary directory by default. Set `EXDQLM_BLOG_FIGURE_DIR` to save the plot elsewhere.
 
 ```r
 figure_dir <- Sys.getenv("EXDQLM_BLOG_FIGURE_DIR", unset = tempdir())
@@ -164,7 +167,8 @@ legend("topleft", bty = "n", cex = 0.85,
 dev.off()
 ```
 
-## Score the forecasts against a baseline
+## Check loss and error against the known quantile
+{: #score-the-forecasts-against-a-baseline}
 
 For a target level $$p$$, quantile check loss is
 
@@ -205,19 +209,20 @@ stopifnot(isTRUE(all.equal(scores$mean_check_loss[1],
 
 Check loss evaluates predictions against realized responses. Target RMSE measures error relative to the known conditional quantile, which differs from the individual noisy observations. Even the known quantile has a random fraction of verification observations below it. Report this fraction without adjusting forecasts after examining test outcomes.
 
-The reference fit converges in 43 iterations. Forecast target RMSE is **0.0801**, compared with observation-noise standard deviation 0.8. The estimated quantile has **81.25%** of verification responses below it, versus **83.75%** for the known target in this sample. Mean check losses are **0.1882** for the seasonal model and **0.1842** for harmonic regression. These results describe recovery of the seasonal pattern and the remaining estimation error in this simulation.
+The reference fit converges in 43 iterations. Forecast target RMSE is **0.0801**, compared with observation-noise standard deviation 0.8. The estimated quantile has **81.25%** of verification responses below it, versus **83.75%** for the known target in this sample. Over these 80 forecasts, mean check loss was **0.1882** for the dynamic model and **0.1842** for harmonic regression.
 
-Static harmonic regression represents the constant-coefficient generating mechanism, so it provides a relevant comparison for this example. Results from one series and one forecast origin do not establish general model rankings or calibrated posterior uncertainty. The forecast errors share a fitted model and origin; repeated simulations and horizon-specific results are needed to assess variability across forecasting settings.
+All 80 errors share a fitted model and a forecast origin. The difference in average loss gives little indication of how often the ranking would reverse across simulated series. Assessing that variability would require repetitions of the experiment with results by forecast horizon. The scores alone also leave the calibration of posterior uncertainty unresolved.
 
 The package diagnostics also return a CRPS approximation computed from predictive draws using a finite grid of quantile scores. It assesses the working model's response distribution. Since that distribution is misspecified here, target-quantile check loss is the primary comparison. Predictive scores and exceedance counts do not assess posterior credible-interval coverage for the quantile curve.
 
 The fitted curve had 65 of 80 readings below it. Even the known conditional quantile had only 67 of 80 below it, one short of the 68 expected on average. Adjusting the line to obtain exactly 68 on these observations would use the verification sample for fitting.
 
-## What to change for an application
+## If the seasonal amplitude drifts
+{: #what-to-change-for-an-application}
 
 Start with a forecasting cutoff and the information available there. Choose trend, seasonal, or regression components for the question at hand. Any discount-factor selection, scaling, or covariate processing should occur inside the training period, using an inner validation period if necessary. For repeated forecasting, rebuild that information set at each origin.
 
-If the seasonal amplitude drifted between cycles, both harmonic regression and the discount-one model would have difficulty following it. One useful extension would add a model with a discount below one, selected on training data. Comparing all three at several forecast origins, separately near the start and end of each cycle, would show where adaptation helps.
+If the seasonal amplitude drifted between cycles, both harmonic regression and the discount-one model would have difficulty following it. A separate experiment could include a model with a discount below one, selected on training data. Comparing all three at several forecast origins, separately near the start and end of each cycle, would show where adaptation helps.
 
 The [companion software article](https://arxiv.org/abs/2607.22760) describes the broader package workflow and its methodological foundations. The [released source and manual](https://CRAN.R-project.org/package=exdqlm) document the interfaces used here. The complete calculation can also be rerun with the [example runner](https://github.com/AntonioAPDL/antonio-aguirre.github.io/blob/main/scripts/run_exdqlm_blog_example.R) from this website repository.
 

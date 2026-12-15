@@ -3,13 +3,13 @@ layout: post
 published: true
 title: "What makes an interval a tolerance interval?"
 date: 2026-07-09
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 compact_header: true
 theme: Interval inference
 tags: [tolerance-intervals, uncertainty, order-statistics, r]
-description: "A calculation with order statistics shows when shortening the sample range is worth considering."
-excerpt: "With thirty observations, even the full sample range falls short of a 90% content requirement at 95% confidence."
+description: "With 30 independent observations from a common continuous distribution, the sample range has about an 81.6% chance of containing at least 90% of the population."
+excerpt: "With 30 observations, even the full sample range falls short of 95% confidence for 90% content."
 math: true
 ---
 
@@ -25,7 +25,8 @@ $$
 
 The content $$c$$ and confidence $$\gamma$$ play different roles. With $$c=0.9$$ and $$\gamma=0.95$$, the procedure must contain at least 90% of the population in at least 95% of repeated samples under the stated assumptions. This is neither a confidence interval for a population mean nor a statement about one future observation.
 
-## Check feasibility before shortening the interval
+## The limit imposed by the sample range
+{: #check-feasibility-before-shortening-the-interval}
 
 Assume independent, identically distributed observations from a continuous distribution. Among intervals whose endpoints lie within the observed sample range, none can have more population content than the range itself. For sample size $$n$$, its probability of containing at least content $$c$$ is
 
@@ -42,15 +43,17 @@ stopifnot(abs(range_confidence(30, content) -
   pbeta(content, 29, 2, lower.tail = FALSE)) < 1e-12)
 ```
 
-With thirty observations, this probability is about 0.816, below the requested 0.95. Every shorter window within the sample range has no greater population content, so selecting one cannot satisfy the requested guarantee. This limitation applies to finite sample-contained windows; other constructions may extend beyond the data under additional assumptions.
+With thirty observations, this probability is about 0.816, below the requested 0.95. Every interval inside the sample range has at most the content of the range itself. No rule for selecting a shorter window inside it can reach 95% confidence. This limitation applies to finite sample-contained windows; other constructions may extend beyond the data under additional assumptions.
 
-## A fixed window has a simple content distribution
+## The beta distribution for fixed ranks
+{: #a-fixed-window-has-a-simple-content-distribution}
 
 Sort the sample as $$Y_{(1)}<\cdots<Y_{(n)}$$. Consider a fixed indexed window $$[Y_{(i)},Y_{(i+d)}]$$. It contains $$d+1$$ observed points, while $$d$$ is the number of spacings between its endpoints. Under continuity, its unknown population content has a $$\operatorname{Beta}(d,n+1-d)$$ distribution. This follows by transforming the observations through their population CDF to uniform order statistics.
 
 The Beta calculation applies to an index fixed independently of the observed values. Choosing the shortest of all candidate windows makes the index data-dependent. A guarantee for the selected interval must account for this selection; the tail probability for a preselected window alone is insufficient.
 
-## Calibrate the selection rule too
+## Selecting the shortest observed window
+{: #calibrate-the-selection-rule-too}
 
 For a spacing $$d$$, there are $$n-d$$ candidate windows. Each has probability $$B_c(d,n+1-d)$$ of containing less than content $$c$$, where $$B_c$$ is the Beta CDF evaluated at $$c$$. The union bound therefore gives
 
@@ -84,9 +87,10 @@ stopifnot(bound[d] >= confidence,
 
 The construction is conservative because it bounds the event that any candidate fails, even when the selected candidate succeeds. It does not exploit dependence among overlapping windows. The TCSP procedure described in the accompanying tolerance-interval paper uses scan-specific calibration. The union-bound example here has a separate calibration rule and should not be interpreted as an implementation of TCSP.
 
-The distinction turns on when the window receives its label. For an index fixed before the observations arrive, the rank gap determines the beta distribution of the content. For the shortest window, the observations themselves determine the index. Each repetition of the experiment must include that selection step.
+The beta calculation fixes the ranks before sampling. The shortest observed window selects its ranks from the sample. Each repetition of an experiment evaluating the latter procedure must include that selection step.
 
-## Simulate the complete procedure
+## Simulation with a prespecified spacing
+{: #simulate-the-complete-procedure}
 
 An exponential generating distribution allows the true content of every selected interval to be calculated from its CDF. The experiment repeats sampling and interval selection across 2,000 independent datasets. These results check the implementation under that distribution. The content-confidence guarantee follows from the analytic bound, not from the observed simulation success rate.
 
@@ -131,10 +135,10 @@ dev.off()
 
 <figure>
   <a href="{{ '/public/images/blog/tolerance-intervals.png' | relative_url }}"><img src="{{ '/public/images/blog/tolerance-intervals.png' | relative_url }}" alt="Conservative confidence bounds across order-statistic spacings and a histogram of true contents from 2000 simulated exponential samples." width="1400" height="800" loading="lazy"></a>
-  <figcaption>At n = 90, the rule fixes its spacing before sampling. The left dashed line marks confidence 0.95; the right dashed line marks population content 0.9. These are different quantities on different axes.</figcaption>
+  <figcaption>At n = 90 the rule fixes its spacing before sampling. The dashed line in the left panel marks the confidence threshold of 0.95. The one on the right marks the population content threshold of 0.9.</figcaption>
 </figure>
 
-In the example the selected spacing is 88, so the window contains 89 order statistics. The conservative lower bound on success is about 0.991. In the simulated exponential samples the procedure succeeded about 99.4% of the time. The bound and the observed fraction needn’t coincide. The bound allows for a failure in any candidate window, including one the procedure never selects in a particular sample.
+With 90 observations the selected spacing is 88, so the window contains 89 order statistics. The conservative lower bound on success is about 0.991. In the simulated exponential samples the procedure succeeded about 99.4% of the time. The bound allows for a failure in any candidate window, including one the procedure never selects in a particular sample.
 
 ## Scope of the tolerance guarantee
 

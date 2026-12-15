@@ -28,7 +28,7 @@ class ResearchBlogDatesTests(unittest.TestCase):
                 self.assertEqual(paths[0].name, f"{day}-{slug}.md")
                 data = yaml.safe_load(paths[0].read_text().split("---", 2)[1])
                 self.assertEqual(data["date"], date.fromisoformat(day))
-                self.assertEqual(data["updated"], date(2026, 12, 14))
+                self.assertEqual(data["updated"], date(2026, 12, 15))
                 self.assertEqual(data["last_modified_at"], data["updated"])
 
     def test_order_and_spacing_within_requested_window(self):

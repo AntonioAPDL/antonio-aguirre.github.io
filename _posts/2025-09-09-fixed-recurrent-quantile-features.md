@@ -3,19 +3,19 @@ layout: post
 published: true
 title: "Quantile forecasting with fixed recurrent features"
 date: 2025-09-09
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 compact_header: true
 theme: Prediction models
 tags: [quantile-regression, recurrent-features, forecasting, r]
-description: "A single layer of recurrent features and an ordinary quantile regression give 400 one-step forecasts."
-excerpt: "At time 1,602 the weights are fixed, but the forecast already uses observation 1,601. What changed?"
+description: "The recurrent state changes after each observation while the fitted weights stay fixed."
+excerpt: "The forecast for observation 1,602 already uses observation 1,601."
 math: true
 ---
 
-The forecast for observation 1,602 uses the value recorded at 1,601. Neither the regression coefficients nor the recurrent weights have changed. The recurrent state has.
+Observation 1,601 updates the recurrent state used to forecast observation 1,602. The regression coefficients and recurrent weights remain fixed.
 
-A plot with a single vertical line at the end of training can obscure this distinction. The first 1,600 observations form the training record. The next two forecasts illustrate how new information enters the calculation.
+The training record ends at observation 1,600. The information available for each of the next two forecasts differs by one reading.
 
 | Forecast for | Last response used in the state | Last response used to fit the coefficients |
 | --- | --- | --- |
@@ -24,7 +24,8 @@ A plot with a single vertical line at the end of training can obscure this disti
 
 An echo state network converts the history of a time series into features. The regression that maps those features to a quantile is called the readout. The Q-DESN models discussed in the accompanying paper use Bayesian readouts and can include several recurrent layers. A single layer and ordinary quantile regression suffice here to trace a row from the lagged response to the forecast.
 
-## Start with a target and a split
+## The training period and forecast origins
+{: #start-with-a-target-and-a-split}
 
 In this simulation the conditional mean is nonlinear and the noise scale increases with the magnitude of the preceding response. The generating mechanism supplies the conditional 90th quantile for evaluation. Neither fitted model observes that curve.
 
@@ -50,7 +51,8 @@ truth <- 0.45 * lagged + 0.8 * sin(lagged) +
 
 The split precedes feature construction and fitting. There are 1,600 training observations and 400 held-out observations. The centering and scaling constants use training observations only. This is appropriate for a model first fitted at observation 1,600; it would not be appropriate to describe those constants as available at the beginning of the series. The first thirty rows are excluded from both fits to allow the recurrent state to move away from its arbitrary zero initialization. The larger training sample helps estimate an upper quantile without relying on a handful of tail observations.
 
-## Hold the recurrent map fixed
+## The recurrent state update
+{: #hold-the-recurrent-map-fixed}
 
 At each time, the state combines the previous state with a nonlinear transformation of that state and the most recent observed response. The leak parameter controls the mixture. The recurrent matrix is scaled once, and neither it nor the input matrix is optimized against the response.
 
@@ -81,7 +83,8 @@ The feature recursion is causal in the forecasting sense: row $$t$$ uses respons
 
 The spectral radius 0.7 and leak 0.4 are example settings, not a general proof that initialization is forgotten under every input sequence. Larger reservoirs, deeper layers, and stronger persistence introduce additional choices. Those choices need training or validation data, not repeated consultation of the final test scores.
 
-## Estimate the readout, not the reservoir
+## Quantile regression on the recurrent features
+{: #estimate-the-readout-not-the-reservoir}
 
 For a target level $$p$$, quantile regression minimizes the sum of check losses,
 
@@ -117,7 +120,8 @@ example_verified <- TRUE
 
 These are **rolling one-step predictions**. A forecast of the entire trajectory issued at time 1,600 would require a rule for generating future inputs. Passing the test responses through the recursion would supply information unavailable at that origin.
 
-## Forecast diagnostics and target recovery
+## One-step errors and target recovery
+{: #forecast-diagnostics-and-target-recovery}
 
 ```r
 figure_dir <- Sys.getenv("RESEARCH_BLOG_FIGURE_DIR", tempdir())
@@ -148,16 +152,17 @@ dev.off()
 
 <figure>
   <a href="{{ '/public/images/blog/fixed-recurrent-quantile-features.png' | relative_url }}"><img src="{{ '/public/images/blog/fixed-recurrent-quantile-features.png' | relative_url }}" alt="Training quantile estimates and the first 100 rolling forecasts, alongside known-versus-estimated quantiles for all 400 held-out observations." width="1400" height="800" loading="lazy"></a>
-  <figcaption>Simulated data. Left: the final 40 training rows and first 100 one-step forecasts; the dotted line marks the cutoff. Right: estimated versus known conditional quantiles on all 400 held-out rows. The diagonal indicates exact target recovery.</figcaption>
+  <figcaption>The left panel shows the last 40 simulated training observations and the first 100 one-step forecasts. The dotted line marks the cutoff. The right panel compares estimated and known conditional quantiles on all 400 held-out rows. Points on the diagonal recover the target exactly.</figcaption>
 </figure>
 
-Inspect upper-tail misses, error persistence, and variability over time alongside the mean loss. Recovery RMSE compares estimates with known conditional quantiles; check loss evaluates predictions against realized responses. Even the oracle quantile has a random fraction of observations below it in a finite sample. Results from one data seed and one level do not establish general performance differences. A broader comparison would repeat the simulation and evaluate several origins and horizons under a common protocol.
+Recovery RMSE compares the estimates with the known conditional quantiles. Check loss compares the same forecasts with realized responses. Even at the true quantile the number of observations below the forecast fluctuates from sample to sample.
 
-The reference run has target RMSE **0.1392**. There are 361 observations out of 400 below the estimated 90th quantile, a fraction of **0.9025**, compared with **0.8950** for the known target. Mean check loss is **0.1077**, versus **0.1176** for the linear readout. These numbers describe this simulated series, not an expected improvement on other data.
+The reference run has target RMSE **0.1392**. There are 361 observations out of 400 below the estimated 90th quantile, a fraction of **0.9025**, compared with **0.8950** for the known target. Mean check loss is **0.1077**, versus **0.1176** for the linear readout.
 
-The count alone cannot reveal whether the fitted quantile is too high after small observations and too low after large ones. In this example, grouping errors by the magnitude of the preceding response is especially informative because that variable governs the simulated spread.
+The 361 observations could be unevenly distributed across forecast conditions. Grouping the errors by the magnitude of the preceding response would reveal whether the fitted quantile tends to be too high after small observations and too low after large ones. That lag determines the spread in this simulation. A comparison across other series would need repeated runs with common forecast origins and horizons.
 
-## Where the Bayesian model enters
+## A Bayesian readout
+{: #where-the-bayesian-model-enters}
 
 The research model places priors on the readout coefficients and computes posterior uncertainty conditional on the feature representation. Shrinkage regularizes coefficients when recurrent features are correlated or weakly informed by the data. MCMC and variational inference require additional convergence and approximation checks beyond those of the convex quantile-regression fit above.
 

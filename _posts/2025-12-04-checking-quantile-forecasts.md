@@ -3,23 +3,24 @@ layout: post
 published: true
 title: "Checking quantile forecasts across levels and horizons"
 date: 2025-12-04
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 compact_header: true
 theme: Forecast evaluation
 tags: [forecasting, quantile-regression, calibration, scoring-rules]
-description: "A forecast comparison starts with the dates, observations and probability levels that the competing methods have in common."
-excerpt: "How can nine observations in ten fall below the forecast when neither horizon is calibrated?"
+description: "In two equally large groups, 80% and 100% of observations fall below their respective 90th-percentile forecasts. Pooling gives 90%."
+excerpt: "Two forecasts can both exceed the observed value and incur quite different losses."
 math: true
 ---
 
-Suppose eight in ten observations fall below tomorrow’s predicted 90th percentile, and ten in ten fall below the forecast a week ahead. With equal numbers of cases at each horizon, the pooled fraction is exactly 90%. Neither horizon attains that fraction on its own.
+At a one-day horizon, eight in ten observations fall below the forecast 90th percentile. At a one-week horizon, all ten do. With equal numbers of cases at each horizon the pooled fraction is exactly 90%.
 
-The example illustrates cancellation. The simulation below introduces a different error by shifting every quantile upward by 0.6 local standard deviations. The Gaussian distributions supply the correct quantiles, making it possible to check which parts of the evaluation detect the shift.
+The simulation later in this note shifts every quantile upward by 0.6 local standard deviations. Here the errors go in the same direction at every horizon. The known Gaussian quantiles provide a reference for measuring the effect of that shift.
 
-## Define an evaluation row
+## Matching forecasts by date and lead time
+{: #define-an-evaluation-row}
 
-Here is one possible daily record. The values are illustrative and use a common response unit.
+The forecasts in this illustrative record share a response unit and a verification time.
 
 | Issued | Lead | Target | Level | Forecast A | Forecast B | Observed |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,11 +28,12 @@ Here is one possible daily record. The values are illustrative and use a common 
 
 Both forecasts lie above the observation. An indicator records a one for each of them. Check loss will charge the second forecast more for the extra distance.
 
-A comparison begins by matching forecasts on issue time, lead, target time and quantile level. If one source missed the wettest week, its remaining cases may be easier. The number and timing of the excluded rows then matter as much as the average loss.
+A comparison begins by matching forecasts on issue time, lead, target time and quantile level. If one source missed the wettest week, its remaining cases may be easier. Report how many forecasts each method missed and whether the missing dates include the wettest week.
 
 For a time series, random train-test shuffling usually does not reproduce the prediction task. Scaling, feature selection, tuning, and coefficient estimation must respect the information available at each origin. Rolling evaluation can incorporate newly observed responses, but that update rule must be the same one the application would permit. [The fixed-feature example]({{ '/2025/09/09/fixed-recurrent-quantile-features/' | relative_url }}) illustrates rolling one-step prediction, not a long forecast from a single origin.
 
-## Use a score that matches the target
+## Quantile check loss
+{: #use-a-score-that-matches-the-target}
 
 For a conditional quantile at level $$p$$, check loss is
 
@@ -65,11 +67,12 @@ print(rbind(correct = good$coverage, biased = bad$coverage))
 
 The simulated cases are independent, with response standard deviation increasing by horizon. The second forecast shifts every quantile upward by 0.6 standard deviations. Both distributions are specified without training. The resulting coverage and score differences illustrate the effect of this shift; they are not performance estimates for fitted research models.
 
-## Coverage and accuracy answer different questions
+## Coverage by horizon
+{: #coverage-and-accuracy-answer-different-questions}
 
-The fraction of observations below the estimated $$p$$ quantile should be near $$p$$ in a calibrated sequence. But aggregate agreement can conceal errors that cancel across seasons, regimes, groups, or horizons. A forecast that ignores useful covariates can also be marginally calibrated while being uninformative conditionally.
+For forecasts at level $$p$$, the pooled fraction below the forecast can be close to $$p$$ even if the one-day and one-week fractions differ substantially. The same cancellation can occur between seasons or between high and low flows. A forecast based on the marginal distribution alone may give the expected fraction overall while missing the conditional quantile during every storm.
 
-For that reason, inspect coverage by conditions relevant to the task, together with scores that account for error magnitude. In real rolling-origin evaluations, overlapping horizons create dependence. Binomial error bars assuming independent rows can be misleading. Uncertainty estimates need to reflect the sampling and dependence structure, for example through a justified block resampling design.
+Report coverage and check loss separately at each horizon. In real rolling-origin evaluations, overlapping horizons create dependence. Binomial error bars assuming independent rows can be misleading. Uncertainty estimates need to reflect the sampling and dependence structure, for example through a justified block resampling design.
 
 ```r
 figure_dir <- Sys.getenv("RESEARCH_BLOG_FIGURE_DIR", tempdir())
@@ -92,10 +95,11 @@ dev.off()
 
 <figure>
   <a href="{{ '/public/images/blog/checking-quantile-forecasts.png' | relative_url }}"><img src="{{ '/public/images/blog/checking-quantile-forecasts.png' | relative_url }}" alt="Calibration fractions for correct and shifted Gaussian quantiles, and their mean check losses at six horizons." width="1400" height="800" loading="lazy"></a>
-  <figcaption>Compare the two forecasts within each horizon. The diagonal marks calibration. In these independent simulations the response spread grows with lead time, so even the correct quantile can incur larger losses later.</figcaption>
+  <figcaption>The diagonal marks calibration. In these independent simulations the response spread grows with lead time, so even the correct quantile can incur larger losses at longer horizons.</figcaption>
 </figure>
 
-## Check ordering before interpreting a quantile curve
+## Crossing quantiles
+{: #check-ordering-before-interpreting-a-quantile-curve}
 
 Quantiles must be nondecreasing in their probability level. Separately estimated regressions can cross. On an equally spaced grid, sorting each forecast vector provides a discrete rearrangement. Keep the original crossing diagnostic and apply the same stated reporting rule to all methods.
 
@@ -107,7 +111,7 @@ stopifnot(identical(has_crossing, c(TRUE, FALSE)),
           all(apply(rearranged, 1, function(z) all(diff(z) >= 0))))
 ```
 
-Sorting is not joint Bayesian estimation. It does not create posterior dependence between independently fitted levels, repair an incorrect uncertainty calculation, or prove calibration. For irregular probability grids, an unweighted sort is not the corresponding probability-weighted rearrangement. A finite set of ordered quantiles also leaves interpolation and tail behavior unspecified.
+Sorting restores the ordering of point estimates. It supplies neither a joint posterior across levels nor evidence that the resulting forecasts are calibrated. Uncertainty estimates require their own checks. For irregular probability grids, an unweighted sort is not the corresponding probability-weighted rearrangement. A finite set of ordered quantiles also leaves interpolation and tail behavior unspecified.
 
 ## Finite-grid scores and CRPS
 
@@ -140,7 +144,7 @@ Specify the levels, weights, horizon aggregation, and missing-data rule before f
 
 Marginal quantile scores do not assess the dependence structure of a future trajectory. Two forecasts can have identical quantiles at every horizon while assigning different probabilities to paths or events involving several times. If decisions depend on those features, evaluate the joint forecast as well as its horizon-specific marginals. State which predictive features each diagnostic assesses.
 
-The daily record above permits an assessment of Wednesday’s threshold. A decision that depends on whether the river stays high on Tuesday **and** Wednesday requires the probability of a joint event. Two separate daily quantiles leave that question open.
+The daily record gives a forecast for Wednesday’s threshold. A warning issued only if the river stays high on Tuesday **and** Wednesday depends on the probability of a joint event. Two daily quantiles leave that probability undetermined.
 
 ## References
 

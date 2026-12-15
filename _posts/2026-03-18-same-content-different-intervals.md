@@ -1,15 +1,15 @@
 ---
 layout: post
 published: true
-title: "Intervals with the same coverage can look very different"
+title: "Three 80% intervals for an exponential distribution"
 date: 2026-03-18
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 compact_header: true
 theme: Interval targets
 tags: [intervals, uncertainty, mean-tilted-intervals, r]
-description: "Three ways to place an 80% interval for the same exponential distribution."
-excerpt: "How does the average inside an interval change as its endpoints move while its probability stays fixed?"
+description: "The shortest interval retains observations with mean 0.5976. The population mean is one."
+excerpt: "How much wider must the interval be to preserve the population mean?"
 math: true
 ---
 
@@ -19,10 +19,11 @@ The shortest interval discards the largest values. Excluding a little probabilit
 
 <figure>
   <a href="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}"><img src="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}" alt="Three exponential density panels shading shortest, equal-tailed, and mean-preserving intervals, each containing 80 percent of the distribution." width="1400" height="800" loading="lazy"></a>
-  <figcaption>All shaded regions have population content 0.8. The vertical dotted line is the population mean, not the retained mean of each shaded region. Identical axes make the placement differences visible.</figcaption>
+  <figcaption>Each shaded interval contains 80% of the exponential distribution. The dotted line marks the population mean of one.</figcaption>
 </figure>
 
-## Describe the whole content class
+## Moving probability between the two tails
+{: #describe-the-whole-content-class}
 
 Let $$Y$$ have an exponential distribution with rate one. Its mean is one, and its distribution function on the nonnegative half-line is $$F(y)=1-e^{-y}$$. An interval with probability content $$c=0.8$$ contains 80% of this population.
 
@@ -50,21 +51,20 @@ summary$tilt <- summary$retained_mean - population_mean
 print(round(summary, 4))
 ```
 
-Here are the widths and conditional means from that calculation, rounded to four decimals.
-
-| Placement | Width | Average inside |
+| Placement | Width | Conditional mean |
 | --- | --- | --- |
 | Shortest | 1.6094 | 0.5976 |
 | Equal tails | 2.1972 | 0.8307 |
 | Mean preserving | 2.9130 | 1.0000 |
 
-Even removing the same amount of probability from each tail pulls the mean down. The values lost at the upper end are far enough from one to outweigh the effect of removing the smallest observations.
+The equal-tailed interval retains a mean of 0.8307. The largest tenth of observations lie much farther above one, on average, than the smallest tenth lie below it.
 
 The shortest interval starts at zero because the density decreases throughout its support: moving a fixed-content window to the right makes it wider. The equal-tailed interval instead leaves 10% in each tail. That symmetry is in probability, not in distances from the mean or in the density heights at the endpoints.
 
 The mean-preserving interval chooses a third placement. The average value among the observations retained inside it equals the population mean. It excludes some of the high-density region near zero and extends farther into the upper tail than the shortest window. None of these statements makes one target universally preferable. The choice depends on what the interval is supposed to summarize.
 
-## Compute the retained mean
+## The mean inside the interval
+{: #compute-the-retained-mean}
 
 For endpoints $$a<b$$ with content $$c$$, integration gives
 
@@ -127,13 +127,14 @@ for (i in 1:3) {
 dev.off()
 ```
 
-## Estimation and tolerance confidence
+## From population intervals to tolerance guarantees
+{: #estimation-and-tolerance-confidence}
 
 With an unknown distribution, the endpoints have to be estimated. How variable are those estimates across samples? This question concerns uncertainty about the boundaries of the interval, a different quantity from the population mass between them.
 
 A tolerance procedure must satisfy a repeated-sampling statement about containing at least the requested population fraction. Estimating a content-0.8 interval or reporting endpoint credible bands does not establish that statement. [The next note]({{ '/2026/07/09/tolerance-intervals/' | relative_url }}) describes the additional calibration requirement and a finite-sample construction.
 
-A comparison based on width alone would favor the shortest interval before a single observation had been collected. A requirement that the retained values average one would select the mean-preserving interval. Even complete knowledge of the distribution leaves the choice of criterion open.
+For the exponential population, the shortest interval has width 1.6094. Requiring the retained mean to equal one increases the width to 2.9130. That difference persists even with complete knowledge of the distribution. It is the cost in width of specifying which values the interval should retain.
 
 ## References
 
