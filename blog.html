@@ -33,6 +33,7 @@ description: "Technical notes on Bayesian workflow, probabilistic forecasting, s
         {% assign words = post.content | number_of_words %}
         {% assign minutes = words | divided_by: 220 %}
         {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+        {% assign minutes = post.reading_time_main | default: minutes %}
         <li class="blog-series-item">
           <a href="{{ post.url | absolute_url }}">
             <span class="blog-series-item__number">{{ post.series_order }}</span>
@@ -66,6 +67,7 @@ description: "Technical notes on Bayesian workflow, probabilistic forecasting, s
           {% assign words = post.content | number_of_words %}
           {% assign minutes = words | divided_by: 220 %}
           {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+          {% assign minutes = post.reading_time_main | default: minutes %}
           <article class="blog-card">
             <div class="blog-card__meta">
               <span>{{ post.theme }}</span>

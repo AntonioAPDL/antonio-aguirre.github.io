@@ -21,7 +21,7 @@ layout: default
   <header class="post-hero">
     {% if page.series %}
       <p class="section-kicker">{{ page.series }} · Part {{ page.series_order }}</p>
-    {% elsif page.theme %}
+    {% elsif page.theme and page.compact_header != true %}
       <p class="section-kicker">{{ page.theme }}</p>
     {% endif %}
     <h1 itemprop="headline">{{ page.title }}</h1>
@@ -44,7 +44,11 @@ layout: default
           </time>
         </span>
       {% endif %}
-      <span>{{ minutes }} min read</span>
+      {% if page.reading_time_main %}
+        <span>{{ page.reading_time_main }} min read{% if page.reading_time_methods %} · {{ page.reading_time_methods }} min optional methods{% endif %}</span>
+      {% else %}
+        <span>{{ minutes }} min read</span>
+      {% endif %}
     </div>
 
     {% if page.tags %}

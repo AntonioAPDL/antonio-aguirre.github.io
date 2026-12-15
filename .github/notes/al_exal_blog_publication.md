@@ -1,112 +1,145 @@
-# AL/exAL Estimated-Scale Note
+# AL/exAL Quantile Calibration Note
 
-Review revision: December 14, 2026. The original publication date, author and
-URL remain unchanged: `/2026/12/13/al-exal-quantile-calibration/`.
-Source: `_posts/2026-12-13-al-exal-quantile-calibration.md`.
+Revision: December 14, 2026. Original publication date: December 13.
+URL: /2026/12/13/al-exal-quantile-calibration/
+Source: _posts/2026-12-13-al-exal-quantile-calibration.md
 
-## Release State
+## Scope And Release
 
-Prepared and verified on `review/al-exal-estimated-scale-20261214` in a separate
-worktree. Antonio authorized publication on December 14, 2026. Release this
-revision through the production `main` branch after the final checks; preserve
-the existing canonical URL and feed entry. Do not create a second post or
-promote the separate algorithm branch. The scientific limitations below remain
-part of the published article.
+The clarity/coverage revision starts at production 76e8988 on the separate
+review/al-exal-clarity-coverage-20261214 branch. Release through main only
+after numerical reconciliation, production build and browser checks pass.
+Do not promote the separate algorithm branch.
 
-## Scientific Scope
+The article uses the same primary ML/VB datasets and fitted results as the
+previous revision. The public website has no R/private-repository dependency.
+Private computation, fits, datasets and detailed protocols remain outside
+the website tree. Only display assets and the approved public-value fixtures
+belong in this change.
 
-The question is the incremental value of a standardized residual correction
-after BOTH AL and exAL estimate relative scale. The primary study uses 400
-fresh matched Gaussian dataset pairs, n=500, tau=.05. Constant and affine
-scale are fitted in both conditions. ML and variational point procedures use
-the same datasets. The latter is not an exact-posterior or predictive-mixture
-quantile comparison.
+## Editorial And Visual Changes
 
-Keep these distinctions:
+- Plain title and headings replace warning/payment/competition framing.
+- Definitions precede procedures; procedures precede the explanatory figure.
+- Two figure families replace four: quantile-corrections and correction-limits.
+  Each has local light/dark desktop/mobile SVGs; social.png is 1200x630.
+- Earlier figure assets remain byte-identical, unreferenced compatibility
+  targets, and prior section IDs have zero-height aliases. Old full-size and
+  deep links keep working without adding old displays to the article.
+- Example 0000 is unchanged and was selected before scoring. Its probability
+  panel is computed from the known Gaussian CDF at the same fitted lines.
+  It is not a mean curve and neither fitted curve is exact.
+- The large raw-exAL correction no longer compresses the fair AL comparison
+  onto an unreadably wide gain axis. A compact table and paired interval
+  report the result directly.
+- The correctly specified counterexample retains its paired loss interval
+  in prose; its nearly overlapping average curves are not an extra panel.
+  The limitations figure focuses on the changing-shape failure.
+- Primary ML comparisons stay visible. The qualified variational result,
+  complete controls, priors and numerical checks are optional methods.
+- Coverage has its own visible section. The article distinguishes 5%
+  conditional calibration, 95% intervals for the true fifth percentile,
+  future-response intervals and simulation uncertainty.
+- compact_header and reading_time_main/reading_time_methods are opt-in
+  metadata. Other posts retain their original defaults. Native disclosures,
+  keyboard-scrolling tables, themes and print restoration are preserved.
 
-- A common-scale likelihood followed by a known-scale correction is NOT joint
-  scale estimation. The old table is retired, not relabeled.
-- The ML fair-pair saving is 0.128% of total loss; 17.4% is its excess-loss
-  reduction. The fitted Gaussian competitor is stronger under Gaussian truth.
-- Standardized and risk-weighted residual quantiles solve different
-  objectives. Constant-scale corrections coincide.
-- For same-sample unpenalized affine AL, zero admits a minimizing standardized
-  AND global correction when the relative scale lies in the location-design
-  span. Check objectives and nonunique minimizers; posterior means need not
-  have these identities.
-- Separately fitted scales mix likelihood and scale-estimation changes.
-  Shared frozen-scale comparisons are distinct controls.
-- A flat average hit curve does not certify each fit. Absolute conditional
-  error is calculated before averaging training samples.
-- Paired loss intervals, pointwise quantile coverage and future-response
-  intervals are different. Never relabel the old one-step 77/374/377 example
-  as full-refit uncertainty for this new procedure.
-- Correction can hurt. Retain the raw fit and do not choose corrections
-  after scoring. Numerical convergence is not an inferential guarantee.
+## Unchanged Scientific Evidence
 
-Four secondary designs have 200 fresh samples each. An ML-only calibration
-policy study uses all 400 varying-normal IDs with split, cross-fit/refit and
-independent-calibration controls. The last spends 500 EXTRA observations per
-ID. The headline is same-sample calibration, not a conformal guarantee.
-Full-refit intervals, MCMC and approximation accuracy have separate checks;
-preserve the qualifications reported in the article and private evidence.
+The primary study has 400 independent paired Gaussian datasets per condition,
+n=500 and tau=.05. ML and VB reuse those SAME datasets. All estimated-scale
+models fit their own positive affine relative multiplier on the full support.
 
-The four-chain MCMC audit completed 192 chains but only 22/48 fits met all
-mixing targets; none of the exAL fits did. It is not an exact-posterior
-validation of the variational result. Full case refits used 100 datasets,
-399 resamples each, with five cases extended to 999. No fits failed, but
-four method/point checks (two distinct endpoints because AL rows coincide)
-exceeded the prespecified 0.05-local-SD endpoint tolerance. Comparative
-coverage/width claims are intentionally withheld. Do not reinstate a table
-of appealing raw percentages without resolving that gate.
+Corrected exAL saves 0.128% of corrected AL total risk in ML and 0.098% in
+the defined variational point procedure. Excess-risk percentages are 17.4%
+and 13.8%; do not substitute one denominator for the other. The fitted
+Gaussian comparator is stronger under Gaussian truth, not an oracle.
 
-## Private Evidence
+Positive scale alone does not establish a proportional quantile displacement.
+Same-sample unpenalized affine AL has a minimizing zero standardized shift
+when the relative scale is in its location-design span. Posterior means need
+not share this sample identity. Shared-scale comparisons and separately
+estimated scales answer different questions.
 
-The private sibling `local/src/al-exal-estimated-scale-20261214/` contains
-separate `analysis/`, `bayes/`, `policies/`, `uncertainty/`,
-`editorial/`, `figures/` and `qa/` deliverables. It includes frozen
-protocols, environments, raw-fit hashes, diagnostics, independent replays,
-old-to-new/source-to-claim ledgers and a one-command reproduction entry point.
+The MCMC run still does not validate the exAL variational posterior: 22/48
+base fits met all mixing targets, none exAL. Grid convergence and clean
+replay are numerical checks, not posterior accuracy. Do not remove this
+limitation when publishing point-risk or bootstrap results.
 
-Only the post and display assets belong in production. No R installation,
-private repository, archive or fitted-data CSV is a public build dependency.
-Jekyll previously copied `tests/` publicly; it is now explicitly excluded
-so provenance/privacy guard source remains repository-only.
+Retain the correctly specified exAL correction cost and changing-shape
+failure. Do not select examples/corrections by favorable results.
 
-Five references remain, each used in the body. The retired two-step and
-loss-likelihood-bootstrap references did not establish this procedure's
-coverage. Keep published literature, algebra and numerical evidence distinct.
+## Coverage Extension And Reporting
 
-## Presentation And Checks
+The original case-bootstrap study is preserved unchanged. It used 399
+resamples on 100 IDs and extended five to 999. Of 75 endpoint checks,
+71 passed and four failed: two distinct AL lower endpoints, duplicated
+across raw and standardized AL. None of the 75 containment decisions changed.
 
-Four new figure families replace the five old ones: `warning-curves`,
-`line-geometry`, `paired-gains` and `repair-limits`. Each has local
-light/dark and desktop/mobile SVGs. The social image remains 1200 x 630.
-One-fit geometry uses dataset 0000, selected before scoring.
+A separate frozen extension replays the same case-index streams, extends
+all 100 IDs to 1,999 case draws, and extends fixed IDs 0..9 to 4,999.
+The older bootstrap used NumPy 2.0.2/SciPy 1.13.1; every new interval uses
+the primary study's NumPy 2.3.5/SciPy 1.17.0, including refitted prefixes.
+Do not mix older fitted values into the new panel. The environment correction
+and adoption checks are documented privately; the old result stays unchanged.
+The entire ML procedure is refitted. Every required draw, optimizer-start
+failure and invalid result must remain accounted for. No selective
+replenishment, tolerance relaxation or favorable-method-only denominator.
 
-The post alone loads the scoped stylesheet and print helper. Five native
-disclosures contain derivations, controls, inference and interval details.
-Printing expands/restores them idempotently, uses eagerly loaded light
-figures and hides navigation overlays. Wide tables scroll within labeled
-keyboard-focusable regions.
+Report counts/denominators, mean widths and coverage-estimate uncertainty.
+The endpoint tolerance stays .05 local response SD. If the additional
+stability check fails, results must be marked exploratory; publication of
+descriptive counts is not a validated superiority or general coverage claim.
+The new evidence never rewrites the original failed check.
 
-Article regression tests replace obsolete exact-number guards with stable
-caption IDs, fresh risks/gains/denominators, hit claims, scientific limits,
-privacy and identity checks. Existing math/theme/print safeguards remain.
-Statistical fitting is not added to public CI.
+The completed extension has 229,900 valid resampling groups: 100 datasets
+with 1,999 draws, plus 3,000 additional draws on each of ten fixed datasets.
+All fitted records use the primary-study environment; no older fits were
+aggregated. Four unsuccessful optimizer starts remained accounted for;
+no required full refit was invalid or omitted.
 
-```bash
-python3 scripts/check_site_integrity.py
-python3 scripts/check_blog_quality.py
-python3 scripts/check_blog_code_blocks.py
-python3 -m unittest discover -s tests -p 'test_*.py'
-node --test tests/demo_plot_axes.test.cjs
-bundle exec jekyll build --trace
-git diff --check
-```
+The additional stability check passed 149/150 comparisons. One QR lower
+endpoint at x=-1 moved 0.102 local response SD, beyond the unchanged .05
+tolerance. A separate unadjusted exAL interval at x=0 changed containment
+despite meeting that tolerance. The public status is therefore exploratory,
+not validated coverage or a settled ranking. AL raw/standardized predictions
+agree within 8.1e-14 and share a display row. An independent audit reconstructed
+all resampling identities, endpoints, widths, counts, Wilson ranges and
+release flags; four fixed new draws also passed clean full-refit replay.
 
-Private QA uses Ruby 3.3.4/Bundler 2.5.23 and checks canonical/feed/sitemap
-identity, unchanged unrelated posts, private-file exclusion and all assets.
-Browser coverage: 1440/768/390/360 px in both themes, disclosure and keyboard
-behavior, real theme switching, MathJax, table scrolling, print lifecycle/PDF
-and no-JavaScript fallback. The exported local review is not a deployment.
+The approved coverage fixture records actual status and independently
+audited numerical cells. It is generated only after the extension and audit
+finish. CI must reject unfinished markers, a missing fixture, inconsistent
+status, unsupported numbers or conflation with posterior uncertainty.
+
+## Verification
+
+The private clarity_revision directory contains the frozen plan, extension
+runner, raw results, tests, all-record audit, figure generator and claim
+reconciliation. The original study remains reproducible separately.
+
+Public CI checks:
+- python3 scripts/check_site_integrity.py
+- python3 scripts/check_blog_quality.py
+- python3 scripts/check_blog_code_blocks.py
+- python3 -m unittest discover -s tests -p 'test_*.py'
+- node --test tests/demo_plot_axes.test.cjs
+- bundle exec jekyll build --trace
+- git diff --check
+
+Verify 1440/768/390/360 px in both themes, all local assets and mathematical
+expressions, native keyboard behavior, no-JS fallback and actual print PDF.
+Check canonical/feed/sitemap/listing metadata, the unchanged bodies of other
+posts, private-file exclusion, deployed body and source/asset hashes.
+
+Public fixtures use stable procedure/caption IDs rather than prose wording
+or table positions. Every retained reference must be cited in the body.
+The original article URL and date must not change.
+
+Final local review passed the pinned Ruby/Bundler production build, all
+public site gates, independent mathematical/numerical checks, all eight
+viewport/theme combinations, all eight no-JavaScript combinations,
+keyboard interactions, print-state restoration and offline export. Existing
+post bodies and legacy asset hashes were checked against the baseline.
+The scientific endpoint-stability result remains exploratory as stated above;
+passing the website checks does not override that limitation.

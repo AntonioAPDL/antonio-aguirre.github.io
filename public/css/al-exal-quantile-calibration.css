@@ -87,7 +87,20 @@ body.dark-theme .al-exal-note .al-exal-figure--dark {
 }
 
 .al-exal-note .al-exal-risk-table .method-column {
-  width: 34%;
+  width: 40%;
+}
+
+.al-exal-note .al-exal-risk-table {
+  min-width: 32rem;
+}
+
+.al-exal-note .al-exal-coverage-table th:first-child {
+  width: 40%;
+}
+
+.al-exal-note .al-exal-coverage-table th,
+.al-exal-note .al-exal-coverage-table td {
+  overflow-wrap: break-word;
 }
 
 .al-exal-note details {
@@ -175,9 +188,14 @@ body.dark-theme .al-exal-note .al-exal-figure--dark {
 
   .al-exal-note .al-exal-table {
     overflow: visible;
+    break-inside: avoid;
   }
 
   .al-exal-note .al-exal-controls-table {
+    min-width: 0;
+  }
+
+  .al-exal-note .al-exal-risk-table {
     min-width: 0;
   }
 

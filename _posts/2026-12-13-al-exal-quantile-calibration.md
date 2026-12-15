@@ -1,15 +1,18 @@
 ---
 layout: post
 published: true
-title: "When a fifth percentile needs a different slope"
+title: "Quantile calibration in AL and exAL regression"
 date: 2026-12-13
 updated: 2026-12-14
 last_modified_at: 2026-12-14
 permalink: /2026/12/13/al-exal-quantile-calibration/
 theme: Quantile calibration
-tags: [quantile-regression, calibration, model-comparison, bayesian-inference]
-description: "I let the spread change with the predictor, then gave AL and exAL the same residual correction. How much was left to gain?"
-excerpt: "Getting one warning in twenty overall can hide a wrong slope. I compared scale estimates, residual adjustments, and their cost on fresh data."
+compact_header: true
+reading_time_main: 9
+reading_time_methods: 7
+tags: [quantile-regression, calibration, model-comparison]
+description: "Residual corrections with constant and changing error scale."
+excerpt: "A simulation comparison of AL and exAL quantile regression: estimated scale, residual corrections, conditional calibration, and confidence-interval coverage."
 image: /public/images/blog/al-exal-quantile-calibration/social.png
 stylesheet: /public/css/al-exal-quantile-calibration.css
 math: true
@@ -17,176 +20,170 @@ math: true
 
 <div class="al-exal-note" markdown="1">
 
-I wanted a threshold that would give me one warning in twenty. I could get the right number of warnings overall and still issue most of them at one end of the predictor range. What would I have to change about the fitted line to put the warnings in the right places?
+A fitted fifth percentile can have about 5% of observations below it overall and still be too high for some predictor values and too low for others. I saw this after adjusting an exAL regression by a percentile of its residuals: the overall fraction was close to 5%, but it still varied with the predictor.
 
-In my first experiments I fitted a line, then moved it by the fifth percentile of its residuals. That brought the average close to 5%, but did not necessarily fix the slope. Here I ask a more demanding question: **how much does estimating the changing spread help by itself? Once AL gets that opportunity too, what does a corrected exAL fit still buy?**
+Here AL denotes asymmetric Laplace regression, and exAL its quantile-fixed extension. I compared a constant residual adjustment with one proportional to an estimated scale, fitting the same scale model and corrections with both families. The question was whether exAL improved on that comparison, not just on a model forced to use constant scale.
 
-{% include al_exal_figure.html name="warning-curves" width="900" height="700" mobile_height="860" alt="In two normal experiments, a globally corrected common-scale exAL fit is compared with global and standardized corrections of an estimated-scale fit. Only the varying-spread experiment has a strong conditional trend under the common-scale model." caption="Mean conditional hit probabilities over 400 training samples per panel. The blue curve fits common scale; gold and green use the same estimated affine scale. Green shading is the pointwise 95% range across fitted samples, not a confidence band for the mean. The generating conditions share predictor and normal draws." %}
+<div id="where-the-warnings-occur"></div>
 
-## Where the warnings occur
+## Setup and target
 
-A hit means $$Y\leq\widehat q(x)$$. Conditional on a fitted sample, its probability is
-
-$$
-h(x)=P\{Y\leq\widehat q(x)\mid X=x\}.
-$$
-
-For a fifth percentile I want $$h(x)=0.05$$, not merely an average near 0.05. Too few hits on the left and too many on the right can cancel. Averaging curves over training samples can hide another problem: an individual fit might be poor even when the mean curve is flat.
-
-I therefore check both the curve and the **absolute conditional error**: the absolute difference from 5%, integrated over the predictor and then averaged over fits. Taking the absolute value after averaging would let the errors cancel again.
-
-## A shift can also change the slope
-
-I used two normal experiments. In both, $$X$$ is uniform on $$[-\sqrt 3,\sqrt 3]$$ and the conditional median is $$0.8x$$. One has constant spread; the other is
+I generated independent pairs with $$X$$ uniform on $$[-\sqrt 3,\sqrt 3]$$ and
 
 $$
 \begin{aligned}
 Y&=0.8X+(1+0.4X)Z,\\
-Z&\sim N(0,1),\quad Z\perp X.
+Z&\sim N(0,1),\qquad Z\perp X.
 \end{aligned}
 $$
 
-In the second experiment the true fifth percentile is
+The response becomes more dispersed as $$x$$ increases. Its true fifth percentile is
 
 $$
 q_{.05}(x)=-1.64485+0.14206x.
 $$
 
-The median rises quickly, but the lower tail spreads downward as $$x$$ grows. Moving a fitted line vertically cannot correct a wrong slope. An adjustment proportional to the spread can:
+The median has slope 0.8, but the fifth percentile has a much smaller slope because the lower tail spreads downward. A constant shift cannot change a fitted line's slope.
+
+Conditional on a fitted sample, I check the probability
+
+$$
+h(x)=P\{Y\leq\widehat q(x)\mid X=x\}.
+$$
+
+Conditional calibration means $$h(x)=0.05$$ throughout the predictor range. Agreement after averaging over $$x$$ is weaker: errors in opposite directions can cancel. Averaging over fitted samples can also conceal an unstable individual fit.
+
+<div id="a-shift-can-also-change-the-slope"></div>
+<div id="correct-the-residuals-not-just-the-average"></div>
+
+## Two residual corrections
+
+Let $$\widehat m(x)$$ be a fitted quantile signal, $$\widehat r(x)>0$$ its estimated relative scale, and $$e_i=Y_i-\widehat m(X_i)$$. I compared
 
 $$
 \begin{aligned}
-&m(x)+b(1+kx)\\
-&\qquad=(\beta_0+b)+(\beta_1+bk)x.
+\widehat q_G(x)&=\widehat m(x)+\widehat Q_{.05}(e),\\
+\widehat b&=\widehat Q_{.05}(e/\widehat r),\\
+\widehat q_S(x)&=\widehat m(x)+\widehat r(x)\widehat b.
 \end{aligned}
 $$
 
-For example, starting at the *median* line and using the true $$k=0.4$$, the multiplier $$b=-1.64485$$ changes the slope by $$-0.65794$$. That is algebra, not an estimated exAL result. In a fitted model I have to estimate both the multiplier and the spread.
+The **constant adjustment** adds the same number everywhere. The **standardized-residual correction** estimates a percentile after dividing by the fitted scale, then multiplies that percentile by the scale at the new predictor value.
 
-A global correction lowers both ends equally. If the fitted line is too steep, which end needs more adjustment?
+With $$\widehat r(x)=1+\widehat kx$$, the second correction changes both intercept and slope:
 
-{% include al_exal_figure.html name="line-geometry" width="900" height="740" mobile_height="1000" alt="One prespecified training sample: the true fifth percentile, raw exAL line, global correction, and standardized correction. A separate panel compares the estimated relative spread with the true spread." caption="One training fit, chosen by its dataset ID before scoring. The global correction moves both ends equally; a standardized correction can move them by different amounts. Estimated spread is shown separately from the known generating spread." %}
+$$
+\begin{aligned}
+&\widehat m(x)+b(1+\widehat kx)\\
+&\qquad=(\widehat\beta_0+b)+(\widehat\beta_1+b\widehat k)x.
+\end{aligned}
+$$
 
-The needed adjustment follows the gap to the target, not just the direction in which the noise grows.
+For example, shifting the median line by $$-1.64485(1+0.4x)$$ gives the true fifth percentile in this simulation. This is algebra using the known scale, not an estimated exAL result.
 
-## Why a quantile model can miss
+{% include al_exal_figure.html name="quantile-corrections" width="900" height="630" mobile_height="790" alt="One preselected training sample. The upper panel compares the true fifth percentile with constant and standardized-residual corrections of the same exAL fit. The lower panel shows the corresponding probabilities of a response falling below each estimate." caption="Both corrections use the same fitted exAL model and estimated scale. The lower panel evaluates their conditional probabilities under the known generating distribution. This is one sample chosen before scoring, not the average of 400 fits; neither corrected curve is exact." %}
 
-For a residual $$u=y-a$$, **check loss** is
+The correction has a specific assumption. If $$Y=\ell(x)+r(x)Z$$ with a common innovation law and $$m(x)=\ell(x)+r(x)a$$, then $$(Y-m)/r=Z-a$$. Its fifth percentile supplies the needed adjustment at every $$x$$. Knowing the scale alone is not sufficient: the quantile error must be proportional to it. Changing error shape, a missing nonlinear predictor, or a poor scale estimate can prevent this correction from working.
+
+<details id="calibration-details" markdown="1">
+<summary>Residual quantiles, weights, and assumptions</summary>
+
+I use the lower weighted quantile: the first sorted value whose cumulative normalized weight reaches $$\tau$$. Equal weights are the default. Tied residuals can produce nonunique check-loss minimizers.
+
+Standardizing residuals targets a pooled residual probability. It does not necessarily minimize check loss along the same correction direction. Positive homogeneity gives
+
+$$
+\begin{aligned}
+&\rho_\tau(e_i-b\widehat r_i)\\
+&\qquad=\widehat r_i\rho_\tau(e_i/\widehat r_i-b).
+\end{aligned}
+$$
+
+The loss-minimizing multiplier uses weights $$w_i\widehat r_i$$ rather than $$w_i$$. I retained this risk-weighted correction as a secondary procedure, rather than selecting it after scoring. With constant scale the corrections coincide. Multiplying every relative scale by the same positive constant leaves corrected predictions unchanged.
+
+For a same-sample, unpenalized affine-scale AL fit, zero minimizes the standardized correction objective because $$r(x)=1+kx$$ lies in the location-design span. The coefficient score conditions also admit a minimizing zero constant adjustment. Nonunique sample minimizers need not give identical coefficients. These identities do not generally hold for held-out corrections, Bayesian posterior means, or scale directions outside the location span.
+
+A two-parameter adjustment $$m(x)+a+br(x)$$ with nonconstant affine $$r$$ spans every straight line. Minimizing unpenalized check loss on the calibration sample then recovers QR's minimizer set, not a new estimator. With constant scale the coefficients are unidentified; a log-scale direction instead expands the location class.
+
+</details>
+
+<div id="why-a-quantile-model-can-miss"></div>
+
+## AL and exAL fitting
+
+Quantile regression (QR) minimizes check loss,
 
 $$
 \rho_\tau(u)=u\{\tau-\mathbf 1(u<0)\}.
 $$
 
-At $$\tau=0.05$$, falling below my proposed threshold costs 95 cents per unit; falling above costs five. For a continuous conditional distribution, the derivative of expected loss with respect to $$a$$ is $$F(a\mid x)-\tau$$. The balance point is the conditional quantile. This is the criterion in [Koenker and Bassett's quantile regression](https://doi.org/10.2307/1913643).
+At $$\tau=0.05$$, an observation one unit below the estimate contributes 0.95 to the loss; one unit above contributes 0.05. For a continuous conditional law, the derivative of expected loss with respect to the proposed quantile $$a$$ is $$F(a\mid x)-\tau$$. The minimum is at the true conditional quantile. [Koenker and Bassett](https://doi.org/10.2307/1913643) develop the regression version of this criterion.
 
-The asymmetric Laplace (AL) working density encodes that loss. With constant scale, unpenalized maximum likelihood gives the same coefficient minimizers as ordinary quantile regression (QR). If I let scale vary, AL instead gives more weight to observations with smaller fitted scale. It must also pay the log-scale term in the likelihood; I cannot choose weights without accounting for that term.
+The asymmetric Laplace (AL) working density encodes check loss. With constant scale, unpenalized maximum likelihood (ML) has the same coefficient minimizers as QR. With varying scale, the location fit is weighted QR at fixed fitted scales; joint estimation also includes the log-scale term.
 
-The [quantile-fixed extended AL family](https://doi.org/10.1214/25-BA1507), abbreviated exAL here, adds a shape parameter. Each candidate density still puts 5% of its own mass below its location. But fitting a misspecified density can favor a location where the *actual* probability is different. A model quantile restriction is not a guarantee about the data.
-
-At zero shape exAL is AL. Away from zero its location score uses more than the observed residual's sign. That can help estimate a common movement of the distribution, but can also move the fit away from the check-loss optimum. A better in-sample likelihood need not mean a better fifth percentile on fresh data. Sampling error, prior shrinkage, approximate inference and numerical failure are separate sources of discrepancy.
-
-A nonzero fitted shape is not, by itself, a reason to correct the location.
+The [quantile-fixed extended AL family](https://doi.org/10.1214/25-BA1507), abbreviated exAL, adds a shape parameter and reduces to AL at zero shape. Each candidate density puts 5% of its own mass below its location. Under misspecification, however, maximizing likelihood can favor a location that is not the data's fifth percentile. Better in-sample likelihood does not imply lower future check loss. A nonzero fitted shape is not, by itself, a reason to apply a correction.
 
 <details id="likelihood-details" markdown="1">
-<summary>Likelihoods, weights, and the target</summary>
+<summary>Working likelihoods and quantile targets</summary>
 
-With $$e=y-m(x)$$ and $$s(x)=\sigma r(x)>0$$, AL has density
+For $$e=y-m(x)$$ and $$s(x)=\sigma r(x)>0$$, the AL density is
 
 $$
-f(y\mid x)=\frac{\tau(1-\tau)}{\sigma r(x)}
-\exp\!\left\{-\frac{\rho_\tau(e)}{\sigma r(x)}\right\}.
+\begin{aligned}
+f(y\mid x)&=\frac{\tau(1-\tau)}{\sigma r(x)}\\
+&\quad\times\exp\!\left\{-\frac{\rho_\tau(e)}{\sigma r(x)}\right\}.
+\end{aligned}
 $$
 
-At fixed positive relative scales, unrestricted coefficient maximization is QR with weights $$1/r_i$$. Profiling the baseline scale gives
+At fixed positive relative scales, the coefficient fit uses weights $$1/r_i$$. Profiling the baseline scale gives
 
 $$
 \widehat\sigma=
 \frac{\sum_i w_i\rho_\tau(e_i)/r_i}{\sum_i w_i}.
 $$
 
-Joint scale estimation still includes $$\sum_i w_i\log r_i$$. Positive predictor-dependent weights preserve the unrestricted population quantile target. In a restricted, misspecified regression class, they can change the best approximation.
+Joint estimation retains $$\sum_i w_i\log r_i$$. Positive predictor-dependent weights preserve the unrestricted population quantile target, but can change its projection within a restricted, misspecified regression class. For distributions with atoms the target satisfies $$F(a-\mid x)\leq\tau\leq F(a\mid x)$$.
 
-Posterior means and penalized estimates do not inherit the sample QR identities. [Yu and Moyeed](https://doi.org/10.1016/S0167-7152(01)00124-9) introduce Bayesian AL regression; their method does not identify a posterior mean with an unpenalized maximum-likelihood fit.
-
-If the response distribution has atoms, the quantile condition is the subgradient inequality $$F(a-\mid x)\leq\tau\leq F(a\mid x)$$. Neither a unique sample minimizer nor exactly 5% empirical hits is assured with ties.
+An exAL likelihood has a different location score when shape is nonzero. Sampling error, prior shrinkage, approximation error, and optimization failures are additional issues; they are not the same as a population displacement under misspecification. [Yu and Moyeed's Bayesian AL regression](https://doi.org/10.1016/S0167-7152(01)00124-9) does not identify a posterior mean with an unpenalized QR solution.
 
 </details>
 
-## Correct the residuals, not just the average
+<div id="give-al-the-same-opportunity"></div>
 
-For the same fitted signal $$\widehat m$$, I compared two adjustments. The global correction adds the fifth percentile of $$e_i=Y_i-\widehat m(X_i)$$ everywhere. The **standardized correction** first divides each residual by its estimated positive relative scale:
+## Repeated-sample comparison
 
-$$
-\begin{aligned}
-\widehat b&=\widehat Q_{.05}\{e_i/\widehat r(X_i)\},\\
-\widehat q_S(x)&=\widehat m(x)+\widehat r(x)\widehat b.
-\end{aligned}
-$$
+I used 400 independent samples of 500 observations for each of two normal designs: the varying-scale example above and a constant-scale control. Predictor and normal draws were shared within each pair. Both AL and exAL fitted constant and estimated affine scales, with $$\lvert k\rvert\leq0.57$$ to keep scale positive across the full predictor support. Each estimated-scale model fitted its own scale.
 
-Why might that work? Suppose $$Y=\ell(x)+r(x)Z$$ with a common innovation distribution, and the working signal is $$m(x)=\ell(x)+r(x)a$$. Standardizing leaves $$Z-a$$ at every predictor value. Its fifth percentile supplies exactly the missing multiplier.
+Corrections used the training observations. I evaluated each fitted procedure on fresh data by integrating over the known generating distribution, not by reporting training loss. AL received the same correction choices as exAL.
 
-That is sufficient structure, not a consequence of knowing the scale. The gap between the target and the fitted signal must be proportional to the scale. Changing standardized shape, a missing nonlinear predictor, or a bad scale estimate can break the argument.
+**Total loss** is expected check loss on a new observation. **Excess loss** subtracts the loss from using the true fifth percentile. **Calibration error** is the absolute difference between $$h(x)$$ and 5%, averaged over $$x$$ and then over fitted samples. Taking the absolute value first prevents errors from canceling. It is reported in percentage points (pp).
 
-I gave AL and exAL exactly the same correction choices. For affine-scale unpenalized AL, zero can already minimize the standardized correction objective: the direction $$r(x)=1+kx$$ lies inside the fitted location space. That control prevents me from crediting exAL for an option I withheld from AL.
-
-<details id="calibration-details" markdown="1">
-<summary>Which residual quantile, and which objective?</summary>
-
-I use the lower weighted quantile: the first sorted residual whose cumulative normalized weight reaches $$\tau$$. Equal weights are the default. Ties remain ties.
-
-Standardization estimates a pooled residual hit condition. To minimize calibration check loss specifically along the proportional direction, the weights instead become $$w_i\widehat r_i$$, because positive homogeneity gives
-
-$$
-\rho_\tau(e_i-b\widehat r_i)
-=\widehat r_i\rho_\tau(e_i/\widehat r_i-b).
-$$
-
-I retain that risk-weighted variant as a secondary procedure, not a replacement chosen after seeing the scores. With constant relative scale, global, standardized and risk-weighted corrections coincide. Multiplying every relative scale by a positive constant divides the multiplier by that constant and leaves predictions unchanged.
-
-For same-sample unpenalized constant AL, zero minimizes the global-shift objective. For affine-scale AL, zero minimizes the standardized objective when the relative scale is in the location design span. The same residual-sign condition also admits zero for the global shift. Nonunique minimizers can give slightly different lines with identical objective values. These arguments need not apply to held-out corrections, Bayesian estimates, or log-scale directions outside that span.
-
-A two-parameter correction $$m(x)+a+b\widehat r(x)$$ with nonconstant affine $$\widehat r$$ spans every straight line. Minimizing unpenalized check loss on the same calibration sample then recovers QR's minimizer set, not a distinct improvement over QR. With constant scale the two coefficients are unidentified; with log scale the correction expands the location class instead.
-
-</details>
-
-## Give AL the same opportunity
-
-For the new comparison I generated 400 independent samples of 500 observations per normal design, sharing predictor and innovation draws between the two scale conditions. I fitted constant and estimated affine scales in both working families, with the same support and positivity bounds. Corrections used the training sample; scores integrated over fresh observations from the known generating law.
-
-Every estimated-scale row fits its own scale. I kept raw, global, standardized and risk-weighted versions, rather than picking the best adjustment afterward. Direct QR and simpler distributional fits supply additional checks.
-
-In the maximum-likelihood comparison, estimating scale within AL lowered mean total loss from 0.10397 to 0.10390. Switching to raw varying-scale exAL then made it worse: 0.10571. Standardizing its residual correction brought it down to 0.10377. Much of that last step repaired the cost of switching likelihoods; it was not all a gain over AL.
-
-Against **standardized varying-scale AL**, standardized exAL saved 0.000133 in mean total loss. The paired 95% interval was 0.000091 to 0.000177. That is **0.128% of AL's total loss**, or **17.4% of its excess loss**. The AL correction left its fit unchanged to numerical precision, as the objective argument predicts.
+All exAL rows below use estimated affine scale; they differ only in the residual correction.
 
 <div class="al-exal-table" role="region" aria-labelledby="primary-risk-caption" tabindex="0">
 <table class="al-exal-risk-table">
   <caption id="primary-risk-caption">Varying normal spread: 400 samples, maximum likelihood</caption>
   <colgroup><col class="method-column"><col><col><col></colgroup>
-  <thead><tr><th scope="col">Fit</th><th scope="col">Total loss</th><th scope="col">Excess<br>&times; 1,000</th><th scope="col">Abs. hit error<br>(pp)</th></tr></thead>
+  <thead><tr><th scope="col">Procedure</th><th scope="col">Total loss</th><th scope="col">Excess<br>&times; 1,000</th><th scope="col">Cal. error<br>(pp)</th></tr></thead>
   <tbody>
-    <tr><th scope="row">QR / constant AL</th><td>0.10397</td><td>0.830</td><td>1.09</td></tr>
-    <tr><th scope="row">Varying AL</th><td>0.10390</td><td>0.762</td><td>1.04</td></tr>
-    <tr><th scope="row">Raw varying exAL</th><td>0.10571</td><td>2.575</td><td>2.40</td></tr>
-    <tr><th scope="row">exAL + global shift</th><td>0.10406</td><td>0.920</td><td>1.15</td></tr>
-    <tr><th scope="row">exAL + scaled shift</th><td>0.10377</td><td>0.629</td><td>0.94</td></tr>
-    <tr><th scope="row">Gaussian + scale</th><td>0.10354</td><td>0.406</td><td>0.76</td></tr>
+    <tr data-procedure="QR"><th scope="row">QR / constant-scale AL</th><td>0.10397</td><td>0.830</td><td>1.09</td></tr>
+    <tr data-procedure="AL"><th scope="row">AL, estimated scale</th><td>0.10390</td><td>0.762</td><td>1.04</td></tr>
+    <tr data-procedure="exAL_raw"><th scope="row">exAL, unadjusted</th><td>0.10571</td><td>2.575</td><td>2.40</td></tr>
+    <tr data-procedure="exAL_global"><th scope="row">exAL + constant adjustment</th><td>0.10406</td><td>0.920</td><td>1.15</td></tr>
+    <tr data-procedure="exAL_standardized"><th scope="row">exAL + standardized correction</th><td>0.10377</td><td>0.629</td><td>0.94</td></tr>
+    <tr data-procedure="Gaussian"><th scope="row">Gaussian location-scale</th><td>0.10354</td><td>0.406</td><td>0.76</td></tr>
   </tbody>
 </table>
 </div>
 
-Here, "scaled shift" is the standardized-residual correction, not the risk-weighted version. AL's raw and standardized rows coincide. The fitted Gaussian location-scale model has lower mean loss than any of these AL or exAL procedures. Its distributional form matches this simulation; it is a fitted competitor, not the oracle. I would not turn this normal-data result into a general recommendation to assume normal tails.
+Estimating scale improved AL modestly. Switching to unadjusted exAL increased loss, and the residual correction removed much of that increase. Against **equally corrected estimated-scale AL**, corrected exAL reduced total loss by 0.000133: **0.128% of AL's total loss**, or **17.4% of its excess loss**. The primary paired 97.5% interval was 0.000085 to 0.000185. I used this level for the two predeclared ML and variational comparisons; the descriptive 95% interval was 0.000091 to 0.000177.
 
-I repeated the comparison on the same samples with variational Bayesian working models, taking the posterior-mean signals and then making the same adjustments. Corrected exAL saved 0.000102 relative to corrected AL, with a paired 95% interval of 0.000063 to 0.000142: **0.098% of total loss**, or **13.8% of excess loss**. Here AL's correction need not vanish, because a posterior mean is not an unpenalized QR solution. These are results for particular approximate point estimators, not a claim about exact posterior inference.
+AL's standardized correction left its fit unchanged to numerical precision in this experiment, consistent with its sample objective. The fitted Gaussian location-scale model did better than either working family under normal truth. It is a fitted competitor, not the oracle. The exAL improvement over AL is small in total-loss terms and does not establish general superiority.
 
-The MCMC cross-checks did not establish adequate mixing for exAL, so this comparison does not validate its posterior uncertainty.
-
-{% include al_exal_figure.html name="paired-gains" width="900" height="540" mobile_height="850" alt="Paired improvements in fresh-data check loss from estimating AL scale, correcting exAL, and comparing the two standardized fits. Positive differences favor the second procedure; intervals cross a visible zero reference when the evidence is inconclusive." caption="Methods are compared on the same training datasets. Positive gains mean lower fresh-data loss. Intervals resample whole dataset IDs together, retaining the pairing; they are not posterior intervals or prediction intervals." %}
-
-**Total loss** is the bill I would actually pay. **Excess loss** subtracts the unavoidable bill from using the true fifth percentile. A large percentage of a small excess can correspond to a small change in total loss. I report both, and keep conditional hit error beside them rather than treating loss as a complete calibration check.
+Across the 400 samples, common-scale exAL with a constant adjustment had mean conditional probabilities of 1.11% and 8.74% at $$x=-1$$ and $$x=1$$. Estimated scale and standardized-residual correction brought these to 5.07% and 5.05%. Those are averages over fits: the corrected procedure's mean absolute calibration error was still 0.94 percentage points.
 
 <details id="comparison-details" markdown="1">
-<summary>Matched controls and numerical checks</summary>
+<summary>Complete comparisons and numerical checks</summary>
 
 <div class="al-exal-table" role="region" aria-labelledby="ml-controls-caption" tabindex="0">
 <table class="al-exal-controls-table">
@@ -209,41 +206,22 @@ The MCMC cross-checks did not establish adequate mixing for exAL, so this compar
 </table>
 </div>
 
-The decomposition follows one specified path: constant AL to varying AL, then raw varying exAL, then standardized varying exAL. The three paired changes sum to the end-to-end change for each shared dataset. A different path can assign different credit to scale and likelihood; I do not treat the attribution as unique.
+The specified decomposition is constant-scale AL to estimated-scale AL, then unadjusted estimated-scale exAL, then corrected exAL. The three paired loss changes sum to the end-to-end change within each dataset. They do not provide a unique attribution to scale and likelihood. Separately estimated scales include scale re-estimation; frozen-scale controls answer a different question.
 
-I also checked the ML procedures with a fixed half-sample split, twofold out-of-fold corrections followed by a full refit, and an independent calibration sample of 500. All used the same 400 original datasets. Split and cross-fitted exAL had larger advantages over their matched AL controls, but higher absolute loss than same-sample exAL. A better relative comparison did not make them better procedures here. Independent calibration spent 500 extra observations per dataset; its change in exAL loss was unresolved. None of these checks supplies a conformal guarantee. I did not repeat this policy panel for the variational estimates.
+I also used a fixed half-sample split, twofold out-of-fold corrections followed by a full refit, and an independent calibration sample of 500. All used the same 400 original datasets. Split and cross-fitted exAL improved more relative to their matched AL controls, but had higher absolute exAL loss than same-sample calibration. Independent calibration used 500 extra observations per dataset; its change in exAL loss was unresolved. These procedures do not supply a conformal guarantee. The policy comparison was not repeated for the variational estimates.
 
-AL uses profiled baseline scale and weighted QR inside a search over affine scale. exAL uses a normalized observed-data density, multiple starts on both sides of zero shape, and the nested AL candidate. A numerical optimizer's stopping criterion is not proof of a global maximum. Positivity is checked over the full predictor support, not just observed rows.
+AL used profiled scale and weighted QR inside an affine-scale search. exAL used the normalized observed-data density, the nested AL candidate, and multiple starts on both sides of zero shape. A stopping criterion is not proof of a global maximum. All 400 primary ML pairs were retained. One Student-reference fit did not converge; it was excluded from that reference summary, not from the primary pair.
 
-Every primary ML comparison retains all 400 dataset pairs. One of 400 Student-reference fits in the varying-normal design did not converge; I excluded that reference fit, not its primary pair. Its mean is not used in the main table.
-
-For each fitted sample I integrate the known conditional risk and hit probability before averaging samples. The absolute hit error is integrated before averaging as well. I check numerical integration at two resolutions, the true quantile's zero excess loss, and the identity between total and oracle-plus-excess loss. Gain intervals use 10,000 paired resamples of dataset IDs. The predeclared two-panel primary comparison uses 97.5% intervals in addition to the descriptive 95% intervals.
+The numerical checks include integration at two resolutions, zero excess risk at the true quantile, total-risk identities, scale positivity, nested AL behavior, and correction objectives with ties. Loss intervals use 10,000 paired resamples of whole dataset IDs. They measure simulation uncertainty in mean loss differences, not confidence-interval coverage for the quantile.
 
 </details>
 
 <details id="inference-details" markdown="1">
-<summary>What the variational estimates represent</summary>
+<summary>Variational estimates and the MCMC limitation</summary>
 
-The Bayesian working models use matched priors on their shared parameters:
-independent $$N(0,10^2)$$ location coefficients, including the intercept,
-and an inverse-gamma baseline scale with shape and rate both 1.
-The affine multiplier is $$1+kx$$, with $$k$$ uniform on $$[-0.57,0.57]$$.
-Those bounds ensure positive scale throughout the declared predictor support.
-The additional exAL shape has a standard Cauchy prior truncated to its
-quantile-specific admissible domain; AL fixes it at zero.
+On the same samples, I compared variational Bayes (VB) posterior-mean signals followed by the same residual corrections. Corrected exAL reduced mean total loss by 0.000102 against corrected AL: **0.098% of total loss**, or **13.8% of excess loss**. The primary paired 97.5% interval was 0.000058 to 0.000148; the descriptive 95% interval was 0.000063 to 0.000142. These results evaluate the computed point procedure, not exact posterior inference or a posterior-predictive mixture quantile.
 
-I use a structured mean-field variational approximation and take its
-posterior-mean signal, then apply the stated residual adjustment. This is
-not the quantile of a posterior predictive mixture. The relative multiplier
-is averaged under the fitted approximation and kept separate from the
-baseline scale. A log-scale model would require averaging the exponential,
-not exponentiating the mean coefficient.
-
-I start quadrature at 48 nodes, check refinement at tolerance 0.001, and allow
-up to 1,536 nodes. Convergence and grid warnings are separate checks.
-An unresolved fit is not silently replaced with AL. These controls check
-numerical resolution, not whether a variational approximation matches the
-exact posterior.
+The common priors were independent $$N(0,10^2)$$ location coefficients, including the intercept, inverse-gamma(1, 1) baseline scale, and uniform $$k\in[-0.57,0.57]$$. exAL added a standard Cauchy shape prior truncated to its admissible domain. The fitted relative multiplier was averaged under the approximation, separately from baseline scale. Posterior means need not obey AL's unpenalized sample identities.
 
 <div class="al-exal-table" role="region" aria-labelledby="vb-controls-caption" tabindex="0">
 <table class="al-exal-controls-table">
@@ -266,54 +244,103 @@ exact posterior.
 </table>
 </div>
 
-All 3,200 primary variational fits passed the convergence and grid checks. Independently doubling the accepted grids for 48 preselected fits also passed; the largest fitted-signal change was below one millionth of a response standard deviation. The primary corrected-versus-corrected 97.5% paired intervals were 0.000085 to 0.000185 for maximum likelihood and 0.000058 to 0.000148 for the variational estimates. The wider intervals account for the two predeclared primary comparisons; other comparisons are descriptive.
+All 3,200 primary variational fits passed their numerical/grid checks. Shape quadrature began at 48 nodes, with tolerance 0.001 and at most 1,536 nodes. Independent refinement passed on 48 preselected fits. A weaker-prior check was numerically valid on the 12-dataset subset, not a full prior-sensitivity study.
 
-I ran four MCMC chains for each of 48 base fits on 12 preselected datasets. My targets were rank-normalized R-hat below 1.01 and bulk and tail effective sample sizes above 400. Only 22 fits met all targets, and none of the exAL fits did. The largest R-hat was 1.13. I therefore cannot use this run as an accuracy standard for the exAL variational approximation. Direct population scoring still evaluates the point procedure actually computed; it does not establish that its approximate posterior is accurate.
-
-A separate weaker-prior check used the same 12 datasets, with coefficient priors $$N(0,100^2)$$ and baseline-scale prior inverse-gamma(0.1, 0.1). All 48 fits passed the numerical checks. This small subset is not another 400-sample replication or evidence of prior robustness across the full panel.
+The four-chain MCMC cross-check did not establish adequate mixing for exAL. Only 22 of 48 base fits met all targets, and none of the exAL fits did. The targets were rank-normalized R-hat below 1.01 and bulk and tail ESS above 400; the largest R-hat was 1.13. I therefore cannot use those chains to validate the variational posterior approximation. The ML bootstrap study below is separate from this unresolved posterior calculation.
 
 </details>
 
-## When the correction is the wrong move
+<div id="uncertainty-has-to-include-the-adjustment"></div>
 
-A correction spends information estimating another quantity. If the original fit is already close, that can cost precision. And when the standardized error distribution changes with the predictor, one residual percentile is no longer the missing adjustment everywhere.
+## Confidence-interval coverage
 
-{% include al_exal_figure.html name="repair-limits" width="900" height="900" mobile_height="1600" alt="Prespecified secondary experiments compare raw, global, and standardized fits under additive errors, correctly specified exAL errors, and predictor-dependent error shape. The changing-shape case tests a failure of the proportional-gap assumption." caption="Separate data-generating laws are kept separate: losses in different response distributions are not a pooled ranking. The changing-shape experiment deliberately violates a common standardized error law. A noisy loss contrast cannot establish that the assumption holds." %}
+There are two percentages to distinguish. A fifth-percentile estimate should have 5% of new responses below it. A nominal 95% confidence interval for that unknown percentile should contain the *true percentile* in 95% of repeated datasets. An interval for the next response is a third object.
 
-I generated 200 additional samples for each of four checks, comparing corrections within the same fitted affine-scale exAL model. With additive Laplace errors, the global shift had lower mean loss than the standardized adjustment: excess loss increased from 1.377 to 1.536, in units of loss &times; 1,000. With data actually generated from varying-scale exAL, standardization increased mean total loss by 0.000087, with a paired 95% interval of 0.000034 to 0.000140. Correct specification supplied no displacement that needed repairing in the population; estimating a correction still introduced sampling variation.
+I evaluated pointwise percentile-bootstrap intervals at $$x=-1,0,1$$ on 100 preselected varying-normal datasets. This comparison covers QR and estimated-scale AL/exAL, before and after standardized correction, not every procedure in the loss table. Every resample repeated coefficient, scale and shape fitting, optimizer-start selection, and residual correction. Resampling only the correction would omit uncertainty from the fitted model.
 
-For a more direct failure, I reversed a skewed innovation at $$x=0$$. Its variance stayed the same, but its lower-tail shape changed. The true fifth percentile has a jump there. A straight line plus an affine-scale correction cannot reproduce that jump, and the standardized fit's mean absolute conditional error remained 4.51 percentage points. The fourth check used a quadratic spread that the fitted affine scale could not represent. A lower loss than the raw fit did not make its conditional curve satisfactory.
+I used 1,999 full case resamples per dataset; all required refits completed. The table counts how often each nominal 95% interval contained the true fifth percentile, out of 100 independent training samples.
 
-The failure case is not evidence that heteroskedasticity always damages exAL. It asks whether the required proportional gap is present. Estimating a positive scale does not make that assumption true.
+<div class="al-exal-table" role="region" aria-labelledby="pointwise-coverage-caption" tabindex="0">
+<table class="al-exal-coverage-table">
+  <caption id="pointwise-coverage-caption">Coverage of nominal 95% pointwise intervals: counts out of 100</caption>
+  <thead><tr><th scope="col">Procedure</th><th scope="col">x = -1</th><th scope="col">x = 0</th><th scope="col">x = 1</th></tr></thead>
+  <tbody>
+    <tr data-procedure="QR"><th scope="row">Quantile regression</th><td>98/100</td><td>95/100</td><td>94/100</td></tr>
+    <tr data-procedure="AL"><th scope="row">AL, estimated scale</th><td>96/100</td><td>95/100</td><td>95/100</td></tr>
+    <tr data-procedure="exAL_raw"><th scope="row">exAL, unadjusted</th><td>34/100</td><td>22/100</td><td>32/100</td></tr>
+    <tr data-procedure="exAL_standardized"><th scope="row">exAL, standardized correction</th><td>97/100</td><td>96/100</td><td>96/100</td></tr>
+  </tbody>
+</table>
+</div>
 
-## Uncertainty has to include the adjustment
+Unadjusted exAL's intervals often missed the true quantile in this example. The standardized correction changed that result substantially. AL's unadjusted and standardized procedures agree numerically here and share a row. **These coverage estimates remain exploratory.** One of 150 endpoint-stability checks exceeded the tolerance of 0.05 times the local response standard deviation. I report the counts as a diagnostic, not a settled coverage ranking.
 
-An interval for an unknown fifth percentile is not an interval for the next response. A residual adjustment changes a point estimator; it does not turn its original posterior draws into a calibrated posterior.
+With 100 datasets, estimated coverage near 95% has a Monte Carlo standard error of about **2.2 percentage points**. Differences of one or two counts do not establish superiority. The interval widths and uncertainty ranges for these coverage estimates are below. Narrow intervals around a biased estimate can miss the true quantile; width alone is not evidence of accuracy.
 
-For iid pairs, a full case bootstrap must repeat coefficient, scale and shape estimation, start selection, and the residual correction inside every resample. When the same rows supply both stages, their resampling weights must be shared. Independent training and calibration samples instead need separate resampling. Holding either fitted stage fixed answers a different question.
-
-I checked full refits on 100 of the same varying-normal training datasets, using 399 case resamples each and extending five preselected cases to 999 draws to check interval endpoints. This is a separate, smaller experiment than the 400-dataset loss comparison, not a validation of Bayesian posterior uncertainty.
-
-The fits completed, but two AL endpoints did not settle within my prespecified tolerance. I am therefore withholding a comparative coverage claim from this run. A stable point-risk comparison and a stable interval calculation are separate requirements.
+These results concern three fixed predictor values in one simulation. They do not validate simultaneous coverage, other distributions, or the variational posterior. [Morris, White and Crowther](https://doi.org/10.1002/sim.8086) discuss reporting coverage together with simulation uncertainty.
 
 <details id="uncertainty-details" markdown="1">
-<summary>What the loss intervals do not establish</summary>
+<summary>Coverage calculation, widths, and stability checks</summary>
 
-The full case run and endpoint extensions completed without failed fits, and independent checks reproduced the resampling streams and interval calculations. However, in two of the five extended datasets an AL endpoint moved by more than 0.05 local response standard deviations when I increased the draws from 399 to 999. The largest change was 0.070. Raw and standardized AL coincide here, so each endpoint appears in both procedure rows.
+The intervals use the 2.5th and 97.5th percentiles of the full-refit predictions, with linear interpolation. The same resampled rows are used for fitting and correction. No failed draw is discarded or replaced by a favorable retry.
 
-That exceeded the tolerance I chose before looking at coverage. I have not reported a coverage-and-width ranking from this experiment. This is finite-bootstrap endpoint instability, not proof that a method has poor coverage. More stable endpoints alone would not establish a general coverage guarantee either.
+The original run used 399 resamples on 100 datasets and 999 on five fixed datasets. Two distinct AL endpoints moved beyond my 0.05-local-SD tolerance; raw and standardized AL duplicated those checks. None of the 75 containment decisions changed. I retained that failed check rather than rewriting it.
 
-The intervals on mean paired loss describe simulation uncertainty across independent training datasets. They do not estimate pointwise quantile coverage. [Rubin's Bayesian bootstrap](https://doi.org/10.1214/aos/1176345338) gives observations Dirichlet weights, but citing it is not a coverage result for a two-stage procedure. Nor does misspecified AL posterior uncertainty automatically have the right frequentist spread; [Yang, Wang and He](https://doi.org/10.1111/insr.12114) examine that separate problem.
+The earlier fits used older numerical-library versions. For this comparison I replayed their resampling streams with the same versions as the point-risk study, without combining fits from different versions.
+
+The separate extension increased all datasets to 1,999 draws, with ten datasets chosen in advance extended to 4,999. The largest endpoint change between 1,999 and 4,999 was 0.102 local response SD, at a QR lower endpoint for $$x=-1$$. One unadjusted exAL interval at $$x=0$$ changed whether it contained the true quantile, despite meeting the endpoint tolerance. Bootstrap draws are not additional independent datasets.
+
+<div class="al-exal-table" role="region" aria-labelledby="pointwise-width-caption" tabindex="0">
+<table class="al-exal-coverage-table">
+  <caption id="pointwise-width-caption">Mean confidence-interval width, in response units</caption>
+  <thead><tr><th scope="col">Procedure</th><th scope="col">x = -1</th><th scope="col">x = 0</th><th scope="col">x = 1</th></tr></thead>
+  <tbody>
+    <tr data-procedure="QR"><th scope="row">Quantile regression</th><td>0.304</td><td>0.415</td><td>0.715</td></tr>
+    <tr data-procedure="AL"><th scope="row">AL, estimated scale</th><td>0.290</td><td>0.411</td><td>0.696</td></tr>
+    <tr data-procedure="exAL_raw"><th scope="row">exAL, unadjusted</th><td>0.199</td><td>0.286</td><td>0.484</td></tr>
+    <tr data-procedure="exAL_standardized"><th scope="row">exAL, standardized correction</th><td>0.266</td><td>0.405</td><td>0.640</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="al-exal-table" role="region" aria-labelledby="coverage-precision-caption" tabindex="0">
+<table class="al-exal-controls-table">
+  <caption id="coverage-precision-caption">Pointwise 95% Wilson intervals for estimated coverage</caption>
+  <thead><tr><th scope="col">Procedure</th><th scope="col">x = -1</th><th scope="col">x = 0</th><th scope="col">x = 1</th></tr></thead>
+  <tbody>
+    <tr data-procedure="QR"><th scope="row">Quantile regression</th><td>[93.0, 99.4]%</td><td>[88.8, 97.8]%</td><td>[87.5, 97.2]%</td></tr>
+    <tr data-procedure="AL"><th scope="row">AL, estimated scale</th><td>[90.2, 98.4]%</td><td>[88.8, 97.8]%</td><td>[88.8, 97.8]%</td></tr>
+    <tr data-procedure="exAL_raw"><th scope="row">exAL, unadjusted</th><td>[25.5, 43.7]%</td><td>[15.0, 31.1]%</td><td>[23.7, 41.7]%</td></tr>
+    <tr data-procedure="exAL_standardized"><th scope="row">exAL, standardized correction</th><td>[91.5, 99.0]%</td><td>[90.2, 98.4]%</td><td>[90.2, 98.4]%</td></tr>
+  </tbody>
+</table>
+</div>
+
+These ranges describe the finite simulation's coverage uncertainty. They are not intervals for the response or for its fifth percentile. They do not include all uncertainty from the finite number of bootstrap draws.
+
+The intervals concern an ML point procedure, not ordinary Bayesian posterior draws, posterior-predictive responses, or simultaneous bands. [Yang, Wang and He](https://doi.org/10.1111/insr.12114) discuss the separate issue of misspecified AL posterior uncertainty. A residual correction does not automatically fix that uncertainty.
 
 </details>
 
-## What I would keep
+<div id="when-the-correction-is-the-wrong-move"></div>
 
-At $$x=-1$$ and $$x=1$$, the globally corrected common-scale exAL fit gave mean fresh-data hit probabilities of 1.11% and 8.74%. Estimating the affine scale and standardizing the correction brought them to 5.07% and 5.05%. Those are close averages, not a promise about every fitted sample: the mean absolute conditional error was still 0.94 percentage points.
+## When correction does not help
 
-For a single tail I would start with QR and a plausible scale model. Varying-scale AL was already a strong control here; Gaussian location-scale fitting was stronger under normal truth. Corrected exAL earned a small additional gain over matched AL, but also lost in some of the other experiments. I would keep it only if that incremental improvement survived an appropriate evaluation, with the raw fit retained and the whole correction included in the uncertainty calculation.
+A correction estimates another quantity from a finite sample. If the original target is already right, that extra estimate can add variability. In 200 samples generated from varying-scale exAL itself, standardized-residual correction increased mean check loss by 0.000087, with a paired 95% interval of 0.000034 to 0.000140.
 
-For a real forecast I would learn any correction only from predictions whose outcomes were already available, then check a later period separately by horizon. The experiments here use independent pairs, not a rolling forecasting system. My [note on checking quantile forecasts]({{ '/2025/12/04/checking-quantile-forecasts/' | relative_url }}) covers that timing distinction.
+{% include al_exal_figure.html name="correction-limits" width="900" height="400" mobile_height="450" alt="Average conditional probabilities over 200 fits with error shape changing at zero. The unadjusted and standardized curves both miss the 5% target across most predictor values." caption="Reversing a skewed error at zero changes the true fifth percentile discontinuously. A straight line plus an affine-scale correction cannot represent that target. The curves average 200 fitted samples; the break is intentional, not missing data." %}
+
+In the changing-shape example, the variance stayed the same but the error was reflected at $$x=0$$. The corrected fit's average absolute calibration error remained 4.51 percentage points. A scale correction cannot reproduce a quantile jump with a straight line.
+
+Two further controls used additive Laplace errors and quadratic spread fitted with an affine scale. With Laplace errors, mean excess loss increased from 1.377 to 1.536 (&times; 1,000) when replacing the constant adjustment with the standardized correction. Under quadratic spread, correcting improved loss relative to the unadjusted fit but did not remove the conditional calibration error. Positive fitted scale is not sufficient evidence that the proportional-gap assumption holds.
+
+<div id="what-i-would-keep"></div>
+
+## Results and limitations
+
+In this Gaussian example, estimating scale helped AL, and a standardized-residual correction gave exAL a further small reduction in total check loss. Gaussian location-scale fitting was stronger under its correctly specified distribution. The other experiments show both an estimation cost and a structural failure of the correction.
+
+I would compare QR, a plausible distributional fit, and the corrected procedure under the same information and evaluation rules. With observed data, calibration has to be checked against new outcomes, not the model's own CDF. For forecasts, corrections must use only residuals whose outcomes are already available, with a later period reserved for evaluation by horizon. These simulations use independent pairs, not rolling forecasts; my [note on checking quantile forecasts]({{ '/2025/12/04/checking-quantile-forecasts/' | relative_url }}) covers that timing distinction.
 
 ## References
 
@@ -321,7 +348,7 @@ For a real forecast I would learn any correction only from predictions whose out
 - Yu, K., and Moyeed, R. A. (2001). Bayesian quantile regression. [Statistics & Probability Letters](https://doi.org/10.1016/S0167-7152(01)00124-9).
 - Yan, Y., Zheng, X., and Kottas, A. (2026). A new family of error distributions for Bayesian quantile regression. [Bayesian Analysis](https://doi.org/10.1214/25-BA1507).
 - Yang, Y., Wang, H. J., and He, X. (2016). Posterior inference in Bayesian quantile regression with asymmetric Laplace likelihood. [International Statistical Review](https://doi.org/10.1111/insr.12114).
-- Rubin, D. B. (1981). The Bayesian bootstrap. [Annals of Statistics](https://doi.org/10.1214/aos/1176345338).
+- Morris, T. P., White, I. R., and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. [Statistics in Medicine](https://doi.org/10.1002/sim.8086).
 
 </div>
 
