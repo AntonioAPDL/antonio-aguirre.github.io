@@ -3,40 +3,38 @@ layout: post
 published: true
 title: "Some Thoughts on Building Better Working Likelihoods"
 date: 2026-12-14
-updated: 2026-12-14
-last_modified_at: 2026-12-14
+updated: 2026-12-15
+last_modified_at: 2026-12-15
 permalink: /2026/12/14/some-thoughts-on-building-better-working-likelihoods/
 author: "Antonio de León"
 theme: Working likelihoods
 compact_header: true
 tags: [quantile-regression, working-likelihoods, statistical-inference]
-description: "A Gaussian median, a quantile regression and a correction that makes the first fit disappear."
-excerpt: "When the same observations supply both the fit and the residual correction, how much of the fit survives?"
+description: "The 90th percentile of a fitted distribution can miss the 90th percentile of the population, even in a very large sample."
+excerpt: "With an intercept alone, adding the sample quantile of the residuals returns the sample quantile of the observations."
 math: true
 ---
 
-Suppose a statistician estimates a population median by fitting a normal distribution by maximum likelihood and reporting the median of the fitted distribution.
+A statistician fits a normal distribution by maximum likelihood to estimate a population median. The fitted median is the sample mean.
 
-The reported estimate is the sample mean.
+For independent observations from a population with a finite mean, that estimate converges to the population mean. If the mean and median differ, the estimate can be very precise and still miss the median.
 
-Every normal distribution has its median at its location parameter. The difficulty arises when the population mean and median differ. With a finite mean and independent observations from that population, the estimate converges to the mean, however precisely the fitted median can be estimated.
+The location parameter is still the median of every normal distribution. Maximum likelihood chooses that location by averaging the observations. A similar gap between the meaning of a parameter and the way it is estimated can arise when a working likelihood for quantile regression gains a shape parameter.
 
-What happens to this distinction when a working likelihood gains an extra parameter?
-
-## Why the estimating equation matters
+## The estimating equation for a quantile
 {: #why-id-use-a-model-i-dont-believe}
 
-A likelihood sometimes earns its place in an analysis because of the estimating equation it supplies. In this sense it serves as a *working likelihood*. The distribution itself may give a poor account of the observations.
+A *working likelihood* can be attractive because of the estimating equation it supplies, even when its distribution gives a poor account of the observations.
 
-Consider a forecast of the 90th percentile of tomorrow’s electricity price. The asymmetric Laplace distribution (AL) may describe low prices rather poorly. What makes it useful for estimating a high quantile?
+Consider a forecast of the 90th percentile of tomorrow’s electricity price. Low prices might follow quite a different distribution from the one implied by the asymmetric Laplace model (AL). The argument for using the AL here rests on how a price below the forecast enters the fit.
 
 With just an intercept and a common scale, maximizing the AL likelihood over the location is equivalent to minimizing the sum of check losses. At the 90th percentile, moving the fitted line up a little saves nine times as much per observation above the line as it costs per observation below it. The balance occurs when roughly nine observations are below for every one above, allowing for ties.
 
-Move the largest observation much farther up. Its loss increases, but its vote on which way to move the line stays the same.
+Now double the distance from the largest observation to the line. Its loss doubles. The saving from raising the line by one cent stays the same.
 
 That insensitivity to distance explains why the population optimum is the desired quantile across a wide range of distributions. In regression, the same argument works conditionally when the regression function can represent the true conditional quantile. A straight line can still be a poor estimate of a curved quantile function.
 
-More generally, let $$T(G)$$ denote the feature of interest in a population with distribution $$G$$. Which value minimizes the expected loss under $$G$$?
+More generally, let $$T(G)$$ denote the feature of interest in a population with distribution $$G$$. The population minimizer of the expected loss under $$G$$ is
 
 $$
 a^*(G) = \arg\min_a\; \mathbb E_G[L(Y,a)].
@@ -44,15 +42,12 @@ $$
 
 A *strictly consistent loss* has a unique minimizer $$a^*(G)=T(G)$$ for every distribution in the class of interest. [Gneiting](https://arxiv.org/abs/0912.0902) describes it for point forecasts. [Dimitriadis, Fissler and Ziegel](https://doi.org/10.1093/biomet/asad026) connect it to the choice of estimation criterion in regression.
 
-Which part of the AL fitting procedure makes that equality hold? And does it survive a change to the likelihood?
-
-## One extra shape parameter
+## The exAL shape parameter
+{: #one-extra-shape-parameter}
 
 An AL density fitted at the 90th percentile also has its mode there. For electricity prices this can be a peculiar restriction. It places the highest density at a price exceeded on only one day in ten.
 
 [Yan, Zheng and Kottas](https://doi.org/10.1214/25-BA1507) give the density more freedom. Their quantile-fixed generalized asymmetric Laplace distribution, denoted here by exAL, allows the peak to move while keeping the location parameter at the chosen quantile. The AL is a special case.
-
-The extension preserves the interpretation of the location parameter. Does it also preserve the estimating property?
 
 Let $$F^*$$ be the best-fitting member of the extended family in the population, with location $$\mu^*$$. For a continuous population distribution $$G$$, consider two equalities.
 
@@ -63,7 +58,7 @@ G(\mu^*)&=\tau.
 \end{aligned}
 $$
 
-The first holds by construction. The second concerns the frequency with which an observation from the population falls below $$\mu^*$$. As in the Gaussian median example, the fitted distribution alone can settle only the first question.
+The first holds by construction. The second concerns the frequency with which an observation from the population falls below $$\mu^*$$. As with the Gaussian median, a statement about the fitted distribution alone settles only the first equality.
 
 With a nonzero shape parameter, the contribution of an observation to the exAL location update can depend on how far it is from the fitted quantile. The counting argument no longer settles where the fit will land.
 
@@ -71,7 +66,7 @@ Because the larger family contains the smaller one, its best achievable expected
 
 [White’s work on misspecified likelihoods](https://doi.org/10.2307/1912526) explains what the likelihood optimizes in the population. [Komunjer](https://doi.org/10.1016/j.jeconom.2004.08.010) asks the more specific question of which likelihood criteria consistently estimate conditional quantiles under her assumptions.
 
-An exAL fit need not require a correction. Under correct specification the two distributions agree. They can also differ in many respects and share the same quantile. When the fit estimates scale and shape alongside location, any claim about the direction or magnitude of bias requires an examination of their joint optimum.
+Under correct specification the two distributions agree. They can also differ in many respects and share the same quantile. When the fit estimates scale and shape alongside location, any claim about the direction or magnitude of bias requires an examination of their joint optimum.
 
 ## What’s left after correcting the intercept?
 
@@ -88,15 +83,16 @@ The first fit has disappeared.
 
 Two analysts could fit quite different distributions to the same sample and report identical corrected quantiles. Neither would need to fit a distribution to obtain that answer.
 
-In a linear regression, a constant residual adjustment moves the line up or down and leaves the slope alone. The accuracy of the original slope estimate now matters a great deal.
+In a linear regression, a constant residual adjustment moves the line up or down and leaves the slope alone.
 
-More generally, the difference between fitted quantiles at any two predictor values survives a common shift. So does any improvement in the precision of that difference, along with any bias.
+More generally, a common shift preserves the difference between the fitted quantiles at any two predictor values. Any gain in precision for that difference survives the correction. So does any bias.
 
-## When the same error looks different on different days
+## A common error in standardized units
+{: #when-the-same-error-looks-different-on-different-days}
 
 A five-dollar forecast error might be large on a quiet day and small on a volatile one. Suppose instead that the forecast falls short by half a local standard deviation on both days. If the standard deviation doubles on the volatile day, the required correction in dollars doubles too.
 
-A simple location–scale model makes the condition behind that argument explicit. Write
+For a location–scale model, write
 
 $$
 \begin{aligned}
@@ -122,7 +118,7 @@ r_i&=\frac{y_i-\widehat m_i}{\widehat s_i},\\
 \end{aligned}
 $$
 
-Which residual quantile determines $$\widehat c$$? The answer depends on the units of the loss.
+The units of check loss determine which residual quantile to use for $$\widehat c$$.
 
 - In standardized units, check loss leads to the ordinary empirical quantile of the $$r_i$$.
 - In dollars, it leads to their weighted quantile, with weights proportional to $$\widehat s_i$$.
@@ -131,44 +127,39 @@ The second choice follows because check loss scales linearly. A one-unit standar
 
 Both choices restrict the adjustment to a single direction. If the standardized upper tail changes between weekdays and weekends, pooling all the residuals can conceal a persistent error in each group. Separate checks for weekdays and weekends require forecasts issued before the corresponding outcomes were known.
 
-## Could a simpler change give the same benefit?
+## Weighted quantile regression
 {: #could-i-get-the-same-benefit-with-a-simpler-change}
 
-There’s a useful competitor here. Keep the original check loss and give observations positive weights that depend only on the predictors. At any fixed predictor value, multiplying the entire conditional objective by a positive number leaves its minimizer alone.
+Weighted quantile regression can use the same scale information. At a fixed predictor value, a positive weight depending only on the predictors multiplies the entire conditional objective by a constant and leaves its minimizer unchanged.
 
 Weighting can therefore exploit differences in precision while retaining a correctly specified conditional quantile. When a straight line approximates a curve, changing the weights can change which line fits best.
 
-[Newey and Powell](https://ideas.repec.org/a/cup/etheor/v6y1990i03p295-317_00.html) show why the conditional density at the target quantile matters for efficient estimation. In a common location–scale family with a positive density there, that density is proportional to the inverse scale.
+[Newey and Powell](https://ideas.repec.org/a/cup/etheor/v6y1990i03p295-317_00.html) relate efficient estimation to the conditional density at the target quantile. In a common location–scale family with a positive density there, that density is proportional to the inverse scale.
 
-It may seem odd that scale appears in the numerator for the dollar correction and in the denominator for efficient regression. The two calculations answer different questions. One asks how much a standardized shift costs in dollars. The other asks how much information an observation carries about the regression coefficients.
+Scale appears in the numerator for the dollar correction because a standardized error on a volatile day costs more dollars. It appears in the denominator in the efficiency calculation because a more dispersed response places less density near the target quantile in this family.
 
-Suppose corrected exAL outperforms ordinary quantile regression. How much of the gain comes from the extra shape parameter? A weighted quantile regression with access to the same scale information provides a more informative comparison.
+An improvement over ordinary quantile regression alone would leave the contribution of the extra shape parameter unclear. A comparison with weighted quantile regression gives both methods access to the scale information.
 
 ## Uncertainty after correction
 {: #i-still-have-to-account-for-uncertainty}
 
-Even a consistent estimator of a quantile can come with a poorly calibrated interval. The AL itself is a good example. There are [posterior consistency results under misspecification](https://doi.org/10.1214/13-BA817), yet the spread of the posterior can differ from the sampling variability of the estimator.
+For AL quantile regression there are [posterior consistency results under misspecification](https://doi.org/10.1214/13-BA817), yet the spread of the posterior can differ from the sampling variability of the estimator.
 
-Under misspecification, the curvature of the likelihood and the variability of its score can tell different stories about precision. [Kleijn and van der Vaart](https://doi.org/10.1214/12-EJS675) give a general Bayesian account of this problem. [Sriram](https://arxiv.org/abs/1502.06481) develops a sandwich adjustment for Bayesian quantile regression using the AL.
+Under misspecification, the curvature of the likelihood and the variability of its score can imply different estimates of precision. [Kleijn and van der Vaart](https://doi.org/10.1214/12-EJS675) give a general Bayesian account of this problem. [Sriram](https://arxiv.org/abs/1502.06481) develops a sandwich adjustment for Bayesian quantile regression using the AL.
 
 In the intercept-only example the first fit and the estimated shift use the same observations. Their sum is exactly the sample quantile and has its sampling variability. Treating the two terms as independent would miss the cancellation completely.
 
 In regression, an analogous cancellation rarely simplifies the calculation. Uncertainty in the corrected estimate depends on how the procedure estimates scale and reuses residuals.
 
-One option is to repeat the fit, scale estimation and correction together under common random weights. [Lyddon, Holmes and Walker](https://arxiv.org/abs/1709.07616) give a useful starting point for understanding weighted optimization under general losses. Time series require further attention to dependence and overlapping forecast horizons. Coverage for the conditional quantile and coverage for a future price require separate checks.
+One option is to repeat the fit, scale estimation and correction together under common random weights. [Lyddon, Holmes and Walker](https://arxiv.org/abs/1709.07616) study weighted optimization under general losses. Time series require further attention to dependence and overlapping forecast horizons. Coverage for the conditional quantile and coverage for a future price require separate checks.
 
 [A separate simulation]({{ '/2026/12/13/al-exal-quantile-calibration/' | relative_url }}) compares AL and exAL with and without a scale adjustment. Both fits have access to the same scale information.
 
-## Three questions for a proposed extension
-{: #a-note-to-myself}
+<div id="a-note-to-myself"></div>
 
-1. What property of the original procedure identifies the target?
-2. Which part of the new fit survives the correction?
-3. What simpler estimator could use the same information?
+Two analysts fitting different working likelihoods to the same data can still disagree about a regression slope after adjusting their intercepts. With an intercept alone, the same observations and the same sample quantile convention, the two corrected estimates must agree.
 
-For the AL, the balance of observations on either side identifies the quantile. A common residual shift preserves the fitted differences across predictor values. A suitably weighted quantile regression supplies the simpler comparison.
-
-The answer to the second question can save considerable work. In the intercept-only example, it was “nothing.”
+What contribution did the initial likelihood fit make to the corrected estimate? In the intercept-only example, it was “nothing.”
 
 ## References
 

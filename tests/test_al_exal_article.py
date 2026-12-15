@@ -127,8 +127,8 @@ class ALExALArticleTests(unittest.TestCase):
             self.assertNotIn(phrase, self.body)
         self.assertNotRegex(self.body, r"<!--\s*(?:COVERAGE_|MATCHED_|TODO|FIXME)")
         headings = re.findall(r"^## (.+)$", self.body, re.M)
-        self.assertIn("Confidence-interval coverage", headings)
-        self.assertIn("Results and limitations", headings)
+        self.assertIn("Pointwise bootstrap coverage", headings)
+        self.assertIn("What the Gaussian comparison establishes", headings)
 
     def test_private_material_and_retired_unverified_claims_are_absent(self):
         for phrase in ("local_audit_reports", "WEBSITE_CODEX", "Hetero_exAL.zip",

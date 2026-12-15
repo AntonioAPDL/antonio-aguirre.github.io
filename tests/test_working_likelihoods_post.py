@@ -23,7 +23,7 @@ class WorkingLikelihoodsPostTests(unittest.TestCase):
         self.assertEqual(self.metadata['title'], TITLE)
         self.assertEqual(self.metadata['permalink'], ROUTE)
         self.assertEqual(self.metadata['date'], date(2026, 12, 14))
-        self.assertEqual(self.metadata['updated'], self.metadata['date'])
+        self.assertEqual(self.metadata['updated'], date(2026, 12, 15))
         self.assertEqual(self.metadata['author'], 'Antonio de León')
         self.assertTrue(self.metadata['published'])
         self.assertTrue(self.metadata['math'])
