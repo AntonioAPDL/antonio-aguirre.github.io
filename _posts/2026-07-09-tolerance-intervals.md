@@ -8,14 +8,14 @@ last_modified_at: 2026-12-14
 compact_header: true
 theme: Interval inference
 tags: [tolerance-intervals, uncertainty, order-statistics, r]
-description: "An order-statistic calculation tells me whether it is even worth trying to shorten the sample range."
+description: "A calculation with order statistics shows when shortening the sample range is worth considering."
 excerpt: "With thirty observations, even the full sample range falls short of a 90% content requirement at 95% confidence."
 math: true
 ---
 
-I have thirty observations. I take the smallest and the largest, so my interval contains every value I saw. How confident can I be that it contains at least 90% of the population?
+An interval runs from the smallest to the largest of thirty observations. Every observed value lies inside it. How often will an interval constructed this way contain at least 90% of the population?
 
-For independent observations from a common continuous distribution, the procedure succeeds in about 81.6% of repeated samples. If I want 95% confidence, searching for a shorter interval inside that range cannot help. The full range already gives me the best possible chance among those intervals.
+Under independent sampling from a common continuous distribution, the procedure succeeds in about 81.6% of repeated samples. A 95% confidence requirement is therefore out of reach for any procedure restricted to shorter intervals within that range.
 
 A tolerance interval adds a repeated-sampling requirement. For an interval procedure $$[L(D),U(D)]$$ based on a sample $$D$$ from a continuous distribution $$F$$, the statement is
 
@@ -59,7 +59,7 @@ $$
 \geq 1-(n-d)B_c(d,n+1-d).
 $$
 
-If every candidate succeeds, the shortest candidate succeeds. We can choose the smallest spacing whose lower bound reaches the requested confidence, then select the shortest window at that spacing. Calibration uses only sample size, content, and confidence, before observing the values.
+If every candidate succeeds, the shortest candidate succeeds. The rule chooses the smallest spacing whose lower bound reaches the requested confidence, then selects the shortest window at that spacing. Calibration uses only sample size, content, and confidence, before observing the values.
 
 ```r
 n <- 90L
@@ -82,9 +82,9 @@ stopifnot(bound[d] >= confidence,
           all(bound[spacing < d] < confidence))
 ```
 
-The construction is conservative because it bounds the event that any candidate fails, even when the selected candidate succeeds. It does not exploit dependence among overlapping windows. TCSP in my tolerance-interval paper uses scan-specific calibration. The union-bound example here has a separate calibration rule and should not be interpreted as an implementation of TCSP.
+The construction is conservative because it bounds the event that any candidate fails, even when the selected candidate succeeds. It does not exploit dependence among overlapping windows. The TCSP procedure described in the accompanying tolerance-interval paper uses scan-specific calibration. The union-bound example here has a separate calibration rule and should not be interpreted as an implementation of TCSP.
 
-Imagine labeling one window before opening the data file. Its rank gap is all I need for the beta calculation. Now imagine measuring every candidate width first and keeping the smallest. I have used the observations to pick the label. Repeating that choice on each new sample is part of the experiment.
+The distinction turns on when the window receives its label. For an index fixed before the observations arrive, the rank gap determines the beta distribution of the content. For the shortest window, the observations themselves determine the index. Each repetition of the experiment must include that selection step.
 
 ## Simulate the complete procedure
 
@@ -142,7 +142,7 @@ The argument assumes iid continuous observations. Serial dependence, ties from d
 
 The population target, its estimator or posterior, and calibration of the reported action are separate specifications. [Interval placement]({{ '/2026/03/18/same-content-different-intervals/' | relative_url }}) addresses the target; [endpoint regression]({{ '/2026/10/13/interval-endpoint-regression/' | relative_url }}) concerns estimation. A tolerance claim additionally requires a content-confidence argument covering the actual construction, its selection rule, and the assumptions on the observations.
 
-The obstacle with thirty observations was the restriction to the observed range. Extending an endpoint beyond the data is a different construction. I would need a justification for the extension before attaching a confidence level to it.
+The difficulty with thirty observations arose from restricting the endpoints to the sample range. An interval extending beyond that range requires its own justification for the stated confidence level.
 
 ## References
 

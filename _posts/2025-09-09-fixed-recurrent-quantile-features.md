@@ -13,20 +13,20 @@ excerpt: "At time 1,602 the weights are fixed, but the forecast already uses obs
 math: true
 ---
 
-To forecast observation 1,602 I use the value I just saw at 1,601. I haven’t refit the regression or changed the recurrent weights. I’ve updated the state.
+The forecast for observation 1,602 uses the value recorded at 1,601. Neither the regression coefficients nor the recurrent weights have changed. The recurrent state has.
 
-That distinction is easy to miss in a plot with a single vertical line at the end of training. I trained on 1,600 observations. Here is how I use the next two.
+A plot with a single vertical line at the end of training can obscure this distinction. The first 1,600 observations form the training record. The next two forecasts illustrate how new information enters the calculation.
 
 | Forecast for | Last response used in the state | Last response used to fit the coefficients |
 | --- | --- | --- |
 | 1,601 | 1,600 | 1,600 |
 | 1,602 | 1,601 | 1,600 |
 
-The recurrent part of an echo state network gives me features. The regression that turns those features into a quantile is called the readout. In my Q-DESN work I use Bayesian readouts and can stack several recurrent layers. Here I’ll use just one layer and ordinary quantile regression so we can follow a row all the way from the lagged observation to the forecast.
+An echo state network converts the history of a time series into features. The regression that maps those features to a quantile is called the readout. The Q-DESN models discussed in the accompanying paper use Bayesian readouts and can include several recurrent layers. A single layer and ordinary quantile regression suffice here to trace a row from the lagged response to the forecast.
 
 ## Start with a target and a split
 
-Suppose the next observation has a nonlinear conditional mean and a noise scale that increases with the magnitude of its most recent value. The simulation below gives us a known conditional 90th quantile. That known curve is available only because we generated the data; it will not be passed to either fitted model.
+In this simulation the conditional mean is nonlinear and the noise scale increases with the magnitude of the preceding response. The generating mechanism supplies the conditional 90th quantile for evaluation. Neither fitted model observes that curve.
 
 ```r
 library(quantreg) # Reference run: quantreg 6.1, R 4.5.3
@@ -115,7 +115,7 @@ stopifnot(max(abs(features(changed)[unchanged, ] - H[unchanged, ])) == 0,
 example_verified <- TRUE
 ```
 
-These are **rolling one-step predictions**. If I wanted the whole trajectory at time 1,600, I would have to supply a way of generating the unknown future inputs. Passing the test responses through the recursion would give that exercise information it could never have at the forecast origin.
+These are **rolling one-step predictions**. A forecast of the entire trajectory issued at time 1,600 would require a rule for generating future inputs. Passing the test responses through the recursion would supply information unavailable at that origin.
 
 ## Forecast diagnostics and target recovery
 
@@ -155,7 +155,7 @@ Inspect upper-tail misses, error persistence, and variability over time alongsid
 
 The reference run has target RMSE **0.1392**. There are 361 observations out of 400 below the estimated 90th quantile, a fraction of **0.9025**, compared with **0.8950** for the known target. Mean check loss is **0.1077**, versus **0.1176** for the linear readout. These numbers describe this simulated series, not an expected improvement on other data.
 
-The count alone gives no indication of whether the forecasts are too high after a small observation and too low after a large one. In this example I’d split the errors by the magnitude of the last response, since that is precisely where I put the change in spread.
+The count alone cannot reveal whether the fitted quantile is too high after small observations and too low after large ones. In this example, grouping errors by the magnitude of the preceding response is especially informative because that variable governs the simulated spread.
 
 ## Where the Bayesian model enters
 

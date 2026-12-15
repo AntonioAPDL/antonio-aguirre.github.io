@@ -9,13 +9,13 @@ compact_header: true
 theme: Statistical software
 tags: [quantile-regression, forecasting, exdqlm, r]
 description: "An R example with a known seasonal signal, one forecast origin and two simple baselines."
-excerpt: "My dynamic model followed the simulated 85th percentile closely. Why did harmonic regression score a little better?"
+excerpt: "The dynamic model followed the simulated 85th percentile closely. Why did harmonic regression score a little better?"
 math: true
 ---
 
-My seasonal model tracked the simulated 85th percentile fairly closely. Over the eighty observations I held out, a harmonic regression had slightly lower check loss. Since I generated the series with fixed seasonal coefficients, that comparison is worth looking at first.
+The seasonal model tracked the simulated 85th percentile closely. Over the eighty held-out observations, however, a harmonic regression achieved slightly lower check loss. A feature of the simulation helps explain why. The seasonal coefficients stayed fixed throughout the series.
 
-I fit the asymmetric Laplace special case in `exdqlm`, an R package I co-develop. I stopped the training series at observation 800 and issued all eighty forecasts there. The division between the green and blue curves matters. I used later training readings to smooth earlier states. None of the eighty verification readings went into the forecast.
+The example uses the asymmetric Laplace special case of the R package `exdqlm`. The forecast origin is observation 800. The green curve smooths earlier states using the entire training record. The blue curve gives all eighty forecasts issued at the cutoff, before any of the verification readings became available.
 
 <figure>
   <a href="/public/images/blog/exdqlm-dynamic-quantile-example.png" target="_blank" rel="noopener noreferrer" aria-label="Open forecast comparison at full size">
@@ -26,7 +26,7 @@ I fit the asymmetric Laplace special case in `exdqlm`, an R package I co-develop
 
 ## A series with a known quantile
 
-Simulated data let us separate the target from its estimate. Here the observations have a smooth, changing level and independent Gaussian noise with standard deviation 0.8. The conditional 85th quantile is therefore the level plus `0.8 * qnorm(0.85)`. In an application that curve would be unknown.
+Simulation makes the target available independently of the estimate. Here the observations have a smooth, changing level and independent Gaussian noise with standard deviation 0.8. The conditional 85th quantile is therefore the level plus `0.8 * qnorm(0.85)`. In an application that curve would be unknown.
 
 The code below was run with `exdqlm` 1.1.2 and R 4.5.3. The package requires compilation when installed from source; CRAN also provides binaries for supported systems.
 
@@ -211,13 +211,13 @@ Static harmonic regression represents the constant-coefficient generating mechan
 
 The package diagnostics also return a CRPS approximation computed from predictive draws using a finite grid of quantile scores. It assesses the working model's response distribution. Since that distribution is misspecified here, target-quantile check loss is the primary comparison. Predictive scores and exceedance counts do not assess posterior credible-interval coverage for the quantile curve.
 
-It helps to count the observations. The fitted curve had 65 of 80 readings below it. Even the known conditional quantile had only 67 of 80 below it, one short of the 68 I’d expect on average. I wouldn’t shift the fitted line to make that count come out right on these same eighty observations.
+The fitted curve had 65 of 80 readings below it. Even the known conditional quantile had only 67 of 80 below it, one short of the 68 expected on average. Adjusting the line to obtain exactly 68 on these observations would use the verification sample for fitting.
 
 ## What to change for an application
 
 Start with a forecasting cutoff and the information available there. Choose trend, seasonal, or regression components for the question at hand. Any discount-factor selection, scaling, or covariate processing should occur inside the training period, using an inner validation period if necessary. For repeated forecasting, rebuild that information set at each origin.
 
-If the seasonal amplitude drifted from one cycle to the next, both harmonic regression and the discount-one model here would have trouble following it. I’d fit a third model with a discount below one, chosen using the training data, and compare all three over several origins. Separating the first few days from the end of the cycle would tell me where adaptation earns its cost.
+If the seasonal amplitude drifted between cycles, both harmonic regression and the discount-one model would have difficulty following it. One useful extension would add a model with a discount below one, selected on training data. Comparing all three at several forecast origins, separately near the start and end of each cycle, would show where adaptation helps.
 
 The [companion software article](https://arxiv.org/abs/2607.22760) describes the broader package workflow and its methodological foundations. The [released source and manual](https://CRAN.R-project.org/package=exdqlm) document the interfaces used here. The complete calculation can also be rerun with the [example runner](https://github.com/AntonioAPDL/antonio-aguirre.github.io/blob/main/scripts/run_exdqlm_blog_example.R) from this website repository.
 

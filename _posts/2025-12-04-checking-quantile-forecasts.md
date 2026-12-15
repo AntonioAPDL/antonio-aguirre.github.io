@@ -13,9 +13,9 @@ excerpt: "How can nine observations in ten fall below the forecast when neither 
 math: true
 ---
 
-Suppose eight in ten observations fall below tomorrow’s predicted 90th percentile, and ten in ten fall below the forecast a week ahead. Give the two horizons equal numbers of observations and the combined fraction is exactly 90%. I’d be uneasy using either forecast without looking at more cases.
+Suppose eight in ten observations fall below tomorrow’s predicted 90th percentile, and ten in ten fall below the forecast a week ahead. With equal numbers of cases at each horizon, the pooled fraction is exactly 90%. Neither horizon attains that fraction on its own.
 
-That example illustrates cancellation. In the calculation below I introduce a different error deliberately. I move every quantile up by 0.6 local standard deviations. The simulated Gaussian distributions give me the correct answers, so I can check which parts of the evaluation detect the shift.
+The example illustrates cancellation. The simulation below introduces a different error by shifting every quantile upward by 0.6 local standard deviations. The Gaussian distributions supply the correct quantiles, making it possible to check which parts of the evaluation detect the shift.
 
 ## Define an evaluation row
 
@@ -27,7 +27,7 @@ Here is one possible daily record. The values are illustrative and use a common 
 
 Both forecasts lie above the observation. An indicator records a one for each of them. Check loss will charge the second forecast more for the extra distance.
 
-I’d join the forecasts by issue time, lead, target time and quantile level before computing any averages. If one source missed the wettest week, the remaining cases may be easier. Report how many rows the join dropped and what happened during the missing period.
+A comparison begins by matching forecasts on issue time, lead, target time and quantile level. If one source missed the wettest week, its remaining cases may be easier. The number and timing of the excluded rows then matter as much as the average loss.
 
 For a time series, random train-test shuffling usually does not reproduce the prediction task. Scaling, feature selection, tuning, and coefficient estimation must respect the information available at each origin. Rolling evaluation can incorporate newly observed responses, but that update rule must be the same one the application would permit. [The fixed-feature example]({{ '/2025/09/09/fixed-recurrent-quantile-features/' | relative_url }}) illustrates rolling one-step prediction, not a long forecast from a single origin.
 
@@ -140,7 +140,7 @@ Specify the levels, weights, horizon aggregation, and missing-data rule before f
 
 Marginal quantile scores do not assess the dependence structure of a future trajectory. Two forecasts can have identical quantiles at every horizon while assigning different probabilities to paths or events involving several times. If decisions depend on those features, evaluate the joint forecast as well as its horizon-specific marginals. State which predictive features each diagnostic assesses.
 
-For the daily record above I can now evaluate Wednesday’s threshold. If the question is whether the river stays high on Tuesday **and** Wednesday, I need the probability of a joint event. Two separate daily quantiles leave that question open.
+The daily record above permits an assessment of Wednesday’s threshold. A decision that depends on whether the river stays high on Tuesday **and** Wednesday requires the probability of a joint event. Two separate daily quantiles leave that question open.
 
 ## References
 

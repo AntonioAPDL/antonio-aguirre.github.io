@@ -9,15 +9,15 @@ compact_header: true
 theme: Interval models
 tags: [regression, generalized-bayes, mean-tilted-intervals, time-series]
 description: "A finite grid makes it possible to follow the calculation from a loss on two endpoints to bands for the fitted curves."
-excerpt: "What do the bands around an estimated interval tell me about the next observation?"
+excerpt: "What do the bands around an estimated interval tell the reader about the next observation?"
 math: true
 ---
 
-The dashed green curves in this example enclose 80% of the conditional distribution. The pale blue bands answer a different question. They show how uncertain the fit is about the endpoints on my grid.
+The dashed green curves in this example enclose 80% of the conditional distribution. The pale blue bands answer a different question. They show how uncertain the fit is about the endpoints on the parameter grid.
 
 Imagine tracing a vertical line through the figure at one predictor value. The distance between the two green curves measures spread in the response. The thickness of a blue band describes uncertainty about the location of one boundary. Even with enough data to pin down both boundaries, the responses would still vary.
 
-I’ll use a linear midpoint and a constant half-width. A finite grid lets me add up the mass at every candidate without running a sampler. At the end I’ll return to what changes when the endpoints evolve through time.
+The model uses a linear midpoint and a constant half-width. On a finite grid, the mass at every candidate can be calculated directly. This provides a useful point of comparison for the continuous models in which the two endpoints evolve through time.
 
 <figure>
   <a href="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}"><img src="{{ '/public/images/blog/interval-endpoint-regression.png' | relative_url }}" alt="Simulated regression data with estimated lower and upper endpoint curves, pointwise endpoint uncertainty bands, and known population endpoints." width="1400" height="800" loading="lazy"></a>
@@ -94,11 +94,11 @@ stopifnot(abs(sum(weight) - 1) < 1e-12, all(is.finite(weight)),
 
 Subtracting the largest log weight stabilizes normalization. The second learning rate provides a sensitivity comparison, not a calibration procedure. Small posterior mass at the grid boundary indicates limited concentration at the truncation limits, but does not establish accuracy relative to a continuous posterior. Assess sensitivity to the parameter support and grid resolution before interpreting those comparisons.
 
-Changing the rate from 1 to 0.5 here moves the estimated half-width from about 0.686 to 0.691. There is very little movement in the midpoint coefficients. I wouldn’t infer much about the uncertainty of either endpoint from that agreement. The weights can spread out over the grid while their average barely moves.
+Changing the learning rate from 1 to 0.5 moves the estimated half-width from about 0.686 to 0.691. The midpoint coefficients change very little. Such agreement says little about uncertainty in the endpoints. The weights can spread out over the grid while their average barely moves.
 
 ## Summarize endpoint uncertainty, not response uncertainty
 
-Each parameter value gives two endpoints at every predictor value. We can summarize their marginal generalized-posterior distributions separately. The following calculation uses exact sums over the finite grid, with no Monte Carlo error.
+Each parameter value gives two endpoints at every predictor value. Each endpoint has its own marginal generalized-posterior distribution. The following calculation uses exact sums over the finite grid, with no Monte Carlo error.
 
 ```r
 weighted_quantile <- function(value, weight, probability) {
@@ -170,9 +170,10 @@ dev.off()
 
 <a id="add-tilt-or-dynamics-without-changing-the-interpretation"></a>
 
-## What changes when I tilt the interval or follow it through time?
+## How do tilt and time affect the endpoints?
+{: #what-changes-when-i-tilt-the-interval-or-follow-it-through-time}
 
-With $$m=(a+b)/2$$, I add $$-2c\delta(m-y)$$ to the loss when I want the retained mean to exceed the population mean by a signed amount $$\delta$$. At a regular unrestricted interior solution, differentiating in the midpoint and using the content condition gives
+With $$m=(a+b)/2$$, a signed offset $$\delta$$ in the retained mean corresponds to adding $$-2c\delta(m-y)$$ to the loss. At a regular unrestricted interior solution, differentiating with respect to the midpoint and using the content condition gives
 
 $$
 E[Y\,\mathbf{1}\{a<Y<b\}]=c\{E[Y]+\delta\}.
@@ -182,7 +183,7 @@ Dividing by $$c$$ gives the desired retained mean. The tilt changes the target. 
 
 *Correction, December 14, 2026.* An earlier version reversed the subtraction in the tilt term. The example uses zero tilt, so its calculations and figure are unchanged.
 
-The manuscript allows more general root functions, including fixed nonlinear features and time-varying coefficients. Raw roots can exchange labels, so lower and upper endpoints must be obtained by sorting their values at each predictor, not by sorting regression coefficients. Our positive-half-width restriction avoids that ambiguity by construction.
+The manuscript allows more general root functions, including fixed nonlinear features and time-varying coefficients. Raw roots can exchange labels, so lower and upper endpoints must be obtained by sorting their values at each predictor, not by sorting regression coefficients. The positive-half-width restriction here avoids that ambiguity by construction.
 
 In dynamic models, the augmentation gives a Gaussian conditional update for one root trajectory when the other root and latent scales are held fixed. Jointly, the augmented observation kernel is quartic in the roots, despite the Gaussian state priors. Computation therefore alternates root-specific smoothing updates; the full joint problem is not an ordinary linear-Gaussian filtering problem.
 

@@ -13,7 +13,7 @@ excerpt: "Whitening simplifies the distribution. What happens to the distances i
 math: true
 ---
 
-I can whiten a Gaussian forecast in a few lines of R. The difficulty is that whitening changes the distances I’m about to score.
+Whitening a Gaussian forecast takes only a few lines of R. There is a catch when the quantity of interest is the energy score. Whitening changes the distances that enter the score.
 
 Take two independent coordinates with variances one and four, and put the observation at the forecast mean. For independent standard normals $$Z_1,Z_2$$ the squared distance from a draw to the observation is $$Z_1^2+4Z_2^2$$. After whitening, it’s $$Z_1^2+Z_2^2$$. No single multiplier undoes that change for every draw. A displacement along the second axis has become cheaper relative to one along the first.
 
@@ -43,13 +43,13 @@ $$
 
 The second term is another Gaussian norm because $$X-X' \sim N_d(0,2\Sigma)$$. The difficulty is therefore the same in both terms: compute $$\mathbb E\sqrt{Z^\top Z}$$ for $$Z \sim N_d(m,\Sigma)$$.
 
-An orthogonal rotation preserves the distance. In the eigenbasis of the covariance matrix the squared norm is a sum of independent squared Gaussian coordinates. Their variances are the eigenvalues. The question is whether I can take one common scale outside the square root.
+An orthogonal rotation preserves the distance. In the eigenbasis of the covariance matrix the squared norm is a sum of independent squared Gaussian coordinates. Their variances are the eigenvalues. The question is whether a single scale factor comes out of the square root.
 
 ## Spherical covariance
 
 When $$\Sigma=\sigma^2I_d$$, the noncentral-chi representation is valid. In that case $$\|X-y\|_2/\sigma$$ has noncentrality $$\|\mu-y\|_2/\sigma$$, and $$\|X-X'\|_2/(\sqrt{2}\sigma)$$ is central chi. The closed form can be evaluated through the mean of a noncentral-chi variate, using special functions.
 
-Two equal eigenvalues in the opening example would let me do exactly that. With eigenvalues one and four I have a weighted sum of squares. I’ll keep both weights and compute a one-dimensional integral instead.
+Equal variances in the opening example would allow precisely this simplification. With eigenvalues one and four, the squared distance is a weighted sum of squares. A one-dimensional integral retains both weights.
 
 ## Integral for general covariance
 
@@ -172,9 +172,9 @@ stopifnot(is.finite(score_quad))
 
 The energy score is proper, but in higher dimensions it may be less sensitive to dependence misspecification than analysts expect. Forecasts with different covariance structures can have similar Euclidean-distance behavior. For multivariate forecasting problems where dependence matters, the energy score should often be paired with variogram scores, marginal calibration checks, rank histograms, event-specific scores, or summaries tied to the decision problem.
 
-I’d start debugging with the univariate calculation above. If doubling the standard deviation at the mean fails to double the score, there’s little point in tuning the tolerance of the multivariate integral. Once that test passes, the unequal-variance example is the one I want next. A calculation that silently replaces the covariance by a common scale can pass every spherical check.
+The univariate calculation offers a quick diagnostic. At the forecast mean, doubling the standard deviation must double the score. Once that check passes, the unequal-variance example becomes especially useful. A calculation that silently replaces the covariance by a common scale can pass every spherical check.
 
-In a forecast comparison I’d keep the distance convention fixed across forecasts. A common rescaling chosen in advance can make sense when the coordinates use different units. Whitening each forecast by its own covariance would let each forecaster decide how expensive its own errors are.
+A fair comparison uses the same distance convention for all forecasts. A common rescaling chosen in advance can make sense when the coordinates use different units. Whitening each forecast by its own covariance would let each forecaster decide how expensive its own errors are.
 
 ## References
 

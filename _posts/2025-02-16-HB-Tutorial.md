@@ -14,15 +14,15 @@ excerpt: "Before submitting an array, check that a single task can find its inpu
 math: false
 ---
 
-Before submitting a hundred jobs on Hummingbird, I’d run one task through the batch script. Can it load R, find its input and write a result after my interactive shell is gone?
+A single batch job can answer an important question before a hundred tasks enter the queue. Can the script load R, locate the input and save the result without an interactive shell?
 
-For a first run, use a small input and one CPU. Connect through the endpoint for your allocation, inspect the available partitions, and try the computation on a compute node. Then submit the same small case as a batch job. The array and notebook sections can wait until that job works.
+A small input and one CPU usually suffice for a first run. The example starts with an interactive allocation on a compute node and then submits the same computation as a batch job. The array and notebook sections assume that this small case works.
 
-Use the login node for editing files, submitting jobs and checking status. The partition names and module versions you see when you log in are more useful than a list copied from an older run.
+The login node is suitable for editing scripts, submitting jobs and checking status. The current partition names and module versions are available there and may differ from those recorded for an earlier run.
 
 ## Connect and inspect the current system
 
-The open Hummingbird service has used `hb.ucsc.edu`. Some PI-specific allocations may use different entry points, including Elkhorn-managed resources. Follow the instructions for your allocation and verify the endpoint before building automation around it.
+The open Hummingbird service has used `hb.ucsc.edu`. Some PI-specific allocations may use different entry points, including Elkhorn-managed resources. The instructions for each allocation specify the appropriate endpoint.
 
 After logging in, inspect the live system:
 
@@ -33,7 +33,7 @@ scontrol show partition
 module avail
 ```
 
-These commands report available partitions, their status and limits, and installed modules. Use the output together with the policy for your allocation when specifying resource requests. Save the relevant configuration with the run record so later changes in the cluster environment can be identified.
+These commands report available partitions, their status and limits, and installed modules. Use the output together with the policy for the allocation when specifying resource requests. Save the relevant configuration with the run record so later changes in the cluster environment can be identified.
 
 This discovery step should be repeated when a project is moved to a new allocation or when an old script is reused after a long break. Cluster administrators can change limits, add partitions, retire modules, or redirect specialized resources. A script that was reasonable last year may still run, but it may request resources poorly or rely on software that is no longer the default.
 
@@ -55,7 +55,7 @@ Keep source code under version control. Store job logs separately from results. 
 
 ## Start with an interactive allocation
 
-Use a small interactive job to test paths, package loading, and one reduced example. The exact partition and limits depend on the current system, so adjust after checking `sinfo` and your allocation policy.
+An interactive session provides a quick test of paths, package loading and a reduced example. The partition and resource limits depend on the output of `sinfo` and the allocation policy.
 
 ```bash
 srun --pty --cpus-per-task=1 --mem=4G --time=00:30:00 bash
@@ -79,13 +79,13 @@ module load python
 python --version
 ```
 
-If your work uses user-level environments, create them in your home or project space rather than relying on one fixed module version. Record how the environment was created.
+A user-level environment in the home or project directory can reduce dependence on a particular module version. Its installation commands belong with the project.
 
 ## Use conservative batch scripts
 
-Create the log directory **before** submitting. Slurm needs somewhere to open the output and error files before the first line of your script runs. The directory creation inside the job comes too late for that purpose.
+Slurm opens the output and error files before the batch script runs. A command inside the script that creates the log directory therefore comes too late for those two files.
 
-From the project root, run `mkdir -p logs results`. Save the example below as `fit.sh`. It assumes your project provides `code/run_model.R` and that it accepts the two options shown here. Substitute your own reduced configuration for the first run.
+The example assumes a script named `fit.sh` in the project root and a program at `code/run_model.R` that accepts the two options shown below. Running `mkdir -p logs results` from the project root prepares the directories before submission. For the first run, `config/base.yml` should specify a small test case.
 
 A batch script should request resources supported by measurements of the analysis. Unused memory, CPUs, or wall time can restrict scheduling without improving the calculation. Check that the code actually uses the requested parallelism and that memory requirements are measured at the intended problem size.
 
@@ -177,7 +177,7 @@ hostname
 jupyter lab --no-browser --ip=127.0.0.1 --port=8888
 ```
 
-From your local machine, open an SSH tunnel through the login host to the allocated compute node. Replace `COMPUTE_NODE` with the hostname printed inside the allocation:
+The SSH tunnel starts on the local machine and passes through the login host to the allocated compute node. Here `COMPUTE_NODE` stands for the hostname printed inside the allocation.
 
 ```bash
 ssh -L 8888:COMPUTE_NODE:8888 your_ucsc_id@hb.ucsc.edu
@@ -198,7 +198,7 @@ Do not hard-code private paths, module versions, GPU syntax, or partition names 
 
 Batch scripts need explicit working directories, software environments, inputs, and output paths. An analysis that succeeds in an interactive session may depend on objects in memory, shell initialization, or a graphical display that is unavailable to a scheduled job. Test the exact submission command in a small allocation, with logs and noninteractive plotting enabled, before using an array or a long allocation.
 
-Before increasing the array size, open the result from that first task. Check that the input identifier, dimensions and seed agree with the case you meant to run. A job can exit successfully a hundred times and write the same answer a hundred times if the program never reads its array index.
+A useful final check is to open the first result and compare its input identifier, dimensions and seed with the intended case. A job can exit successfully a hundred times and write the same answer a hundred times if the program never reads its array index.
 
 ## References
 

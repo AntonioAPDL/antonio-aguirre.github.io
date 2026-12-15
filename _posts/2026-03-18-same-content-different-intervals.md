@@ -9,13 +9,13 @@ compact_header: true
 theme: Interval targets
 tags: [intervals, uncertainty, mean-tilted-intervals, r]
 description: "Three ways to place an 80% interval for the same exponential distribution."
-excerpt: "What happens to the average of the observations I keep when I move an interval without changing its probability?"
+excerpt: "How does the average inside an interval change as its endpoints move while its probability stays fixed?"
 math: true
 ---
 
-For an exponential variable with mean one, I can put the entire excluded 20% in the upper tail. I can also leave 10% in each tail. Both intervals contain 80% of the distribution. Which one would I choose if I wanted the observations I kept to average one?
+For an exponential variable with mean one, an interval can exclude the largest 20% of values or leave 10% in each tail. Both intervals contain 80% of the distribution. Does either preserve the average of one among the values it retains?
 
-The shortest interval discards the largest values. Leaving a little probability out on the left lets me bring some of those large values back in. The dotted line in the figure stays put while the average inside the shaded region changes.
+The shortest interval discards the largest values. Excluding a little probability on the left brings some of those large values back in. In the figure the dotted line stays at the population mean while the average inside the shaded region changes.
 
 <figure>
   <a href="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}"><img src="{{ '/public/images/blog/same-content-different-intervals.png' | relative_url }}" alt="Three exponential density panels shading shortest, equal-tailed, and mean-preserving intervals, each containing 80 percent of the distribution." width="1400" height="800" loading="lazy"></a>
@@ -129,11 +129,11 @@ dev.off()
 
 ## Estimation and tolerance confidence
 
-If the distribution were unknown, we would need to estimate the chosen interval from data. That introduces a new question: how variable are its endpoints? A posterior distribution or a sampling calculation can address endpoint uncertainty, but that uncertainty should not be confused with the probability mass between the endpoints.
+With an unknown distribution, the endpoints have to be estimated. How variable are those estimates across samples? This question concerns uncertainty about the boundaries of the interval, a different quantity from the population mass between them.
 
 A tolerance procedure must satisfy a repeated-sampling statement about containing at least the requested population fraction. Estimating a content-0.8 interval or reporting endpoint credible bands does not establish that statement. [The next note]({{ '/2026/07/09/tolerance-intervals/' | relative_url }}) describes the additional calibration requirement and a finite-sample construction.
 
-If I scored these intervals by width alone, the first would win before I drew a single sample. If I cared about keeping the average at one, I’d pick the mean-preserving window. No amount of additional data resolves that choice for me.
+A comparison based on width alone would favor the shortest interval before a single observation had been collected. A requirement that the retained values average one would select the mean-preserving interval. Even complete knowledge of the distribution leaves the choice of criterion open.
 
 ## References
 
