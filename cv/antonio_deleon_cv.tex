@@ -11,6 +11,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\usepackage{lmodern}
 \usepackage[scaled=0.94]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage{microtype}
@@ -81,21 +82,19 @@
 \color{textgray}
 
 \begin{center}
-  {\LARGE\bfseries\color{navy} Antonio De Leon}\\[4pt]
-  Santa Cruz, CA\contactsep
+  {\LARGE\bfseries\color{navy} Antonio de Le\'on}\\[4pt]
   \href{mailto:jaguir26@ucsc.edu}{jaguir26@ucsc.edu}\contactsep
   \href{https://antonio-de-leon.com}{antonio-de-leon.com}\contactsep
-  \href{https://github.com/AntonioAPDL}{github.com/AntonioAPDL}\contactsep
-  \href{https://linkedin.com/in/antonioapdl}{linkedin.com/in/antonioapdl}
+  \href{https://github.com/AntonioAPDL}{github.com/AntonioAPDL}
 \end{center}
 
 \cvsection{Professional Summary}
-Statistics Ph.D. candidate and applied quantitative researcher with experience in probabilistic forecasting, statistical learning, Bayesian computation, and reproducible model evaluation. Builds analytical workflows in Python, R, SQL, and C++ across financial, sensor, image, and environmental data, from data construction through diagnostics, software, and communication.
+Statistician specializing in Bayesian forecasting and time series. I develop methods for combining environmental forecasts and write statistical software in R and C++. My industry work includes financial model evaluation and sensor monitoring in Python and SQL.
 
 \cvsection{Education}
-\educationentry{Ph.D. in Statistics, University of California, Santa Cruz}{Expected December 2026}{GPA: 3.82/4.00; candidacy completed. Research: probabilistic forecasting, model evaluation, and statistical software.}
-\educationentry{M.Sc. in Economic Theory, ITAM}{2018--2020}{GPA: 96.7/100.}
-\educationentry{B.Sc. in Applied Mathematics, ITAM}{2014--2018}{GPA: 97.1/100.}
+\educationentry{Ph.D. in Statistics, University of California, Santa Cruz}{December 2026}{GPA: 3.82/4.00. Research: probabilistic forecasting, model evaluation, and statistical software.}
+\educationentry{M.Sc. in Economic Theory, ITAM}{Jan. 2019--Dec. 2020}{GPA: 96.7/100.}
+\educationentry{B.Sc. in Applied Mathematics, ITAM}{Jan. 2014--Dec. 2018}{GPA: 97.1/100.}
 \textit{Relevant coursework and training:} probability, statistical inference, regression, statistical learning, Bayesian inference, time series, stochastic processes, decision theory, causal inference, and impact evaluation.
 
 \cvsection{Technical and Quantitative Skills}
@@ -105,21 +104,21 @@ Statistics Ph.D. candidate and applied quantitative researcher with experience i
 \textbf{Languages:} Spanish, English, German.
 
 \cvsection{Professional Experience}
-\entry{Delos Financial Technologies, San Rafael, CA (Remote)}{May 2025--Sep. 2025}{Quantitative Researcher (Contract); Python, Git, Bash, C++, AWS, Stan}
+\entry{Delos Financial Technologies, San Rafael, CA (Remote)}{May 2025--Sep. 2025}{Quantitative Researcher; Python, Git, Bash, C++, AWS, Stan}
 \begin{itemize}
   \item Built Python model-evaluation workflows for residual diagnostics, goodness-of-fit analysis, cohort summaries, and backtest review across financial-modeling experiments.
   \item Implemented baseline and extended forecasting specifications, automated AWS experiment runs, and standardized versioned outputs for reproducible model comparison.
 \end{itemize}
 \tightspace
 
-\entry{UCSC Statistics Department, Santa Cruz, CA}{Feb. 2024--Present}{Computer Systems Coordinator; Linux, Bash, Python/R, Networking, User Support}
+\entry{UCSC Statistics Department, Santa Cruz, CA}{2024--2026}{Computer Systems Coordinator; Linux, Bash, Python/R, Networking, User Support}
 \begin{itemize}
-  \item Administer Linux research infrastructure for faculty and graduate students, including software stacks, storage, upgrades, access, and incident response.
-  \item Write automation scripts and documentation for onboarding, resource usage, and reproducible computing; coordinate with central IT on research infrastructure planning.
+  \item Administered Linux research infrastructure for faculty and graduate students, including software stacks, storage, upgrades, access, and incident response.
+  \item Wrote automation scripts and documentation for onboarding, resource usage, and reproducible computing; coordinated with central IT on research infrastructure planning.
 \end{itemize}
 \tightspace
 
-\entry{NeatLeaf Inc., Scotts Valley, CA}{May 2021--Sep. 2022}{Data Analyst; Python, SQL, Git, Bash, Linux, C++, DBeaver}
+\entry{NeatLeaf Inc., Scotts Valley, CA}{May 2022--Sep. 2022}{Data Analyst; Python, SQL, Git, Bash, Linux, C++, DBeaver}
 \begin{itemize}
   \item Built Python and SQL pipelines for greenhouse robot and sensor telemetry used in operational monitoring and downstream analysis.
   \item Analyzed spatiotemporal microclimate anomalies and robot/sensor calibration logs to improve data-quality review and system reliability.
@@ -133,7 +132,7 @@ Statistics Ph.D. candidate and applied quantitative researcher with experience i
 \end{itemize}
 
 \cvsection{Selected Research and Software}
-\projectentry{\href{https://CRAN.R-project.org/package=exdqlm}{exdqlm} -- CRAN R package v1.1.2}{2026}{Software article submitted to the \textit{Journal of Statistical Software}}
+\projectentry{\href{https://cran.r-project.org/web/packages/exdqlm/index.html}{exdqlm} -- CRAN R package v1.1.2}{2026}{Software article submitted to the \textit{Journal of Statistical Software}}
 \begin{itemize}
   \item Co-developed a public package for Bayesian dynamic and static quantile models, including MCMC and variational inference, forecasting, diagnostics, tests, documentation, and reproducible examples.
   \item Added evaluation utilities and selected C++ paths, with R reference implementations for validation and portability.
@@ -143,7 +142,7 @@ Statistics Ph.D. candidate and applied quantitative researcher with experience i
 \projectentry{\href{https://arxiv.org/abs/2609.17579}{Bayesian Quantile Deep Echo State Networks for Nonlinear Time Series}}{2024--Present}{arXiv preprint on nonlinear time-series forecasting}
 \begin{itemize}
   \item Developed probabilistic time-series models using fixed nonlinear recurrent features, regularization, MCMC, and variational inference.
-  \item Designed simulation and rolling held-out studies, including a selected-panel electricity-price forecasting comparison with 42 region/fold evaluations.
+  \item Compared electricity price forecasts across regions and forecast dates using quantile loss and checked for crossing quantiles.
 \end{itemize}
 \tightspace
 
@@ -158,17 +157,21 @@ Statistics Ph.D. candidate and applied quantitative researcher with experience i
 
 \publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2609.17579}{Bayesian Quantile Deep Echo State Networks for Nonlinear Time Series}.}{arXiv preprint on fixed deep-reservoir features, Bayesian quantile regression, MCMC, variational inference, and retrospective forecast comparisons; arXiv:2609.17579.}
 
-\publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2607.26098}{Mean-Tilted Intervals: A Generalized-Bayes Approach to Fixed-Content and Tolerance Intervals}.}{arXiv preprint on MTI fixed-content and tolerance-interval targets, generalized-Bayes computation, and calibrated tolerance actions; arXiv:2607.26098.}
+\publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2607.26098}{Mean-Tilted Intervals: Short Tolerance Intervals}.}{arXiv preprint on MTI fixed-content and tolerance-interval targets, generalized-Bayes computation, and calibrated tolerance actions; arXiv:2607.26098.}
 
 \publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2610.13960}{Mean-Tilted Intervals: Regression and Dynamic Models}.}{arXiv preprint on generalized-Bayes inference for interval endpoints in regression and dynamic state-space models; arXiv:2610.13960.}
 
 \publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2608.11222}{Bayesian Quantile-Based Correction and Synthesis of Hydrologic Products}.}{arXiv preprint; manuscript submitted to \textit{Environmetrics}; arXiv:2608.11222.}
 
-\publication{De Leon, A., \& Lobato, I. N.}{\href{https://doi.org/10.1007/s00181-024-02564-5}{Evidence of non-fundamentalness in OECD capital stocks}.}{\textit{Empirical Economics} 67, 761--772 (2024).}
+\publication{De Leon, A., \& Lobato, I. N.}{\href{https://ideas.repec.org/a/spr/empeco/v67y2024i2d10.1007_s00181-024-02564-5.html}{Evidence of non-fundamentalness in OECD capital stocks}.}{\textit{Empirical Economics} 67, 761--772 (2024).}
+
+\cvsection{Conference Talk}
+\textbf{Bayesian Quantile-Based Correction and Synthesis of River Flow Forecasts}\\
+LACSC-TIES-EnviBayes-EnvrASA 2026, Mexico City, December 2026.
 
 \cvsection{Awards, Teaching, and Service}
 \textbf{Awards:} Best Poster Prize, ISBA 2026 World Meeting; EnviBayes Student Paper Competition Winner, 2026; ISBA 2026 Junior Researcher Travel Award; UC Regents Fellowship, UCSC Statistics, 2021; Baill\`eres Fellowship, ITAM, 2014--2020.\\[1pt]
-\textbf{Teaching and mentoring:} Graduate Student Instructor for \textit{Data Visualization}; Teaching Assistant for \textit{Probability Theory}, \textit{Classical and Bayesian Inference}, \textit{Statistics}, and related courses; ASA DataFest mentor for student teams in modeling, visualization, and presentation.\\[1pt]
+\textbf{Teaching and mentoring:} Instructor for CSE 107 (probability and statistics), Fall 2026, and \textit{Data Visualization}, Spring 2025; Teaching Assistant for \textit{Probability Theory}, \textit{Classical and Bayesian Inference}, \textit{Statistics}, and related courses; ASA DataFest mentor for student teams in modeling, visualization, and presentation.\\[1pt]
 \textbf{Service and training:} TA Wiki maintainer and workshop contributor for Git, GitHub, collaborative documentation, and departmental teaching resources; contributed to an anonymous, IRB-exempt TA Wiki survey and follow-up resource improvements.
 
 \end{document}

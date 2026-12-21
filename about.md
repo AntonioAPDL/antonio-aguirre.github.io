@@ -20,9 +20,8 @@ description: "Background, research focus, teaching, service, and applied experie
     <img src="/files/images/Me.jpg" alt="Antonio De Leon" class="profile-pic">
     <h1 class="page-title">Antonio De Leon</h1>
     <p class="page-lede">
-      I am a Ph.D. candidate in <strong>Statistics</strong> at the
-      <a href="https://engineering.ucsc.edu/departments/statistics/" target="_blank" rel="noopener noreferrer">University of California, Santa Cruz</a>,
-      advised by <a href="https://users.soe.ucsc.edu/~bruno/" target="_blank" rel="noopener noreferrer">Bruno Sansó</a> and
+      I earned my Ph.D. in <strong>Statistics</strong> at the
+      <a href="https://engineering.ucsc.edu/departments/statistics/" target="_blank" rel="noopener noreferrer">University of California, Santa Cruz</a> in December 2026. My advisors were <a href="https://users.soe.ucsc.edu/~bruno/" target="_blank" rel="noopener noreferrer">Bruno Sansó</a> and
       <a href="https://raquel.soe.ucsc.edu/" target="_blank" rel="noopener noreferrer">Raquel Prado</a>.
       I work on Bayesian forecasting, quantile methods, and statistical software, with emphasis on uncertainty
       quantification, approximate and simulation-based inference, and reproducible R/Python workflows.
@@ -36,13 +35,13 @@ description: "Background, research focus, teaching, service, and applied experie
     <h2 class="section-heading">Applied and Professional Experience</h2>
     <ul class="about-list">
       <li>
-        <strong>Computer Systems Coordinator, UCSC Statistics:</strong> Administer Linux research servers and build automation for research workflows (2024–present).
+        <strong>Computer Systems Coordinator, UCSC Statistics:</strong> Managed Linux research servers and wrote scripts for onboarding and resource tracking (2024–2026).
       </li>
       <li>
         <strong>Quantitative Researcher, Delos Financial Technologies:</strong> Built evaluation workflows, automated backtests on AWS, and standardized model diagnostics (2025).
       </li>
       <li>
-        <strong>Data Analyst, NeatLeaf Inc.:</strong> Developed data pipelines and spatiotemporal models for greenhouse telemetry and anomaly detection (2021–2022).
+        <strong>Data Analyst, NeatLeaf Inc.:</strong> Developed data pipelines and spatiotemporal models for greenhouse telemetry and anomaly detection (May–September 2022).
       </li>
       <li>
         <strong>Data Analyst, Banco de México:</strong> Built pipelines for image datasets, anomaly classification models, and forecasting prototypes (2018–2019).
@@ -86,10 +85,10 @@ description: "Background, research focus, teaching, service, and applied experie
     <h2 class="section-heading">Teaching and Mentoring</h2>
     <ul class="about-list">
       <li>
-        <strong>Graduate Student Instructor:</strong> Data Visualization (STAT 80B), Spring 2025.
+        <strong>Instructor:</strong> CSE 107 (probability and statistics), Fall 2026; Data Visualization (STAT 80B), Spring 2025.
       </li>
       <li>
-        <strong>Teaching Assistant:</strong> Supported Probability Theory, Classical and Bayesian Inference, Statistics, and related courses (2021–present).
+        <strong>Teaching Assistant:</strong> Supported Probability Theory, Classical and Bayesian Inference, Statistics, and related courses (2021–2026).
       </li>
       <li>
         <strong>UCSC Statistics TA Resources:</strong> Co-maintain the
@@ -108,11 +107,11 @@ description: "Background, research focus, teaching, service, and applied experie
     <ul class="about-list about-list-disc">
       <li>
         <strong>Ph.D. in Statistics:</strong>
-        <a href="https://engineering.ucsc.edu/departments/statistics/" target="_blank" rel="noopener noreferrer">University of California, Santa Cruz</a> (2021–present, expected 2026)
+        <a href="https://engineering.ucsc.edu/departments/statistics/" target="_blank" rel="noopener noreferrer">University of California, Santa Cruz</a> (2021–2026)
       </li>
       <li>
         <strong>M.Sc. in Economic Theory:</strong>
-        <a href="https://mteoriaeconomica.itam.mx/en/conoce-el-posgrado-teoriaeconomica" target="_blank" rel="noopener noreferrer">Instituto Tecnológico Autónomo de México (ITAM)</a> (2018–2020)
+        <a href="https://mteoriaeconomica.itam.mx/en/conoce-el-posgrado-teoriaeconomica" target="_blank" rel="noopener noreferrer">Instituto Tecnológico Autónomo de México (ITAM)</a> (2019–2020)
       </li>
       <li>
         <strong>B.Sc. in Applied Mathematics:</strong>

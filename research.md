@@ -111,6 +111,15 @@ description: "Research on Bayesian forecasting, quantile modeling, environmental
     </div>
   </section>
 
+  <div class="publication-section" id="mexico-city-2026">
+    <h2>Conference talk</h2>
+    <p><strong>Bayesian Quantile-Based Correction and Synthesis of River Flow Forecasts</strong><br>
+      LACSC-TIES-EnviBayes-EnvrASA 2026, Mexico City, December 2026.</p>
+    <p>I presented a method for correcting river flow forecasts from several sources before combining them.
+      The San Lorenzo River study compares the resulting predictions with observations over a 28-day horizon.
+      <a href="https://arxiv.org/abs/2608.11222">Related paper</a>.</p>
+  </div>
+
   <!-- Selected Publications -->
   <div class="publication-section">
     <h2>Selected Papers &amp; Software</h2>
