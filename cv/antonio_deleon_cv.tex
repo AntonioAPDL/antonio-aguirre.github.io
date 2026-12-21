@@ -7,43 +7,42 @@
   \pdftrailerid{}
 \fi
 
-\usepackage[margin=0.6in]{geometry}
+\usepackage[hmargin=0.58in,vmargin=0.55in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
-\usepackage{lmodern}
-\usepackage[scaled=0.94]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
+\usepackage{charter}
 \usepackage{microtype}
+\linespread{1.08}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{needspace}
 
-\definecolor{navy}{HTML}{12304A}
-\definecolor{textgray}{HTML}{333333}
+\definecolor{navy}{HTML}{161616}
+\definecolor{textgray}{HTML}{161616}
 
 \hypersetup{
   colorlinks=true,
   linkcolor=navy,
   urlcolor=navy,
-  pdftitle={Antonio De Leon CV},
-  pdfauthor={Antonio De Leon},
+  pdftitle={Antonio de León CV},
+  pdfauthor={Antonio de León},
   pdfsubject={Statistics, Quantitative Research, and Data Science}
 }
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlist[itemize]{leftmargin=1.05em, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.05em, itemsep=2pt, topsep=3pt, parsep=0pt, partopsep=0pt}
 \emergencystretch=2em
 \raggedright
 
 \titleformat{\section}
   {\large\bfseries\color{navy}}
   {}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
 \newcommand{\cvsection}[1]{%
   \Needspace{4\baselineskip}%
@@ -53,55 +52,44 @@
 \newcommand{\entry}[3]{%
   \Needspace{5\baselineskip}%
   \textbf{#1} \hfill #2\\
-  \textit{#3}\\[-2pt]
+  \textit{#3}\par
 }
 
 \newcommand{\projectentry}[3]{%
   \Needspace{5\baselineskip}%
   \textbf{#1} \hfill #2\\
-  \textit{#3}\\[-2pt]
+  \textit{#3}\par
 }
 
 \newcommand{\educationentry}[3]{%
   \Needspace{2\baselineskip}%
   \textbf{#1} \hfill #2\\
-  #3\\[-1pt]
+  #3\par\smallskip
 }
 
 \newcommand{\publication}[3]{%
   \Needspace{3\baselineskip}%
-  \textbf{#1}\\
-  \textit{#2}\\
-  #3\\[1pt]
+  \hangindent=1.2em #1 \textit{#2} #3\par\smallskip
 }
 
-\newcommand{\contactsep}{\enspace\textbar\enspace}
+\newcommand{\contactsep}{\enspace\textperiodcentered\enspace}
 \newcommand{\tightspace}{\vspace{1pt}}
 
 \begin{document}
 \color{textgray}
 
-\begin{center}
-  {\LARGE\bfseries\color{navy} Antonio de Le\'on}\\[4pt]
+{\centering
+  {\fontsize{25}{28}\selectfont\color{navy} Antonio de Le\'on}\\[4pt]
   \href{mailto:jaguir26@ucsc.edu}{jaguir26@ucsc.edu}\contactsep
   \href{https://antonio-de-leon.com}{antonio-de-leon.com}\contactsep
   \href{https://github.com/AntonioAPDL}{github.com/AntonioAPDL}
-\end{center}
-
-\cvsection{Professional Summary}
-Statistician specializing in Bayesian forecasting and time series. I develop methods for combining environmental forecasts and write statistical software in R and C++. My industry work includes financial model evaluation and sensor monitoring in Python and SQL.
+\par}
 
 \cvsection{Education}
-\educationentry{Ph.D. in Statistics, University of California, Santa Cruz}{December 2026}{GPA: 3.82/4.00. Research: probabilistic forecasting, model evaluation, and statistical software.}
-\educationentry{M.Sc. in Economic Theory, ITAM}{Jan. 2019--Dec. 2020}{GPA: 96.7/100.}
+\educationentry{Ph.D. in Statistics, University of California, Santa Cruz}{December 2026}{Advisors: Raquel Prado and Bruno Sans\'o. GPA: 3.82/4.00. Research: probabilistic forecasting, model evaluation, and statistical software.}
+\educationentry{M.Sc. in Economic Theory, Instituto Tecnológico Autónomo de México (ITAM)}{Jan. 2019--Dec. 2020}{GPA: 96.7/100.}
 \educationentry{B.Sc. in Applied Mathematics, ITAM}{Jan. 2014--Dec. 2018}{GPA: 97.1/100.}
 \textit{Relevant coursework and training:} probability, statistical inference, regression, statistical learning, Bayesian inference, time series, stochastic processes, decision theory, causal inference, and impact evaluation.
-
-\cvsection{Technical and Quantitative Skills}
-\textbf{Programming:} Python, R, SQL, C++, Bash, Git, LaTeX.\\
-\textbf{Statistical and machine-learning methods:} probability, regression, Bayesian inference, time-series and state-space models, statistical learning, Monte Carlo methods, variational inference, experimental design, causal inference and impact-evaluation training, model diagnostics, calibration, and proper scoring.\\
-\textbf{Systems and tools:} Linux, AWS (EC2, EMR, S3), Stan, Rcpp, CRAN, GitHub Actions, Tableau, DBeaver.\\
-\textbf{Languages:} Spanish, English, German.
 
 \cvsection{Professional Experience}
 \entry{Delos Financial Technologies, San Rafael, CA (Remote)}{May 2025--Sep. 2025}{Quantitative Researcher; Python, Git, Bash, C++, AWS, Stan}
@@ -131,47 +119,58 @@ Statistician specializing in Bayesian forecasting and time series. I develop met
   \item Developed anomaly-classification diagnostics and financial-volume forecasting prototypes for operational planning and review.
 \end{itemize}
 
-\cvsection{Selected Research and Software}
+\cvsection{Technical and Quantitative Skills}
+\textbf{Programming:} Python, R, SQL, C++, Bash, Git, LaTeX.\\
+\textbf{Statistical and machine-learning methods:} probability, regression, Bayesian inference, time-series and state-space models, statistical learning, Monte Carlo methods, variational inference, experimental design, causal inference and impact-evaluation training, model diagnostics, calibration, and proper scoring.\\
+\textbf{Systems and tools:} Linux, AWS (EC2, EMR, S3), Stan, Rcpp, CRAN, GitHub Actions, Tableau, DBeaver.\\
+\textbf{Training:} SISG, SISMID, causal inference with R.\\
+\textbf{Languages:} Spanish, English, German.
+
+
+\newpage
+\linespread{1.06}\selectfont
+\cvsection{Research and Software}
 \projectentry{\href{https://cran.r-project.org/web/packages/exdqlm/index.html}{exdqlm} -- CRAN R package v1.1.2}{2026}{Software article submitted to the \textit{Journal of Statistical Software}}
 \begin{itemize}
   \item Co-developed a public package for Bayesian dynamic and static quantile models, including MCMC and variational inference, forecasting, diagnostics, tests, documentation, and reproducible examples.
-  \item Added evaluation utilities and selected C++ paths, with R reference implementations for validation and portability.
+  \item Implemented model evaluation tools and checked C++ routines against reference implementations in R.
 \end{itemize}
 \tightspace
 
 \projectentry{\href{https://arxiv.org/abs/2609.17579}{Bayesian Quantile Deep Echo State Networks for Nonlinear Time Series}}{2024--Present}{arXiv preprint on nonlinear time-series forecasting}
 \begin{itemize}
   \item Developed probabilistic time-series models using fixed nonlinear recurrent features, regularization, MCMC, and variational inference.
-  \item Compared electricity price forecasts across regions and forecast dates using quantile loss and checked for crossing quantiles.
+  \item Compared electricity price forecasts across regions and forecast dates using quantile loss. Measured how often estimated quantiles crossed.
 \end{itemize}
 \tightspace
 
 \projectentry{Bayesian Quantile-Based Correction and Synthesis of Hydrologic Products}{2021--Present}{arXiv preprint; manuscript submitted to \textit{Environmetrics}}
 \begin{itemize}
   \item Integrated USGS observations, retrospective products, ensemble forecasts, and covariates from multiple agencies into origin-specific, version-consistent datasets.
-  \item Evaluated probabilistic forecasts across five origins and seven fitted quantile levels using CRPS and quantile loss, keeping post-origin observations reserved for verification.
+  \item Evaluated San Lorenzo River forecasts at five forecast dates and seven quantile levels. Compared models using the continuous ranked probability score (CRPS) and quantile loss on observations withheld at each date.
 \end{itemize}
 
-\cvsection{Selected Publications}
-\publication{De Leon, A., Barata, R., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2607.22760}{\texttt{exdqlm}: An R Package for Estimation and Analysis of Flexible Dynamic Quantile Linear Models}.}{Submitted to the \textit{Journal of Statistical Software}; CRAN R package v1.1.2; arXiv:2607.22760.}
+\cvsection{Publications and Preprints}
+\publication{de Le\'on, A., Barata, R., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2607.22760}{exdqlm: An R Package for Estimation and Analysis of Flexible Dynamic Quantile Linear Models}.}{Submitted to the \textit{Journal of Statistical Software}; arXiv:2607.22760.}
 
-\publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2609.17579}{Bayesian Quantile Deep Echo State Networks for Nonlinear Time Series}.}{arXiv preprint on fixed deep-reservoir features, Bayesian quantile regression, MCMC, variational inference, and retrospective forecast comparisons; arXiv:2609.17579.}
+\publication{de Le\'on, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2609.17579}{Bayesian Quantile Deep Echo State Networks for Nonlinear Time Series}.}{arXiv:2609.17579.}
 
-\publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2607.26098}{Mean-Tilted Intervals: Short Tolerance Intervals}.}{arXiv preprint on MTI fixed-content and tolerance-interval targets, generalized-Bayes computation, and calibrated tolerance actions; arXiv:2607.26098.}
+\publication{de Le\'on, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2607.26098}{Mean-Tilted Intervals: Short Tolerance Intervals}.}{arXiv:2607.26098.}
 
-\publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2610.13960}{Mean-Tilted Intervals: Regression and Dynamic Models}.}{arXiv preprint on generalized-Bayes inference for interval endpoints in regression and dynamic state-space models; arXiv:2610.13960.}
+\publication{de Le\'on, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2610.13960}{Mean-Tilted Intervals: Regression and Dynamic Models}.}{arXiv:2610.13960.}
 
-\publication{De Leon, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2608.11222}{Bayesian Quantile-Based Correction and Synthesis of Hydrologic Products}.}{arXiv preprint; manuscript submitted to \textit{Environmetrics}; arXiv:2608.11222.}
+\publication{de Le\'on, A., Prado, R., \& Sans\'o, B.}{\href{https://arxiv.org/abs/2608.11222}{Bayesian Quantile-Based Correction and Synthesis of Hydrologic Products}.}{Submitted to \textit{Environmetrics}; arXiv:2608.11222.}
 
-\publication{De Leon, A., \& Lobato, I. N.}{\href{https://ideas.repec.org/a/spr/empeco/v67y2024i2d10.1007_s00181-024-02564-5.html}{Evidence of non-fundamentalness in OECD capital stocks}.}{\textit{Empirical Economics} 67, 761--772 (2024).}
+\publication{de Le\'on, A., \& Lobato, I. N.}{\href{https://ideas.repec.org/a/spr/empeco/v67y2024i2d10.1007_s00181-024-02564-5.html}{Evidence of non-fundamentalness in OECD capital stocks}.}{\textit{Empirical Economics} 67, 761--772 (2024).}
 
-\cvsection{Conference Talk}
+\cvsection{Conference Presentations}
 \textbf{Bayesian Quantile-Based Correction and Synthesis of River Flow Forecasts}\\
-LACSC-TIES-EnviBayes-EnvrASA 2026, Mexico City, December 2026.
-
+Talk, LACSC-TIES-EnviBayes-EnvrASA, Mexico City, December 2026.\par\smallskip
+\textbf{Bayesian Quantile-Based Correction and Synthesis of Climate Products}\\
+Poster, ISBA World Meeting, Nagoya, Japan, July 1, 2026.
 \cvsection{Awards, Teaching, and Service}
-\textbf{Awards:} Best Poster Prize, ISBA 2026 World Meeting; EnviBayes Student Paper Competition Winner, 2026; ISBA 2026 Junior Researcher Travel Award; UC Regents Fellowship, UCSC Statistics, 2021; Baill\`eres Fellowship, ITAM, 2014--2020.\\[1pt]
-\textbf{Teaching and mentoring:} Instructor for CSE 107 (probability and statistics), Fall 2026, and \textit{Data Visualization}, Spring 2025; Teaching Assistant for \textit{Probability Theory}, \textit{Classical and Bayesian Inference}, \textit{Statistics}, and related courses; ASA DataFest mentor for student teams in modeling, visualization, and presentation.\\[1pt]
+\textbf{Awards:} Best Poster Prize, ISBA 2026 World Meeting; EnviBayes Student Paper Competition Winner, 2026; ISBA 2026 Junior Researcher Travel Award; UCSC Statistics Conference Travel Award, 2026; UCSC Summer Research Fellowship, 2024; TLC Graduate Pedagogy Fellowship Certificate, 2023--2024; UC Regents Fellowship, UCSC Statistics, 2021; Baill\`eres Fellowship, ITAM, 2014--2020.\par\medskip
+\textbf{Teaching and mentoring:} Instructor for CSE 107 (probability and statistics), Fall 2026 (approximately 150 students), and \textit{Data Visualization} (STAT 80B), Spring 2025; Teaching Assistant for \textit{Probability Theory} (STAT 131), \textit{Classical and Bayesian Inference} (STAT 132), \textit{Statistics} (STAT 5), and related courses; ASA DataFest mentor in Fresno (April 2023) for student teams in modeling, visualization, and presentation.\par\medskip
 \textbf{Service and training:} TA Wiki maintainer and workshop contributor for Git, GitHub, collaborative documentation, and departmental teaching resources; contributed to an anonymous, IRB-exempt TA Wiki survey and follow-up resource improvements.
 
 \end{document}
