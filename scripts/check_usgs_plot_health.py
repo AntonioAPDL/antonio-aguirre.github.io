@@ -12,12 +12,13 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+import re
 from pathlib import Path
 from typing import Any
 
 
-DEFAULT_USGS_URL = "https://waterservices.usgs.gov/nwis/iv/"
+DEFAULT_USGS_URL = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items"
 
 
 def parse_time(value: Any) -> datetime | None:
@@ -87,7 +88,7 @@ def normalize_units(value: Any) -> str:
     text = str(value or "").strip().lower()
     text = text.replace("³", "3").replace("^3", "3")
     text = " ".join(text.replace("\u00a0", " ").split())
-    if text in {"ft3/s", "ft3 s-1", "ft3s-1", "cfs"}:
+    if text in {"ft3/s", "ft3 s-1", "ft3s-1", "cfs", "cubic feet per second"}:
         return "cfs"
     if text in {"ft", "feet"}:
         return "ft"
@@ -95,47 +96,77 @@ def normalize_units(value: Any) -> str:
 
 
 def usgs_url(site: str, parameter: str, period: str) -> str:
-    query = urllib.parse.urlencode(
-        {
-            "format": "json",
-            "sites": site,
-            "parameterCd": parameter,
-            "period": period,
-            "siteStatus": "all",
-        }
-    )
+    match = re.fullmatch(r"P(\d+)D", period)
+    if not match or int(match[1]) <= 0:
+        raise ValueError("USGS period must be a positive number of days")
+    end = datetime.now(timezone.utc)
+    start = end - timedelta(days=int(match[1]))
+    query = urllib.parse.urlencode({
+        "monitoring_location_id": f"USGS-{site}",
+        "parameter_code": parameter,
+        "datetime": f"{start.isoformat().replace('+00:00', 'Z')}/{end.isoformat().replace('+00:00', 'Z')}",
+        "limit": 10000,
+        "f": "json",
+    })
     return f"{DEFAULT_USGS_URL}?{query}"
 
 
-def check_usgs(args: argparse.Namespace, errors: list[str]) -> None:
-    url = usgs_url(args.site, args.parameter, args.period)
-    data = fetch_json(url, timeout_sec=args.timeout_sec, retries=args.retries)
-    series_list = ((data.get("value") or {}).get("timeSeries") or [])
-    if not series_list:
-        errors.append("USGS payload has no timeSeries entries")
-        return
-    series = series_list[0]
-    values = (((series.get("values") or [{}])[0]).get("value") or [])
-    points: list[tuple[datetime, float]] = []
-    for row in values:
-        stamp = parse_time(row.get("dateTime"))
+def observation_pages(url: str, timeout_sec: int, retries: int) -> list[dict[str, Any]]:
+    visited: set[str] = set()
+    features: list[dict[str, Any]] = []
+    while url:
+        if url in visited or len(visited) >= 100:
+            raise ValueError("USGS pagination repeated or exceeded the page limit")
+        visited.add(url)
+        data = fetch_json(url, timeout_sec=timeout_sec, retries=retries)
+        batch = data.get("features")
+        if not isinstance(batch, list):
+            raise ValueError("USGS features missing")
+        features.extend(batch)
+        next_link = next((link for link in data.get("links", []) if link.get("rel") == "next"), None)
+        if not next_link:
+            break
+        url = urllib.parse.urljoin(url, next_link["href"])
+        if url.split("?", 1)[0] != DEFAULT_USGS_URL:
+            raise ValueError("Unexpected USGS pagination URL")
+    return features
+
+
+def extract_observations(features: list[dict[str, Any]], site: str, parameter: str):
+    expected = "ft" if parameter == "00065" else "cfs"
+    series_ids = set()
+    by_time = {}
+    for feature in features:
+        row = feature.get("properties") or {}
+        if row.get("monitoring_location_id") != f"USGS-{site}" or row.get("parameter_code") != parameter:
+            continue
+        series_id = row.get("time_series_id")
+        if not series_id or normalize_units(row.get("unit_of_measure")) != expected:
+            raise ValueError("USGS time series identifier or units do not match")
+        series_ids.add(series_id)
+        stamp = parse_time(row.get("time"))
         try:
             value = float(row.get("value"))
         except (TypeError, ValueError):
             continue
         if stamp is None or not math.isfinite(value):
             continue
-        points.append((stamp, value))
-    points.sort(key=lambda item: item[0])
-    if not points:
-        errors.append("USGS payload has no numeric observations")
-        return
+        if stamp in by_time and by_time[stamp] != value:
+            raise ValueError("Conflicting USGS values at the same timestamp")
+        by_time[stamp] = value
+    if len(series_ids) != 1 or not by_time:
+        raise ValueError("Expected one USGS time series with numeric observations")
+    return sorted(by_time.items()), expected
 
-    variable = series.get("variable") or {}
-    unit = normalize_units((variable.get("unit") or {}).get("unitCode"))
-    expected = "ft" if args.parameter == "00065" else "cfs"
-    if unit != expected:
-        errors.append(f"USGS unit mismatch: expected {expected}, found {unit or 'unknown'}")
+
+def check_usgs(args: argparse.Namespace, errors: list[str]) -> None:
+    try:
+        url = usgs_url(args.site, args.parameter, args.period)
+        features = observation_pages(url, args.timeout_sec, args.retries)
+        points, unit = extract_observations(features, args.site, args.parameter)
+    except (RuntimeError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"USGS observations unavailable: {exc}")
+        return
 
     last_stamp, last_value = points[-1]
     last_age = age_hours(last_stamp)

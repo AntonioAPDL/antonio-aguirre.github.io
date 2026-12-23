@@ -18,7 +18,7 @@
     observationStaleHours: 6,
     forecastStaleHours: 36
   };
-  const ENDPOINT_BASE = 'https://waterservices.usgs.gov/nwis/iv/';
+  const ENDPOINT_BASE = 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items';
   const MAX_BACKOFF_MS = 60 * 60 * 1000;
   const MIN_CACHE_AGE_MS = 30 * 60 * 1000;
   const STORAGE_VERSION = 4;
@@ -103,7 +103,7 @@
     const normalized = String(unitCode).trim().toLowerCase();
     if (normalized === 'ft3/s' || normalized === 'ft^3/s' || normalized === 'ft³/s' ||
         normalized === 'ft3 s-1' || normalized === 'ft³ s-1' || normalized === 'ft3s-1' ||
-        normalized === 'cfs') {
+        normalized === 'cfs' || normalized === 'cubic feet per second') {
       return 'cfs';
     }
     if (normalized === 'm3/s' || normalized === 'm^3/s' || normalized === 'm³/s' ||
@@ -111,7 +111,7 @@
         normalized === 'm3s-1' || normalized === 'cms') {
       return 'cms';
     }
-    if (normalized === 'ft') {
+    if (normalized === 'ft' || normalized === 'feet') {
       return 'ft';
     }
     return unitCode;
@@ -730,12 +730,16 @@
   }
 
   function buildUrl(config) {
+    const days = /^P(\d+)D$/.exec(config.period);
+    if (!days || Number(days[1]) <= 0) throw createError('schema', 'Unsupported USGS period.');
+    const end = new Date();
+    const start = new Date(end.getTime() - Number(days[1]) * 86400000);
     const params = new URLSearchParams({
-      format: 'json',
-      sites: config.siteId,
-      parameterCd: config.parameterCd,
-      period: config.period,
-      siteStatus: 'all'
+      monitoring_location_id: `USGS-${config.siteId}`,
+      parameter_code: config.parameterCd,
+      datetime: `${start.toISOString()}/${end.toISOString()}`,
+      limit: '10000',
+      f: 'json'
     });
     return `${ENDPOINT_BASE}?${params.toString()}`;
   }
@@ -751,36 +755,61 @@
     }
   }
 
-  function extractSeries(json) {
-    const series = json && json.value && Array.isArray(json.value.timeSeries)
-      ? json.value.timeSeries[0]
-      : null;
-    if (!series) {
-      throw createError('schema', 'Unexpected response format (missing timeSeries).');
+  function extractSeries(features, config) {
+    const seriesIds = new Set();
+    const byTime = new Map();
+    const expectedUnits = config.parameterCd === '00065' ? 'ft' : 'cfs';
+    for (const feature of features) {
+      const row = feature && feature.properties;
+      if (!row || row.monitoring_location_id !== `USGS-${config.siteId}` ||
+          row.parameter_code !== config.parameterCd) continue;
+      if (!row.time_series_id || normalizeUnits(row.unit_of_measure) !== expectedUnits) {
+        throw createError('schema', 'USGS time series identifier or units do not match.');
+      }
+      seriesIds.add(row.time_series_id);
+      if (row.value == null || String(row.value).trim() === '') continue;
+      const numeric = Number(row.value);
+      const stamp = Date.parse(row.time);
+      if (!Number.isFinite(numeric) || !Number.isFinite(stamp)) continue;
+      if (byTime.has(stamp) && byTime.get(stamp) !== numeric) {
+        throw createError('schema', 'Conflicting USGS values at the same timestamp.');
+      }
+      byTime.set(stamp, numeric);
     }
-    const values = series.values && series.values[0] && series.values[0].value;
-    if (!Array.isArray(values) || !values.length) {
-      throw createError('schema', 'No observations available for the requested period.');
+    if (seriesIds.size !== 1 || !byTime.size) {
+      throw createError('schema', 'Expected one USGS time series with numeric observations.');
     }
-    const points = values
-      .map((point) => {
-        const numeric = parseFloat(point.value);
-        if (!Number.isFinite(numeric)) return null;
-        const timestamp = new Date(point.dateTime);
-        if (Number.isNaN(timestamp.getTime())) return null;
-        return {
-          x: timestamp,
-          y: numeric
-        };
-      })
-      .filter(Boolean)
+    const points = Array.from(byTime, ([stamp, value]) => ({ x: new Date(stamp), y: value }))
       .sort((a, b) => a.x - b.x);
+    return { points, units: expectedUnits };
+  }
 
-    if (!points.length) {
-      throw createError('schema', 'No numeric values available.');
+  async function fetchObservationPages(config, signal, classifyStatus) {
+    let url = buildUrl(config);
+    const features = [];
+    const visited = new Set();
+    while (url) {
+      if (visited.has(url) || visited.size >= 100) {
+        throw createError('schema', 'USGS pagination repeated or exceeded the page limit.');
+      }
+      visited.add(url);
+      const response = await fetch(url, { cache: 'no-store', signal });
+      if (!response.ok) throw createError(classifyStatus(response.status),
+        `USGS request failed (${response.status})`, response.status);
+      let payload;
+      try { payload = await response.json(); }
+      catch (err) { throw createError('parse', 'Unexpected response format (JSON).'); }
+      if (!Array.isArray(payload?.features)) throw createError('schema', 'USGS features missing.');
+      features.push(...payload.features);
+      const next = payload.links?.find((link) => link.rel === 'next');
+      if (!next) break;
+      const target = new URL(next.href, url);
+      if (`${target.origin}${target.pathname}` !== ENDPOINT_BASE) {
+        throw createError('schema', 'Unexpected USGS pagination URL.');
+      }
+      url = target.href;
     }
-
-    return { series, points };
+    return extractSeries(features, config);
   }
 
   function buildLayout(yTitle, colors, yOptions, shapes, annotations, xRange) {
@@ -1573,7 +1602,9 @@
     }
 
     handleError(error) {
-      const warning = this.buildWarning(error);
+      const warning = this.buildWarning(error) + (this.config.forecastUrl
+        ? ' The NOAA Big Trees guidance link remains available below.' : '') +
+        (this.lastSuccess ? ' Previously displayed observations are cached, not a live update.' : '');
       const lastRefresh = this.lastSuccess ? this.lastSuccess.lastRefresh : null;
       const lastObs = this.lastSuccess ? this.lastSuccess.lastObs : null;
       this.setStatus({ lastRefresh, lastObs, warning });
@@ -1691,26 +1722,9 @@
       this.abortController = controller;
 
       try {
-        const response = await fetch(buildUrl(this.config), {
-          cache: 'no-store',
-          signal: controller.signal
-        });
-
-        if (!response.ok) {
-          const kind = this.classifyHttpStatus(response.status);
-          throw createError(kind, `USGS request failed (${response.status})`, response.status);
-        }
-
-        let payload = null;
-        try {
-          payload = await response.json();
-        } catch (err) {
-          throw createError('parse', 'Unexpected response format (JSON).');
-        }
-
-        const { series, points } = extractSeries(payload);
-        const siteName = series.sourceInfo && series.sourceInfo.siteName;
-        const units = series.variable && series.variable.unit && series.variable.unit.unitCode;
+        const { points, units } = await fetchObservationPages(
+          this.config, controller.signal, (status) => this.classifyHttpStatus(status));
+        const siteName = this.config.title || `USGS ${this.config.siteId}`;
         const lastObs = points[points.length - 1].x;
         const lastRefresh = new Date();
         const forecastResult = await this.fetchForecastPayload(controller.signal);
