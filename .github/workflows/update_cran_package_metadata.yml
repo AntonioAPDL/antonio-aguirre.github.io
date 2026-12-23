@@ -28,6 +28,9 @@ jobs:
           git checkout main
           git reset --hard origin/main
 
+      - name: Test CRAN metadata updater
+        run: python3 -m unittest discover -s tests -p test_update_cran_package_metadata.py
+
       - name: Update CRAN metadata
         run: python3 scripts/update_cran_package_metadata.py
 

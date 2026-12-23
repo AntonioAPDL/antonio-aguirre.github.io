@@ -93,8 +93,32 @@ async function main() {
           page.on('pageerror', (error) => errors.push(error.message));
           const data = makeDemoData(scenario);
           await page.addInitScript((theme) => localStorage.setItem('theme', theme), theme);
-          await page.route('https://waterservices.usgs.gov/**', (route) =>
-            route.fulfill({ json: data.usgs }));
+          const features = data.usgs.value.timeSeries[0].values[0].value.map((row) => ({
+            type: 'Feature', properties: {
+              monitoring_location_id: 'USGS-11160500', parameter_code: '00060',
+              time_series_id: 'test-series', unit_of_measure: 'ft3/s',
+              time: row.dateTime, value: row.value
+            }
+          }));
+          const midpoint = Math.floor(features.length / 2);
+          let observationPages = 0;
+          await page.route('https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?**', (route) => {
+            const url = new URL(route.request().url());
+            observationPages++;
+            assert.equal(url.searchParams.get('monitoring_location_id'), 'USGS-11160500');
+            assert.equal(url.searchParams.get('parameter_code'), '00060');
+            assert.ok(url.searchParams.get('datetime').includes('/'));
+            const second = url.searchParams.has('offset');
+            url.searchParams.set('offset', String(midpoint));
+            return route.fulfill({ json: {
+              type: 'FeatureCollection',
+              features: second ? [...features.slice(midpoint), features[0]] :
+                [...features.slice(0, midpoint), { ...features[0], properties: {
+                  ...features[0].properties, value: null
+                } }],
+              links: second ? [] : [{ rel: 'next', href: url.href }]
+            } });
+          });
           await page.route('**/big_trees_latest.json*', (route) => route.fulfill({ json: data.flow }));
           await page.route('**/gefs_big_trees_latest.json*', (route) => route.fulfill({ json: data.gefs }));
           await page.route('**/climate_daily_ppt_soil.csv*', (route) => route.fulfill({
@@ -108,6 +132,7 @@ async function main() {
             return route.fulfill({ response });
           });
           await page.goto(`${baseUrl}/demos/`, { waitUntil: 'networkidle' });
+          assert.equal(observationPages, 2, 'Both observation pages must be requested');
           await page.waitForFunction((selectors) => selectors.every((selector) => {
             const plot = document.querySelector(selector);
             return plot && plot._fullLayout && plot.data?.length;
@@ -181,6 +206,23 @@ async function main() {
         }
       }
     }
+
+    // A cold observation outage must not claim a live observation refresh.
+    const failedContext = await browser.newContext();
+    const failedPage = await failedContext.newPage();
+    await failedPage.route('https://api.waterdata.usgs.gov/**', (route) =>
+      route.fulfill({ status: 503, json: {} }));
+    await failedPage.route('https://antonio-de-leon.com/public/**', async (route) => {
+      const url = new URL(route.request().url());
+      return route.fulfill({ response: await failedPage.request.get(`${baseUrl}${url.pathname}`) });
+    });
+    await failedPage.goto(`${baseUrl}/demos/`, { waitUntil: 'domcontentloaded' });
+    await failedPage.waitForFunction(() =>
+      document.querySelector('.usgs-iv-plot .plot-status').textContent.includes('NOAA Big Trees guidance'));
+    assert.ok(await failedPage.getByRole('link', { name: 'NOAA Big Trees guidance' }).isVisible());
+    assert.equal(await failedPage.locator('.usgs-iv-plot .plot-status').textContent()
+      .then((status) => status.includes('Updated:')), false);
+    await failedContext.close();
 
     // Confirm the reference-window escape hatch on the actual pinned Plotly release.
     const page = await browser.newPage();

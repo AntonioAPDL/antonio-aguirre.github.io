@@ -85,23 +85,23 @@ def render_yaml(metadata: dict[str, str]) -> str:
     )
 
 
+# This macro is independent of prose, URLs, and publication titles.
+CV_VERSION_MACRO = re.compile(
+    r"(?m)^(\\newcommand\{\\exdqlmversion\}\{)\d+(?:\.\d+)*(\}[ \t]*)$"
+)
+
+
 def update_cv_text(text: str, version: str) -> str:
-    text, software_count = re.subn(
-        r"(\\projectentry\{\\href\{https://CRAN\.R-project\.org/package=exdqlm\}\{exdqlm\} -- CRAN R package v)\d+(?:\.\d+)*",
-        rf"\g<1>{version}",
+    if not re.fullmatch(r"\d+(?:\.\d+)*", version):
+        raise RuntimeError("Invalid exdqlm version.")
+    text, count = CV_VERSION_MACRO.subn(
+        lambda match: match[1] + version + match[2],
         text,
     )
-    text, publication_count = re.subn(
-        r"(Submitted to the \\textit\{Journal of Statistical Software\}; CRAN R package v)\d+(?:\.\d+)*",
-        rf"\g<1>{version}",
-        text,
-    )
-
-    if software_count != 1:
-        raise RuntimeError(f"Expected one CV research-software version line; found {software_count}.")
-    if publication_count != 1:
-        raise RuntimeError(f"Expected one CV publication version line; found {publication_count}.")
-
+    if count != 1:
+        raise RuntimeError(f"Expected one CV exdqlm version macro; found {count}.")
+    if len(re.findall(r"\\exdqlmversion(?![A-Za-z])", text)) != 2:
+        raise RuntimeError("Expected one CV exdqlm version macro definition and one use.")
     return text
 
 
@@ -127,19 +127,26 @@ def main() -> int:
         action="store_true",
         help="Exit nonzero if generated metadata or CV text would change.",
     )
+    parser.add_argument(
+        "--description-file",
+        type=Path,
+        help="Read a local CRAN DESCRIPTION fixture instead of the network.",
+    )
     args = parser.parse_args()
 
-    metadata = parse_cran_description(fetch_text(DESCRIPTION_URL))
-    changed = False
-
-    changed |= write_if_changed(DATA_PATH, render_yaml(metadata), check=args.check)
-
-    cv_text = CV_PATH.read_text(encoding="utf-8")
-    changed |= write_if_changed(
-        CV_PATH,
-        update_cv_text(cv_text, metadata["version"]),
-        check=args.check,
+    description = (
+        args.description_file.read_text(encoding="utf-8")
+        if args.description_file is not None
+        else fetch_text(DESCRIPTION_URL)
     )
+    metadata = parse_cran_description(description)
+
+    # Prepare both outputs before any write. A missing or duplicated CV
+    # marker cannot leave YAML updated while the CV still has the old version.
+    yaml_text = render_yaml(metadata)
+    cv_text = update_cv_text(CV_PATH.read_text(encoding="utf-8"), metadata["version"])
+    changed = write_if_changed(DATA_PATH, yaml_text, check=args.check)
+    changed |= write_if_changed(CV_PATH, cv_text, check=args.check)
 
     if args.check and changed:
         return 1

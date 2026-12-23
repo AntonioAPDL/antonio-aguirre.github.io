@@ -35,7 +35,13 @@ function renderFlow(scale, scenario, overrides = {}) {
     updateAriaLabel() {}, setLoadedState() {}, setStatus() {}
   };
   api.UsgsIvPlot.prototype.renderPlot.call(plot, {
-    points: api.extractSeries(data.usgs).points,
+    points: api.extractSeries(data.usgs.value.timeSeries[0].values[0].value.map(row => ({
+      properties: {
+        monitoring_location_id: 'USGS-11160500', parameter_code: '00060',
+        time_series_id: 'test-series', unit_of_measure: 'ft^3/s',
+        time: row.dateTime, value: row.value
+      }
+    })), { siteId: '11160500', parameterCd: '00060' }).points,
     siteName: 'Big Trees', units: 'cfs', lastObs: data.init, lastRefresh: data.init,
     forecastPayload: data.flow
   });
@@ -214,4 +220,33 @@ test('production page has no hard or reference range and keeps log1p as default'
   assert.match(html, /data-flood-minor-cfs="7402\.38"/);
   assert.match(html, /data-flood-major-cfs="14895\.73"/);
   assert.match(html, /USGS rating 40\.0/);
+});
+
+
+const observationConfig = { siteId: '11160500', parameterCd: '00060', period: 'P20D' };
+const observation = (time, value, overrides = {}) => ({ properties: {
+  monitoring_location_id: 'USGS-11160500', parameter_code: '00060',
+  time_series_id: 'test-series', unit_of_measure: 'ft^3/s', time, value, ...overrides
+} });
+
+test('modern USGS observations sort, deduplicate and skip null/unrelated data', () => {
+  const { api } = loadScript('sanlorenzo_flow.js', ['extractSeries']);
+  const a = observation('2026-12-20T00:00:00Z', '10');
+  const b = observation('2026-12-21T00:00:00+00:00', '15');
+  const out = api.extractSeries([b, a, b, observation('2026-12-22T00:00:00Z', null),
+    observation('2026-12-23T00:00:00Z', '99', { monitoring_location_id: 'USGS-other' })], observationConfig);
+  assert.equal(out.units, 'cfs');
+  assert.deepEqual(Array.from(out.points, p => p.y), [10, 15]);
+  assert.deepEqual(Array.from(out.points, p => p.x.toISOString()),
+    ['2026-12-20T00:00:00.000Z', '2026-12-21T00:00:00.000Z']);
+});
+
+test('modern USGS parser rejects conflicting timestamps, mixed series and wrong units', () => {
+  const { api } = loadScript('sanlorenzo_flow.js', ['extractSeries']);
+  const a = observation('2026-12-20T00:00:00Z', '10');
+  for (const b of [observation('2026-12-20T00:00:00Z', '11'),
+    observation('2026-12-21T00:00:00Z', '15', { time_series_id: 'other' }),
+    observation('2026-12-21T00:00:00Z', '15', { unit_of_measure: 'm^3/s' })]) {
+    assert.throws(() => api.extractSeries([a, b], observationConfig));
+  }
 });
